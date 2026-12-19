@@ -569,6 +569,30 @@
       "archived": false
     },
     {
+      "id": "area-dubai-marina",
+      "src": "/images/areas/dubai-marina.jpg",
+      "alt": "Dubai Marina at sunset, boats on the water between the towers",
+      "archived": false
+    },
+    {
+      "id": "area-downtown-dubai",
+      "src": "/images/areas/downtown-dubai.jpg",
+      "alt": "The Dubai Fountain at night with an abra on the Burj Khalifa Lake",
+      "archived": false
+    },
+    {
+      "id": "area-business-bay",
+      "src": "/images/areas/business-bay.jpg",
+      "alt": "Business Bay towers across the Dubai Water Canal at sunset",
+      "archived": false
+    },
+    {
+      "id": "area-palm-jumeirah",
+      "src": "/images/areas/palm-jumeirah.jpg",
+      "alt": "Palm Jumeirah seen from the International Space Station",
+      "archived": false
+    },
+    {
       "id": "project-home-window-mug",
       "src": "/images/project-home-window-mug.jpg",
       "alt": "A woman with a warm drink on the couch beside a window",
@@ -1415,18 +1439,22 @@
     "items": [
       {
         "name": "Dubai Marina",
-        "image": "/images/hero-dubai-balcony.jpg",
+        "image": "/images/areas/dubai-marina.jpg",
         "match": "Dubai Marina"
       },
       {
         "name": "Downtown Dubai",
-        "image": "/images/hero-side-living.jpg",
+        "image": "/images/areas/downtown-dubai.jpg",
         "match": "Downtown Dubai"
       },
       {
         "name": "Business Bay",
-        "image": "/images/project-corporate-office.png",
-        "match": "Business Bay"
+        "image": "/images/areas/business-bay.jpg",
+        "match": "Business Bay",
+        "credit": {
+          "text": "Business Bay photo: Iwona Rege, CC BY-SA 4.0",
+          "href": "https://commons.wikimedia.org/wiki/File:Dubai_Water_Canal_Business_Bay.jpg"
+        }
       },
       {
         "name": "JVC",
@@ -1435,7 +1463,7 @@
       },
       {
         "name": "Palm Jumeirah",
-        "image": "/images/deals-pool-terrace.jpg",
+        "image": "/images/areas/palm-jumeirah.jpg",
         "match": "Palm Jumeirah"
       },
       {

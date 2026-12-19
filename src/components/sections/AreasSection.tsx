@@ -99,6 +99,22 @@ function ScatterArea({ index, area, progress, narrow, reveal, events }: { index:
   );
 }
 
+/** Credits the photo licences ask for (CC BY and the like), linked to each photo's source. */
+function Credits({ areas, className }: { areas: Area[]; className?: string }) {
+  const credits = areas.filter((a) => a.credit?.text);
+  if (!credits.length) return null;
+  return (
+    <p className={`font-inter text-[11px] leading-[16px] ${className ?? ""}`} style={{ color: "rgba(79, 71, 66, 0.6)" }}>
+      {credits.map((a, i) => (
+        <span key={a.name}>
+          {i > 0 && " · "}
+          <a href={a.credit!.href} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline focus-visible:underline">{a.credit!.text}</a>
+        </span>
+      ))}
+    </p>
+  );
+}
+
 function Heading({ className }: { className?: string }) {
   const { areas } = useSiteContent();
   return (
@@ -151,6 +167,7 @@ export function AreasSection() {
             <RollButton href={areas.cta.href}>{areas.cta.label}</RollButton>
           </div>
         )}
+        <Credits areas={areas.items} className="mt-8 text-center" />
       </section>
     );
   }
@@ -165,6 +182,10 @@ export function AreasSection() {
         <motion.div className="relative flex w-full max-w-[560px] flex-col items-center gap-9 px-4 text-center" style={{ opacity: textOpacity, scale: textScale, pointerEvents: textEvents }}>
           <Heading className="flex flex-col items-center gap-4" />
           {areas.cta.label && <RollButton href={areas.cta.href}>{areas.cta.label}</RollButton>}
+        </motion.div>
+
+        <motion.div className="absolute inset-x-0 bottom-5 z-[2] px-10 text-center" style={{ opacity: textOpacity, pointerEvents: textEvents }}>
+          <Credits areas={items} />
         </motion.div>
 
         {/* the stack: the area photos on one square, spreading with the scroll; the last paints on top.

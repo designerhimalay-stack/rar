@@ -104,6 +104,8 @@ export interface Area {
   image: string;
   /** Matched against a property's community (case-insensitive, contains). Defaults to the name. */
   match: string;
+  /** For a photo whose licence asks for a credit (e.g. CC BY): shown, linked, under the section. */
+  credit?: { text: string; href: string };
 }
 
 /** The trust row under the hero's introduction. */

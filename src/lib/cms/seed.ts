@@ -13,6 +13,11 @@ const SEED_IMAGES: { src: string; alt: string }[] = [
   // the client's own logo and mark, taken from rarproperties.ae and trimmed of their empty margins
   { src: "/brand/rar-properties-logo.png", alt: "RAR Properties logo" },
   { src: "/brand/rar-properties-mark.png", alt: "RAR Properties mark" },
+  // area photos (docs/image-credits.md)
+  { src: "/images/areas/dubai-marina.jpg", alt: "Dubai Marina at sunset, boats on the water between the towers" },
+  { src: "/images/areas/downtown-dubai.jpg", alt: "The Dubai Fountain at night with an abra on the Burj Khalifa Lake" },
+  { src: "/images/areas/business-bay.jpg", alt: "Business Bay towers across the Dubai Water Canal at sunset" },
+  { src: "/images/areas/palm-jumeirah.jpg", alt: "Palm Jumeirah seen from the International Space Station" },
   { src: "/images/hero-dubai-balcony.jpg", alt: "Balcony over Dubai Marina at dusk" },
   { src: "/images/hero-side-bedroom.jpg", alt: "Bedroom with sea view" },
   { src: "/images/hero-side-living.jpg", alt: "Living room with curved sofa" },
@@ -98,11 +103,18 @@ const REVIEWS: Review[] = [
  * others use interiors until the agency supplies area photographs (admin → Areas).
  */
 const AREAS: Area[] = [
-  { name: "Dubai Marina", image: "/images/hero-dubai-balcony.jpg", match: "Dubai Marina" },
-  { name: "Downtown Dubai", image: "/images/hero-side-living.jpg", match: "Downtown Dubai" },
-  { name: "Business Bay", image: "/images/project-corporate-office.png", match: "Business Bay" },
+  // Area photos from Wikimedia Commons (sources and licences: docs/image-credits.md). JVC and Dubai
+  // Hills Estate have no free photo yet and use property photos as stand-ins.
+  { name: "Dubai Marina", image: "/images/areas/dubai-marina.jpg", match: "Dubai Marina" },
+  { name: "Downtown Dubai", image: "/images/areas/downtown-dubai.jpg", match: "Downtown Dubai" },
+  {
+    name: "Business Bay",
+    image: "/images/areas/business-bay.jpg",
+    match: "Business Bay",
+    credit: { text: "Business Bay photo: Iwona Rege, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Dubai_Water_Canal_Business_Bay.jpg" },
+  },
   { name: "JVC", image: "/images/gallery-studio-six.png", match: "Jumeirah Village Circle" },
-  { name: "Palm Jumeirah", image: "/images/deals-pool-terrace.jpg", match: "Palm Jumeirah" },
+  { name: "Palm Jumeirah", image: "/images/areas/palm-jumeirah.jpg", match: "Palm Jumeirah" },
   { name: "Dubai Hills Estate", image: "/images/deals-feature.jpg", match: "Dubai Hills Estate" },
 ];
 

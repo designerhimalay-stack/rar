@@ -3,7 +3,7 @@
 import type { EditorProps } from "@/components/admin/AdminApp";
 import { Card, Field, ListEditor, TextInput, Toggle } from "@/components/admin/ui";
 import { ImageSlot } from "@/components/admin/MediaPicker";
-import { areaHref, inArea } from "@/lib/cms/schema";
+import { areaHref, inArea, type Area } from "@/lib/cms/schema";
 
 /** Areas and Communities: the heading, and each area's photo, name and the listings it opens. */
 export function AreasEditor({ content, update, setMedia }: EditorProps) {
@@ -30,20 +30,27 @@ export function AreasEditor({ content, update, setMedia }: EditorProps) {
           items={a.items}
           onChange={(items) => set({ items })}
           max={6}
-          add={() => ({ name: "", image: content.media.find((m) => !m.archived)?.src ?? "", match: "" })}
+          add={(): Area => ({ name: "", image: content.media.find((m) => !m.archived)?.src ?? "", match: "" })}
           addLabel="Add an area"
           render={(area, upd) => {
             const count = content.properties.filter((p) => inArea(p, area.match || area.name)).length;
             return (
               <div className="flex flex-col gap-4 tablet:flex-row tablet:items-start">
                 <div className="w-[160px] shrink-0">
-                  <ImageSlot value={area.image || null} onChange={(image) => image && upd({ ...area, image })} media={content.media} onUploaded={setMedia} aspect="aspect-square" />
+                  {/* a new photo drops the old photo's credit */}
+                  <ImageSlot value={area.image || null} onChange={(image) => image && image !== area.image && upd({ ...area, image, credit: undefined })} media={content.media} onUploaded={setMedia} aspect="aspect-square" />
                 </div>
                 <div className="flex flex-1 flex-col gap-3">
                   <Field label="Name"><TextInput value={area.name} onChange={(name) => upd({ ...area, name })} placeholder="Dubai Marina" /></Field>
                   <Field label="Matches listings in" hint={`Any listing whose community contains these words. Leave empty to use the name. ${count === 1 ? "1 listing matches" : `${count} listings match`} today; opens ${areaHref(area)}.`}>
                     <TextInput value={area.match} onChange={(match) => upd({ ...area, match })} placeholder={area.name || "Jumeirah Village Circle"} />
                   </Field>
+                  <div className="grid grid-cols-1 gap-3 tablet:grid-cols-2">
+                    <Field label="Photo credit" hint="Only if the photo's licence asks for one (e.g. CC BY). Shown in small print under the section.">
+                      <TextInput value={area.credit?.text ?? ""} onChange={(text) => upd({ ...area, credit: text || area.credit?.href ? { text, href: area.credit?.href ?? "" } : undefined })} placeholder="Photo: name, CC BY 4.0" />
+                    </Field>
+                    <Field label="Credit links to"><TextInput value={area.credit?.href ?? ""} onChange={(href) => upd({ ...area, credit: href || area.credit?.text ? { text: area.credit?.text ?? "", href } : undefined })} placeholder="https://commons.wikimedia.org/wiki/File:…" /></Field>
+                  </div>
                 </div>
               </div>
             );
