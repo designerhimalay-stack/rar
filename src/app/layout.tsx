@@ -37,9 +37,14 @@ export const metadata: Metadata = {
   title: "RAR Properties — Dubai real estate: homes, offices, villas and hot deals",
   description:
     "RAR Properties is a Dubai real estate agency. Explore residential, commercial, warehouse and villa listings, current hot deals, book a visit and talk to a consultant.",
+  /* The RAR mark (house and RR monogram, from rarproperties.ae). app/favicon.ico carries the same
+     mark at 16/32/48 for browsers that ask for /favicon.ico. */
   icons: {
-    icon: [{ url: "/seo/favicon-1.png", type: "image/png" }],
-    apple: [{ url: "/seo/apple-touch-icon.png" }],
+    icon: [
+      { url: "/brand/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/brand/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
     title: "RAR Properties — Dubai real estate",

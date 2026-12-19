@@ -207,6 +207,44 @@ export function XIcon({ className }: { className?: string }) {
   );
 }
 
+export function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M13.5 21.95V14h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.54-1.5h1.65V4.62A22 22 0 0 0 14.3 4.5c-2.38 0-4.01 1.45-4.01 4.12v2.28H7.6V14h2.69v7.95A10 10 0 1 1 13.5 21.95Z" />
+    </svg>
+  );
+}
+
+export function TiktokIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M16.6 3c.32 2.06 1.53 3.5 3.65 3.7v3.02a7.08 7.08 0 0 1-3.6-1.06v6.08c0 3.42-2.5 5.76-5.72 5.76A5.6 5.6 0 0 1 5.3 14.9c0-3.4 2.77-5.86 6.32-5.53v3.12c-.33-.07-.62-.1-.94-.1-1.55 0-2.62 1.08-2.62 2.48 0 1.42 1.07 2.5 2.52 2.5 1.6 0 2.72-1.08 2.72-3.14V3h3.3Z" />
+    </svg>
+  );
+}
+
+/** Round social buttons and footer links, keyed by contact.socials[].name. */
+export const SOCIAL_KINDS = [
+  { value: "FacebookLogo", label: "Facebook" },
+  { value: "InstagramLogo", label: "Instagram" },
+  { value: "TiktokLogo", label: "TikTok" },
+  { value: "WhatsappLogo", label: "WhatsApp" },
+  { value: "LinkedinLogo", label: "LinkedIn" },
+  { value: "XLogo", label: "X" },
+] as const;
+
+export function SocialIcon({ name, className }: { name: string; className?: string }) {
+  switch (name) {
+    case "FacebookLogo": return <FacebookIcon className={className} />;
+    case "InstagramLogo": return <InstagramIcon className={className} aria-hidden="true" />;
+    case "TiktokLogo": return <TiktokIcon className={className} />;
+    case "WhatsappLogo": return <WhatsAppIcon className={className} />;
+    case "LinkedinLogo": return <LinkedinIcon className={className} aria-hidden="true" />;
+    case "XLogo": return <XIcon className={className} />;
+    default: return null;
+  }
+}
+
 export function WhatsAppIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">

@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   images: {
     remotePatterns: IMAGE_HOSTS.map((hostname) => ({ protocol: "https" as const, hostname })),
+    // 90 for full-bleed covers and the photo viewer, where 75 shows banding (client feedback 1.9).
+    qualities: [75, 90],
     dangerouslyAllowSVG: false,
     contentDispositionType: "attachment",
   },

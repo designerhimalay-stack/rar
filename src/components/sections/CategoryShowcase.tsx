@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { BittenTabs } from "@/components/ui/BittenTabs";
 import { PROJECT_TABS } from "@/lib/content";
 import { useEnquiry } from "@/components/enquiry/EnquiryContext";
 import { useSiteContent } from "@/lib/cms/context";
-import { categorySlug, propertiesFor, type Property } from "@/lib/cms/schema";
+import { propertiesFor, type Property } from "@/lib/cms/schema";
 import { INFO_HEIGHT, INFO_HEIGHT_COMPACT, IMAGE_RATIO, PropertyCard } from "@/components/sections/PropertyCard";
 import { EnquiryPanel } from "@/components/ui/EnquiryPanel";
 
@@ -152,18 +151,8 @@ export function CategoryShowcase() {
       onClick={() => enquiry.open(category)}
     />
   );
-  // Every listing, not just the four that fit: the row is a shortlist, this is the way to the rest.
-  const viewAll = (
-    <Link
-      href={`/properties/${categorySlug(category)}`}
-      className="hit-slop group flex w-fit items-center gap-2 py-1 font-inter text-[11px] font-medium uppercase leading-[14px] tracking-[0.44px] text-black/60 outline-none transition-colors hover:text-[var(--color-gold-ink)] focus-visible:text-[var(--color-gold)]"
-    >
-      {content.categories.viewAll.replace(/\{count\}/g, String(properties.length)).replace(/\{category\}/g, category.toLowerCase())}
-      <span aria-hidden className="text-[16px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:translate-x-1">
-        →
-      </span>
-    </Link>
-  );
+  // The "See all" link beside the tabs was removed at the client's request (feedback §4); the menu
+  // and the hero reach the full listings.
 
   if (isCompact) {
     // Below 1200px a native swipe row: the whole hand plus the enquiry card, dealt in from the right
@@ -172,7 +161,6 @@ export function CategoryShowcase() {
       <div className="flex w-full flex-col items-start gap-8 tablet:gap-10">
         <div className="flex w-full flex-col items-start gap-4 tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-8">
           <BittenTabs items={PROJECT_TABS} tone="light" aria-label="Project categories" onChange={setTab} />
-          {viewAll}
         </div>
         <div ref={rowRef} className="no-scrollbar relative -mx-5 w-[calc(100%+40px)] snap-x snap-mandatory overflow-x-auto px-5 scroll-pl-5 tablet:-mx-10 tablet:w-[calc(100%+80px)] tablet:px-10 tablet:scroll-pl-10" style={{ height: card.height, perspective: PERSPECTIVE, perspectiveOrigin: "20% 50%" }}>
           <AnimatePresence mode="wait" initial>
@@ -202,7 +190,6 @@ export function CategoryShowcase() {
     <div className="flex w-full flex-col items-start gap-8 tablet:gap-10">
       <div className="flex w-full flex-col items-start gap-4 tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-8">
         <BittenTabs items={PROJECT_TABS} tone="light" aria-label="Project categories" onChange={setTab} />
-        {viewAll}
       </div>
 
       {/* Card row: owns the perspective; slots are placed absolutely from the left and fill the width */}

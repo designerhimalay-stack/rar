@@ -153,6 +153,37 @@ html::-webkit-scrollbar {
 }
 
 /* ------------------------------------------------------------------------------------------------
+ * Glow (client feedback 1.2, 1.5, 1.8)
+ *
+ * - glow-gold: the nav's Enquire button. Transparent, a gold border with a soft halo and gold type
+ *   that glows with it; the halo breathes slowly so it reads as lit rather than flat.
+ * - glow-yellow: Hot Deals, wherever it appears. Warm yellow type with a pulsing halo.
+ * Both hold still for visitors who ask for reduced motion.
+ * ---------------------------------------------------------------------------------------------- */
+@keyframes glow-breathe {
+  0%, 100% { box-shadow: 0 0 6px rgba(230, 207, 143, 0.35), 0 0 16px rgba(201, 169, 98, 0.25), inset 0 0 8px rgba(201, 169, 98, 0.15); }
+  50% { box-shadow: 0 0 10px rgba(230, 207, 143, 0.6), 0 0 26px rgba(201, 169, 98, 0.45), inset 0 0 12px rgba(201, 169, 98, 0.25); }
+}
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 6px rgba(255, 214, 90, 0.55), 0 0 16px rgba(255, 190, 40, 0.35); }
+  50% { text-shadow: 0 0 10px rgba(255, 214, 90, 0.9), 0 0 26px rgba(255, 190, 40, 0.6); }
+}
+@utility glow-gold {
+  border: 1px solid var(--color-gold-light);
+  color: var(--color-gold-light);
+  background: rgba(0, 0, 0, 0.12);
+  text-shadow: 0 0 8px rgba(230, 207, 143, 0.75);
+  animation: glow-breathe 3.2s ease-in-out infinite;
+}
+@utility glow-yellow {
+  color: #ffd65a;
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-gold, .glow-yellow { animation: none; }
+}
+
+/* ------------------------------------------------------------------------------------------------
  * Accessibility and touch
  *
  * - Anything that removes its own outline still shows a gold ring when it is reached by keyboard,

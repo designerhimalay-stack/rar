@@ -11,7 +11,7 @@ export function PartnersEditor({ content, update, setMedia }: EditorProps) {
   return (
     <>
       <Card title="Ribbon">
-        <Toggle checked={p.enabled} onChange={(enabled) => set({ enabled })} label="Show the partners ribbon" hint="Between the services and the invitation to visit." />
+        <Toggle checked={p.enabled} onChange={(enabled) => set({ enabled })} label="Show the partners ribbon" hint="Between the services and the profile. The same developers also run through the footer marquee." />
         <Field label="Eyebrow"><TextInput value={p.eyebrow} onChange={(v) => set({ eyebrow: v })} /></Field>
       </Card>
       <Card title="Partners" hint="Names drift as wordmarks; add a logo to show it instead. Switch one off to hide it for now, archive to keep it out of the way.">

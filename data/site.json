@@ -21,14 +21,36 @@
     },
     "mainImage": "/images/hero-dubai-balcony.jpg",
     "leftImage": "/images/hero-side-bedroom.jpg",
-    "rightImage": "/images/hero-side-living.jpg"
+    "rightImage": "/images/hero-side-living.jpg",
+    "trust": [
+      {
+        "icon": "shield",
+        "label": "Trusted Expertise"
+      },
+      {
+        "icon": "diamond",
+        "label": "Premium Properties"
+      },
+      {
+        "icon": "handshake",
+        "label": "Invest with Confidence"
+      },
+      {
+        "icon": "badge",
+        "label": "RERA Certified"
+      },
+      {
+        "icon": "award",
+        "label": "20+ years expert knowledge"
+      }
+    ]
   },
   "work": {
-    "eyebrow": "Selected Work",
-    "heading": "Shaped by How You Live",
-    "subtitle": "Helping you discover and secure the right place in and around Dubai.",
+    "eyebrow": "Testimonials",
+    "heading": "Client Feedback",
+    "subtitle": "",
     "link": {
-      "label": "Explore by category",
+      "label": "",
       "href": "#categories"
     },
     "images": [
@@ -68,32 +90,70 @@
       "value": 100,
       "suffix": "+",
       "label": "People we have helped find a place they love"
-    }
+    },
+    "reviews": [
+      {
+        "quote": "They listened to what we actually needed and came back with three homes that fit, not thirty that didn't. We moved in within two months.",
+        "name": "Client name",
+        "detail": "Bought a villa · Arabian Ranches",
+        "rating": 5
+      },
+      {
+        "quote": "Clear advice on the off-plan payment plan and honest numbers on the rental yield. No pressure at any point.",
+        "name": "Client name",
+        "detail": "Invested off-plan · Dubai Hills Estate",
+        "rating": 5
+      },
+      {
+        "quote": "Buying from abroad felt simple. Every document, every appointment and every question was handled for us.",
+        "name": "Client name",
+        "detail": "Overseas buyer · Dubai Marina",
+        "rating": 5
+      },
+      {
+        "quote": "Our apartment was let within a fortnight, to tenants they had vetted, at the rent they said it would achieve.",
+        "name": "Client name",
+        "detail": "Landlord · Jumeirah Village Circle",
+        "rating": 5
+      },
+      {
+        "quote": "They found us an office with the right licence in a week, and negotiated a better rent than we expected.",
+        "name": "Client name",
+        "detail": "Leased an office · Business Bay",
+        "rating": 5
+      },
+      {
+        "quote": "Patient, knowledgeable and always on the phone when we needed them. We will buy with them again.",
+        "name": "Client name",
+        "detail": "Bought an apartment · Downtown Dubai",
+        "rating": 5
+      }
+    ]
   },
   "categories": {
-    "eyebrow": "Explore our work by category",
+    "eyebrow": "Explore our property portfolio",
     "heading": "Spaces for every purpose.",
     "enquiry": {
-      "title": "Nothing quite right?",
-      "text": "Tell us what you are looking for in {category} and we will send matching options within a day.",
-      "cta": "Enquire about {category}"
+      "title": "Haven’t found what you’re looking for?",
+      "text": "Tell us what you have in mind. Our team will help you discover properties that match your requirements.",
+      "cta": ""
     },
     "viewAll": "See all {count} {category}"
   },
   "listings": {
-    "eyebrow": "Every listing",
+    "eyebrow": "Explore our property collection",
     "heading": "Find your place in Dubai.",
-    "subtitle": "Filter by category, status, size and price. Everything on our books, updated as it moves.",
+    "subtitle": "Discover properties that match your lifestyle and investment goals. Browse our latest listings and filter by property type, availability, size and price, all in one place.",
     "empty": "Nothing matches those filters yet. Widen them, or tell us what you are looking for and we will go and find it."
   },
   "deals": {
     "eyebrow": "Hot deals",
-    "heading": "Limited-time offers on this property.",
+    "heading": "A premium property at an exceptional price.",
     "propertyId": "p_palm-villa",
     "photoOverride": null,
     "visit": {
-      "title": "Book a visit",
-      "description": "Walk the property with us any day this week. Choose a date and we keep it for you, no obligation."
+      "title": "Book a private viewing.",
+      "description": "Schedule a visit at your convenience. No obligation, just an opportunity to explore."
     },
     "pricing": {
       "title": null,
@@ -125,8 +185,8 @@
   },
   "services": {
     "eyebrow": "Services",
-    "heading": "Everything your property needs, under one roof.",
-    "cta": "Learn more",
+    "heading": "Property expertise. All in one place.",
+    "cta": "View details",
     "items": [
       {
         "category": "Buy",
@@ -377,21 +437,31 @@
   "statement": {
     "enabled": true,
     "word": "Riyaz",
-    "heading": {
-      "lead": "Helping you find the right place in",
-      "italic": "and around",
-      "tail": "Dubai."
-    },
-    "paragraph": "RAR Properties is a dedicated agency helping buyers, investors, and families find the right property in and around Dubai. From luxury villas and waterfront penthouses to prime commercial investments, we provide curated shortlists, verified market intelligence, and hands-on guidance from initial viewing to final deed.",
+    "title": "Real Estate Is More Than Property. It’s About *People*, *Trust* and *Opportunity*.",
+    "paragraph": "Our team at RAR Properties brings together expertise, market insight and a fresh perspective to make every property move count. Together, we’re committed to creating opportunities, building relationships and delivering results that matter.",
     "cta": {
-      "label": "Explore properties",
-      "href": "/properties"
-    },
-    "secondary": {
       "label": "Speak with Riyaz",
       "href": "#contact"
     },
-    "image": "/project/riyaz.png"
+    "secondary": {
+      "label": "Explore properties",
+      "href": "/properties"
+    },
+    "image": "/project/riyaz.png",
+    "stats": [
+      {
+        "value": "RERA",
+        "label": "Certified"
+      },
+      {
+        "value": "20+",
+        "label": "Years of Knowledge"
+      },
+      {
+        "value": "100+",
+        "label": "Customers Served"
+      }
+    ]
   },
   "visit": {
     "heading": "Ready to see it for yourself?",
@@ -437,38 +507,67 @@
   },
   "footer": {
     "collab": {
-      "text": "Want to talk",
-      "italic": "property?"
+      "text": "Let’s make your next move count.",
+      "italic": ""
     },
-    "marquee": "Let’s find your place",
+    "marquee": "Buy • Sell • Rent • Invest • Discover",
     "outline": "RAR",
-    "copyright": "© 2026 RAR Real Estate LLC. All rights reserved."
+    "copyright": "© 2026 RAR Real Estate LLC. All rights reserved.",
+    "labels": {
+      "visit": "Visit our office",
+      "call": "Speak with our team",
+      "email": "Get in touch"
+    }
   },
   "contact": {
-    "phone": "+971 4 000 0000",
-    "whatsapp": "+971 50 000 0000",
-    "email": "hello@rarproperties.ae",
-    "address": "Marina Plaza, Level 12, Dubai Marina, Dubai",
-    "hours": "Sunday to Saturday, 9:00 to 19:00 GST",
+    "phone": "+971 54 554 4560",
+    "whatsapp": "+971 54 554 4560",
+    "rera": "29627",
+    "email": "admin@rarproperties.ae",
+    "address": "Office #1008, Al Moosa Tower 1, Sheikh Zayed Road, Dubai",
+    "hours": "Monday – Saturday | 9:00 AM – 6:00 PM",
     "socials": [
+      {
+        "name": "FacebookLogo",
+        "label": "Facebook",
+        "href": "https://www.facebook.com/"
+      },
       {
         "name": "InstagramLogo",
         "label": "Instagram",
         "href": "https://www.instagram.com/"
       },
       {
+        "name": "TiktokLogo",
+        "label": "TikTok",
+        "href": "https://www.tiktok.com/"
+      },
+      {
+        "name": "WhatsappLogo",
+        "label": "WhatsApp",
+        "href": "https://wa.me/971545544560"
+      },
+      {
         "name": "LinkedinLogo",
         "label": "LinkedIn",
         "href": "https://www.linkedin.com/"
-      },
-      {
-        "name": "XLogo",
-        "label": "X",
-        "href": "https://x.com/"
       }
-    ]
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Al+Moosa+Tower+1%2C+Sheikh+Zayed+Road%2C+Dubai"
   },
   "media": [
+    {
+      "id": "brand-rar-properties-logo",
+      "src": "/brand/rar-properties-logo.png",
+      "alt": "RAR Properties logo",
+      "archived": false
+    },
+    {
+      "id": "brand-rar-properties-mark",
+      "src": "/brand/rar-properties-mark.png",
+      "alt": "RAR Properties mark",
+      "archived": false
+    },
     {
       "id": "project-home-window-mug",
       "src": "/images/project-home-window-mug.jpg",
@@ -669,6 +768,10 @@
   ],
   "properties": [
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_marina-residence-2br",
       "archived": false,
       "order": 1,
@@ -698,9 +801,24 @@
         "Chiller-free"
       ],
       "description": "A corner two-bedroom on a high floor with the marina on two sides, a wraparound terrace and a fitted kitchen open to the living room.",
-      "featured": true
+      "featured": true,
+      "hotDeal": false,
+      "amenities": [
+        "Balcony",
+        "Built-in Wardrobes",
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Shared Pool",
+        "Shared Gym",
+        "Security",
+        "View of Water"
+      ]
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_downtown-loft-1br",
       "archived": false,
       "order": 2,
@@ -728,9 +846,23 @@
         "Furnished"
       ],
       "description": "A double-height one-bedroom loft with floor-to-ceiling glazing towards the Burj, furnished and ready to move into.",
-      "featured": true
+      "featured": true,
+      "hotDeal": false,
+      "amenities": [
+        "Central Air Conditioning",
+        "Kitchen Appliances",
+        "Shared Pool",
+        "Shared Gym",
+        "Concierge",
+        "Security",
+        "View of Landmark"
+      ]
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_hills-penthouse",
       "archived": false,
       "order": 3,
@@ -759,9 +891,26 @@
         "60/40 payment plan"
       ],
       "description": "A top-floor penthouse over the golf course with a rooftop garden and a private lift lobby, on a 60/40 plan to handover.",
-      "featured": true
+      "featured": true,
+      "hotDeal": true,
+      "amenities": [
+        "Balcony",
+        "Built-in Wardrobes",
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Maid's Room",
+        "Shared Pool",
+        "Shared Gym",
+        "Concierge",
+        "Walk-in Closet",
+        "View of Landmark"
+      ]
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_jvc-studio",
       "archived": false,
       "order": 4,
@@ -789,9 +938,23 @@
         "8% gross yield"
       ],
       "description": "A compact studio with built-in storage over the park, let at an 8% gross yield.",
-      "featured": true
+      "featured": true,
+      "hotDeal": true,
+      "amenities": [
+        "Built-in Wardrobes",
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Shared Pool",
+        "Shared Gym",
+        "Children's Play Area",
+        "Pets Allowed"
+      ]
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_business-bay-office",
       "archived": false,
       "order": 1,
@@ -820,9 +983,15 @@
         "Grade A tower"
       ],
       "description": "A fitted office floor in a Grade A tower on the canal, partitioned into a boardroom, six offices and an open plan.",
-      "featured": true
+      "featured": true,
+      "hotDeal": false,
+      "amenities": []
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_difc-office",
       "archived": false,
       "order": 2,
@@ -850,9 +1019,15 @@
         "Direct Gate Avenue access"
       ],
       "description": "A shell-and-core suite within the DIFC free zone with direct access to Gate Avenue.",
-      "featured": true
+      "featured": true,
+      "hotDeal": false,
+      "amenities": []
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_jbr-retail",
       "archived": false,
       "order": 3,
@@ -880,9 +1055,15 @@
         "Corner unit"
       ],
       "description": "A corner retail unit on The Walk with an outdoor seating licence and beachfront footfall.",
-      "featured": false
+      "featured": false,
+      "hotDeal": false,
+      "amenities": []
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_al-quoz-warehouse",
       "archived": false,
       "order": 1,
@@ -911,9 +1092,15 @@
         "3-phase power"
       ],
       "description": "A 12,000 sq ft warehouse with 9m eaves, two loading docks and a mezzanine office, minutes from Sheikh Zayed Road.",
-      "featured": true
+      "featured": true,
+      "hotDeal": false,
+      "amenities": []
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_jafza-logistics",
       "archived": false,
       "order": 2,
@@ -941,9 +1128,15 @@
         "Port adjacent"
       ],
       "description": "A temperature-controlled logistics unit adjacent to the port, with a free-zone licence included.",
-      "featured": true
+      "featured": true,
+      "hotDeal": false,
+      "amenities": []
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_palm-villa",
       "archived": false,
       "order": 1,
@@ -973,9 +1166,24 @@
         "Upgraded interiors"
       ],
       "description": "A garden-home villa on the fronds with a private beach, an infinity pool and fully upgraded interiors.",
-      "featured": true
+      "featured": true,
+      "hotDeal": true,
+      "amenities": [
+        "Private Pool",
+        "Private Garden",
+        "Maid's Room",
+        "Covered Parking",
+        "Built-in Wardrobes",
+        "Walk-in Closet",
+        "Security",
+        "View of Water"
+      ]
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_ranches-villa",
       "archived": false,
       "order": 2,
@@ -1004,9 +1212,23 @@
         "Near the school"
       ],
       "description": "A single-row four-bedroom on a landscaped plot, a short walk from the community school.",
-      "featured": true
+      "featured": true,
+      "hotDeal": false,
+      "amenities": [
+        "Private Garden",
+        "Maid's Room",
+        "Covered Parking",
+        "Shared Pool",
+        "Children's Play Area",
+        "Pets Allowed",
+        "Security"
+      ]
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_damac-hills-villa",
       "archived": false,
       "order": 3,
@@ -1034,9 +1256,22 @@
         "80/20 payment plan"
       ],
       "description": "A five-bedroom on the golf course with a private pool, on an 80/20 plan with handover in 2028.",
-      "featured": true
+      "featured": true,
+      "hotDeal": false,
+      "amenities": [
+        "Private Pool",
+        "Private Garden",
+        "Maid's Room",
+        "Covered Parking",
+        "Walk-in Closet",
+        "Security"
+      ]
     },
     {
+      "listing": "Sale",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
       "id": "p_creek-townhouse",
       "archived": false,
       "order": 4,
@@ -1064,7 +1299,150 @@
         "Roof terrace"
       ],
       "description": "A three-storey townhouse on the water with its own mooring and a roof terrace towards the creek.",
-      "featured": false
+      "featured": false,
+      "hotDeal": false,
+      "amenities": [
+        "Balcony",
+        "Covered Parking",
+        "Shared Pool",
+        "Shared Gym",
+        "View of Water",
+        "View of Landmark"
+      ]
+    },
+    {
+      "listing": "Rent",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
+      "id": "p_marina-gate-rental-1br",
+      "slug": "marina-gate-rental-1br",
+      "name": "Marina Gate One-Bed",
+      "category": "Residential",
+      "community": "Dubai Marina",
+      "type": "Apartment",
+      "status": "Ready",
+      "priceAed": 135000,
+      "areaSqft": 860,
+      "bedrooms": 1,
+      "bathrooms": 2,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "Select Group",
+      "images": [
+        "/images/hero-dubai-balcony.jpg",
+        "/images/hero-side-bedroom.jpg"
+      ],
+      "highlights": [
+        "Marina view",
+        "Furnished",
+        "Available now"
+      ],
+      "description": "A furnished one-bedroom with a balcony over the marina, available on an annual lease.",
+      "featured": false,
+      "archived": false,
+      "order": 5,
+      "updatedAt": "2026-12-19T00:00:00.000Z",
+      "hotDeal": false,
+      "amenities": [
+        "Balcony",
+        "Central Air Conditioning",
+        "Kitchen Appliances",
+        "Covered Parking",
+        "Shared Pool",
+        "Shared Gym",
+        "Concierge",
+        "View of Water"
+      ]
+    },
+    {
+      "listing": "Rent",
+      "reraNumber": "",
+      "permitNumber": "",
+      "permitQr": null,
+      "id": "p_hills-rental-townhouse",
+      "slug": "hills-rental-townhouse",
+      "name": "Hills Family Townhouse",
+      "category": "Villas",
+      "community": "Dubai Hills Estate",
+      "type": "Townhouse",
+      "status": "Ready",
+      "priceAed": 260000,
+      "areaSqft": 2400,
+      "bedrooms": 3,
+      "bathrooms": 4,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "Emaar",
+      "images": [
+        "/images/deals-feature.jpg",
+        "/images/deals-dining.jpg"
+      ],
+      "highlights": [
+        "Park-facing",
+        "Maid's room",
+        "Close to schools"
+      ],
+      "description": "A three-bedroom townhouse facing the park, on an annual lease with up to four cheques.",
+      "featured": false,
+      "archived": false,
+      "order": 5,
+      "updatedAt": "2026-12-19T00:00:00.000Z",
+      "hotDeal": false,
+      "amenities": [
+        "Private Garden",
+        "Maid's Room",
+        "Covered Parking",
+        "Shared Pool",
+        "Children's Play Area",
+        "Pets Allowed"
+      ]
     }
-  ]
+  ],
+  "brand": {
+    "logo": "/brand/rar-properties-logo.png",
+    "mark": "/brand/rar-properties-mark.png"
+  },
+  "areas": {
+    "enabled": true,
+    "eyebrow": "Area guides",
+    "heading": "Areas and Communities",
+    "subtitle": "Dubai area guides covering",
+    "cta": {
+      "label": "Explore all properties",
+      "href": "/properties"
+    },
+    "items": [
+      {
+        "name": "Dubai Marina",
+        "image": "/images/hero-dubai-balcony.jpg",
+        "match": "Dubai Marina"
+      },
+      {
+        "name": "Downtown Dubai",
+        "image": "/images/hero-side-living.jpg",
+        "match": "Downtown Dubai"
+      },
+      {
+        "name": "Business Bay",
+        "image": "/images/project-corporate-office.png",
+        "match": "Business Bay"
+      },
+      {
+        "name": "JVC",
+        "image": "/images/gallery-studio-six.png",
+        "match": "Jumeirah Village Circle"
+      },
+      {
+        "name": "Palm Jumeirah",
+        "image": "/images/deals-pool-terrace.jpg",
+        "match": "Palm Jumeirah"
+      },
+      {
+        "name": "Dubai Hills Estate",
+        "image": "/images/deals-feature.jpg",
+        "match": "Dubai Hills Estate"
+      }
+    ]
+  }
 }

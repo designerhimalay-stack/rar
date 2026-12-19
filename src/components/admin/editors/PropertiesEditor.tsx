@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type { EditorProps } from "@/components/admin/AdminApp";
-import { CATEGORIES, PROPERTY_TYPES, STATUSES, newId, priceLabel, pricePerSqft, slugify, sqftLabel, type Category, type Property } from "@/lib/cms/schema";
+import { AMENITIES, CATEGORIES, LISTINGS, PROPERTY_TYPES, STATUSES, newId, priceLabel, pricePerSqft, slugify, sqftLabel, type Category, type Property } from "@/lib/cms/schema";
 import { Button, Card, Field, LABEL, ListEditor, NumberInput, Select, TextArea, TextInput, Thumb, Toggle } from "@/components/admin/ui";
 import { ImageSlot } from "@/components/admin/MediaPicker";
 
@@ -15,7 +15,7 @@ import { ImageSlot } from "@/components/admin/MediaPicker";
  * ---------------------------------------------------------------------------------------------- */
 
 export function blankProperty(category: Category = "Residential"): Property {
-  return { id: newId("p"), slug: "", name: "", category, community: "", type: category === "Villas" ? "Villa" : category === "Warehouse" ? "Warehouse" : category === "Commercial" ? "Office" : "Apartment", status: "Ready", priceAed: 0, areaSqft: 0, bedrooms: category === "Residential" || category === "Villas" ? 2 : null, bathrooms: 2, unitsAvailable: 1, handover: "Ready", developer: "", images: [], highlights: [], description: "", featured: false, archived: false, order: 99, updatedAt: new Date().toISOString() };
+  return { id: newId("p"), slug: "", name: "", category, community: "", type: category === "Villas" ? "Villa" : category === "Warehouse" ? "Warehouse" : category === "Commercial" ? "Office" : "Apartment", status: "Ready", priceAed: 0, areaSqft: 0, bedrooms: category === "Residential" || category === "Villas" ? 2 : null, bathrooms: 2, unitsAvailable: 1, handover: "Ready", developer: "", images: [], highlights: [], description: "", featured: false, archived: false, order: 99, updatedAt: new Date().toISOString(), listing: "Sale", amenities: [], reraNumber: "", permitNumber: "", permitQr: null, hotDeal: false };
 }
 
 export function PropertiesEditor(props: EditorProps) {
@@ -141,14 +141,15 @@ function PropertyForm({ content, update, setMedia, notify, path, draft }: Editor
           <Field label="Name"><TextInput value={p.name} onChange={setName} placeholder="Marina Residence" /></Field>
           <Field label="Web address" hint={slugTaken ? "Already used by another property" : `/property/${p.slug || "…"}`}><TextInput value={p.slug} onChange={(v) => set({ slug: slugify(v) })} className={slugTaken ? "border-[#a2432d]" : ""} /></Field>
           <Field label="Category"><Select value={p.category} onChange={(category) => set({ category })} options={CATEGORIES} /></Field>
+          <Field label="For" hint="Sale shows under Buy in the menu, Rent under Rent."><Select value={p.listing ?? "Sale"} onChange={(listing) => set({ listing })} options={LISTINGS} /></Field>
           <Field label="Type"><Select value={p.type} onChange={(type) => set({ type })} options={PROPERTY_TYPES} /></Field>
           <Field label="Community" hint="e.g. Dubai Marina"><TextInput value={p.community} onChange={(v) => set({ community: v })} /></Field>
           <Field label="Developer"><TextInput value={p.developer} onChange={(v) => set({ developer: v })} /></Field>
         </div>
       </Card>
-      <Card title="Numbers" hint="Price and size drive the card, the page and the hot-deal price card.">
+      <Card title="Numbers" hint="Price, size, bedrooms and bathrooms are what the card shows.">
         <div className="grid grid-cols-2 gap-4 tablet:grid-cols-4">
-          <Field label="Price (AED)"><NumberInput value={p.priceAed} onChange={(v) => set({ priceAed: v ?? 0 })} min={0} step={1000} /></Field>
+          <Field label={p.listing === "Rent" ? "Rent (AED a year)" : "Price (AED)"}><NumberInput value={p.priceAed} onChange={(v) => set({ priceAed: v ?? 0 })} min={0} step={1000} /></Field>
           <Field label="Size (sq ft)"><NumberInput value={p.areaSqft} onChange={(v) => set({ areaSqft: v ?? 0 })} min={0} step={10} /></Field>
           <Field label="Price per sq ft"><TextInput value={p.areaSqft ? `AED ${pricePerSqft(p).toLocaleString("en-US")}` : "—"} onChange={() => {}} disabled /></Field>
           <Field label="Units available"><NumberInput value={p.unitsAvailable} onChange={(v) => set({ unitsAvailable: v })} min={0} /></Field>
@@ -179,11 +180,39 @@ function PropertyForm({ content, update, setMedia, notify, path, draft }: Editor
           <ListEditor items={p.highlights} onChange={(highlights) => set({ highlights })} add={() => "New highlight"} addLabel="Add a highlight" max={8} render={(h, upd) => <TextInput value={h} onChange={upd} />} />
         </Field>
       </Card>
+      <Card title="Amenities" hint="Shown on the property's page and used by the amenities filter on the listings page.">
+        <div className="flex flex-wrap gap-2">
+          {AMENITIES.map((a) => {
+            const on = (p.amenities ?? []).includes(a);
+            return (
+              <button
+                key={a}
+                type="button"
+                aria-pressed={on}
+                onClick={() => set({ amenities: on ? (p.amenities ?? []).filter((x) => x !== a) : [...(p.amenities ?? []), a] })}
+                className={cn("cursor-pointer border border-dashed px-3 py-1.5 font-inter text-[13px] font-medium transition-colors", on ? "border-solid border-[var(--color-gold-ink)] bg-[var(--color-gold-ink)] text-white" : "border-[rgba(79,71,66,0.3)] text-[var(--color-ink)] hover:border-[var(--color-gold-ink)]")}
+              >
+                {on ? "✓ " : ""}{a}
+              </button>
+            );
+          })}
+        </div>
+      </Card>
+      <Card title="Licensing" hint="Shown on the property's page. Until filled in, the page says “Available on request”.">
+        <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
+          <Field label="RERA number"><TextInput value={p.reraNumber ?? ""} onChange={(v) => set({ reraNumber: v })} /></Field>
+          <Field label="Trakheesi permit number"><TextInput value={p.permitNumber ?? ""} onChange={(v) => set({ permitNumber: v })} /></Field>
+        </div>
+        <div className="max-w-[200px]">
+          <ImageSlot label="Permit QR code" value={p.permitQr ?? null} onChange={(permitQr) => set({ permitQr })} media={content.media} onUploaded={setMedia} aspect="aspect-square" allowEmpty />
+        </div>
+      </Card>
       <Card title="Visibility">
         <Toggle checked={p.featured} onChange={(featured) => set({ featured })} label="Featured" hint="Featured listings come first in their category." />
+        <Toggle checked={!!p.hotDeal} onChange={(hotDeal) => set({ hotDeal })} label="Hot deal" hint="Marked with a glowing Hot deal tag, and listed under Hot Deals in the menu." />
         <Toggle checked={!p.archived} onChange={(live) => set({ archived: !live })} label="Live on the site" hint="Off = archived: hidden from the cards and its page, kept here." />
         <Field label="Order within the category" hint="Lower comes first among non-featured."><NumberInput value={p.order} onChange={(v) => set({ order: v ?? 0 })} className="w-[120px]" /></Field>
-        {isDeal && <p className="font-inter text-[13px] font-medium text-[var(--color-gold-ink)]">This property is the current hot deal.</p>}
+        {isDeal && <p className="font-inter text-[13px] font-medium text-[var(--color-gold-ink)]">This property is the one on offer in the home page’s Hot Deals section.</p>}
       </Card>
     </>
   );

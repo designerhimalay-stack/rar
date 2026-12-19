@@ -2,205 +2,143 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { Instrument_Serif, Onest } from "next/font/google";
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type Transition,
-} from "framer-motion";
+import { Playfair_Display } from "next/font/google";
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/context";
+import { goldRuns } from "@/lib/cms/schema";
+import { CONTENT_MAX } from "@/lib/design";
 
 /* ------------------------------------------------------------------------------------------------
- * StatementSection
+ * StatementSection: the profile.
  *
- * One screen: a word set enormous behind a portrait, a heading laid over it, and a short paragraph
- * with two links. Layout, type and the entrance curves are measured and recorded in
- * docs/research/components/project-statement-section.spec.md; every word and the photograph come
- * from the content document, so the section is the admin's to change.
+ * Rebuilt on 2026-12-19 to the client's reference (docs/client-feedback/2026-12-19-plan.md, §7):
+ * the portrait on the left, smaller and zoomed out so the whole figure shows, in front of two gold
+ * diagonal stripes; on the right a serif heading with its key words in gold, a paragraph, a gold
+ * "Speak with Riyaz" button and a box of figures (RERA certified, years, customers).
  *
- * What moves:
- * - Scroll. The word behind drifts one way and the portrait the other, so they separate as the
- *   section is passed; the portrait also breathes from 1.06 to 1 and back. Both are run through a
- *   spring, so the movement keeps going for a beat after the scroll stops.
- * - Pointer. A soft gold light follows the cursor behind the portrait, and the word leans a few
- *   pixels towards it. Both are written to motion values, so neither re-renders the tree.
- * - Arrival. The words of the heading rise out of their own clipped boxes, the portrait fades up,
- *   and the two columns follow, on the overdamped springs the reference was measured at.
- * - Hover. The portrait lifts and warms, the underline wipes across in gold and the arrow travels.
+ * Every word, the portrait and the figures come from the content document (statement.*); words of
+ * the title between *asterisks* are set in gold.
  *
- * `prefers-reduced-motion` keeps the gold and the layout and drops the movement.
+ * Motion: the stripes draw down from the top, the portrait rises in, the right column follows; while
+ * the section is passed the stripes and the portrait drift apart a little. Reduced motion keeps the
+ * layout and drops the movement.
  * ---------------------------------------------------------------------------------------------- */
 
-const sans = Onest({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-project-sans", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-project-serif", display: "swap" });
+const serif = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-profile-serif", display: "swap" });
+const SERIF = `var(--font-profile-serif), Georgia, serif`;
 
-/* Palette. The golds are the site's own tokens, which is what ties this section to the rest. */
-const BG = "#000000";
-const FG = "#F5F5F5";
-const MUTED = "#6B6B72";
-
-const STACK_SANS = `var(--font-project-sans), -apple-system, "system-ui", "Segoe UI", sans-serif`;
-const STACK_SERIF = `var(--font-project-serif), Georgia, serif`;
-/** The arrow is not in Onest; pinning it to the generated fallback keeps the line its measured width. */
-const STACK_ARROW = `"Onest Fallback", sans-serif`;
-
-/* Overdamped springs, each quoted by the two real roots it was fitted to:
- * stiffness = r1 * r2, damping = r1 + r2, mass 1. */
-const SPRING_IMAGE: Transition = { type: "spring", stiffness: 410, damping: 67, mass: 1 }; // -6.86, -60
-const SPRING_WORD: Transition = { type: "spring", stiffness: 600, damping: 70, mass: 1 }; //  -10.05, -60
-const SPRING_COLUMN: Transition = { type: "spring", stiffness: 75, damping: 21, mass: 1 }; //  -4.72, -16
-const WORD_STAGGER = 0.06;
-const DELAY_COLUMN_LEFT = 0.31;
-const DELAY_COLUMN_RIGHT = 0.49;
-
-/** Smooths the scroll-driven movement so it settles rather than stops dead. */
+const SPRING: Transition = { type: "spring", stiffness: 75, damping: 21, mass: 1 };
 const DRIFT_SPRING = { stiffness: 70, damping: 22, mass: 0.6 } as const;
-/** How far the word and the portrait travel across a full pass of the section. */
-const WORD_TRAVEL = 90;
-const PORTRAIT_TRAVEL = 36;
-
-const GUTTER = "px-6 min-[768px]:px-10 min-[1024px]:px-14";
-const EASE_UI = "transition-colors duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]";
-
-/** The roman words of the heading: each is clipped by its wrapper and rises out of it. */
-function Run({ words, show, from }: { words: string[]; show: boolean; from: number }) {
-  return (
-    <span style={{ display: "inline" }}>
-      {words.map((word, i) => (
-        <span key={`${word}-${i}`} style={{ display: "inline-block", overflow: "hidden", verticalAlign: "top", paddingBottom: "0.1em", marginRight: i === words.length - 1 ? 0 : "0.25em" }}>
-          <motion.span
-            style={{ display: "inline-block" }}
-            initial={{ opacity: 0, y: "110%" }}
-            animate={show ? { opacity: 1, y: "0%" } : undefined}
-            transition={{ ...SPRING_WORD, delay: (from + i) * WORD_STAGGER }}
-          >
-            {word}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function ArrowDown() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-y-1" aria-hidden="true">
-      <path d="M12 5v14" />
-      <path d="m19 12-7 7-7-7" />
-    </svg>
-  );
-}
+const GOLD_BAND = "linear-gradient(180deg, #e6cf8f 0%, #d4af4f 45%, rgba(201,169,98,0) 100%)";
 
 export function StatementSection() {
   const { statement } = useSiteContent();
   const reduced = useReducedMotion() ?? false;
   const sectionRef = useRef<HTMLElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(bodyRef, { once: true, amount: 0.35 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.3 });
   const show = reduced || inView;
 
-  /* Scroll: 0 as the section's top meets the bottom of the screen, 1 as its bottom leaves the top. */
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const wordDrift = useSpring(useTransform(scrollYProgress, [0, 1], [WORD_TRAVEL, -WORD_TRAVEL]), DRIFT_SPRING);
-  const portraitDrift = useSpring(useTransform(scrollYProgress, [0, 1], [-PORTRAIT_TRAVEL, PORTRAIT_TRAVEL]), DRIFT_SPRING);
-  const portraitScale = useSpring(useTransform(scrollYProgress, [0, 0.5, 1], [1.06, 1, 1.06]), DRIFT_SPRING);
+  const stripeDrift = useSpring(useTransform(scrollYProgress, [0, 1], [-50, 50]), DRIFT_SPRING);
+  const portraitDrift = useSpring(useTransform(scrollYProgress, [0, 1], [24, -24]), DRIFT_SPRING);
 
   if (!statement.enabled) return null;
 
   const rise = (delay: number) => ({
-    initial: { opacity: 0, y: 14 } as const,
+    initial: { opacity: 0, y: 18 } as const,
     animate: show ? ({ opacity: 1, y: 0 } as const) : undefined,
-    transition: { ...SPRING_COLUMN, delay },
+    transition: { ...SPRING, delay },
   });
-  const lead = statement.heading.lead.split(/\s+/).filter(Boolean);
-  const tail = statement.heading.tail.split(/\s+/).filter(Boolean);
 
   return (
-    <section
-      ref={sectionRef}
-      id="about"
-      aria-label={statement.word}
-      className={`${sans.variable} ${serif.variable} group/section flex min-h-svh w-full flex-col`}
-      style={{ backgroundColor: BG, color: FG, fontFamily: STACK_SANS }}
-    >
-      <div ref={bodyRef} className="relative min-h-svh flex-1 overflow-hidden">
-        {/* the word, drifting with scroll, positioned high behind head and shoulders */}
-        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 flex items-start justify-center pt-2 min-[768px]:pt-4 min-[1200px]:pt-6" style={reduced ? undefined : { y: wordDrift }}>
-          <span
-            className="select-none whitespace-nowrap text-[28vw] font-semibold leading-none tracking-[-0.04em] min-[768px]:text-[22vw]"
-            style={{ color: "rgba(201,169,98,0.08)" }}
-          >
-            {statement.word}
-          </span>
-        </motion.div>
-
-        {/* the portrait: entrance on the outside, drift in the middle, steady without hover effects */}
-        <motion.div
-          className="absolute inset-0 z-[1] flex items-start justify-center pt-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={show ? { opacity: 1, y: 0 } : undefined}
-          transition={SPRING_IMAGE}
-        >
-          <motion.div className="relative flex h-full w-auto items-start" style={reduced ? undefined : { y: portraitDrift, scale: portraitScale }}>
-            <div
-              className="relative h-full w-auto"
-              style={{
-                aspectRatio: "747 / 1024",
-                WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 65%, transparent 95%)",
-                maskImage: "linear-gradient(to bottom, black 0%, black 65%, transparent 95%)",
-              }}
-            >
-              {statement.image ? (
-                <Image src={statement.image} alt="Riyaz" fill priority sizes="(max-width: 768px) 100vw, 100vh" className="object-contain object-top" />
-              ) : null}
-            </div>
+    <section ref={sectionRef} id="about" aria-label={statement.word || "About us"} className={`${serif.variable} relative w-full overflow-hidden bg-black text-[#f5f5f5]`}>
+      <div className={`${CONTENT_MAX} grid grid-cols-1 items-center gap-6 px-5 pt-20 tablet:px-10 desktop:min-h-svh desktop:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] desktop:gap-14 desktop:pt-0`}>
+        {/* portrait, in front of the gold stripes */}
+        <div className="relative h-[58svh] min-h-[380px] tablet:h-[70svh] desktop:h-svh">
+          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={reduced ? undefined : { y: stripeDrift }}>
+            <motion.span
+              className="absolute left-[46%] top-[-8%] block h-[74%] w-[13%] min-w-[48px] origin-top -skew-x-[22deg]"
+              style={{ background: GOLD_BAND }}
+              initial={{ scaleY: reduced ? 1 : 0 }}
+              animate={show ? { scaleY: 1 } : undefined}
+              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            />
+            <motion.span
+              className="absolute left-[64%] top-[-8%] block h-[62%] w-[3px] origin-top -skew-x-[22deg]"
+              style={{ background: GOLD_BAND }}
+              initial={{ scaleY: reduced ? 1 : 0 }}
+              animate={show ? { scaleY: 1 } : undefined}
+              transition={{ duration: 1.1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            />
           </motion.div>
-        </motion.div>
-
-        {/* the writing, sat on the bottom edge */}
-        <div className={`absolute inset-x-0 bottom-0 z-10 pb-8 min-[768px]:pb-10 ${GUTTER}`}>
-          <div className="grid grid-cols-12 items-end gap-x-6 gap-y-7">
-            <motion.div className="col-span-12 min-[768px]:col-span-7" {...rise(DELAY_COLUMN_LEFT)}>
-              <h2 className="max-w-3xl text-balance text-[clamp(2rem,5.4vw,5.25rem)] font-semibold leading-[0.95] tracking-[-0.03em]">
-                <Run words={lead} show={show} from={0} />{" "}
-                <span style={{ fontFamily: STACK_SERIF, fontStyle: "italic", fontWeight: 400, color: "var(--color-gold-light)" }}>{statement.heading.italic}</span>{" "}
-                <Run words={tail} show={show} from={lead.length + 1} />
-              </h2>
+          {statement.image && (
+            <motion.div className="absolute inset-x-0 bottom-0 flex h-[90%] justify-center desktop:h-[84%]" {...rise(0.15)}>
+              <motion.div
+                className="relative h-full"
+                style={{
+                  aspectRatio: "747 / 1024",
+                  WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%)",
+                  maskImage: "linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%)",
+                  ...(reduced ? {} : { y: portraitDrift }),
+                }}
+              >
+                <Image src={statement.image} alt={statement.word || "Our founder"} fill sizes="(min-width: 1200px) 560px, 80vw" quality={90} className="object-contain object-bottom" />
+              </motion.div>
             </motion.div>
+          )}
+        </div>
 
-            <motion.div className="col-span-12 min-[768px]:col-span-4 min-[768px]:col-start-9 min-[768px]:pb-2" {...rise(DELAY_COLUMN_RIGHT)}>
-              {/* a gold hairline, the same accent the rest of the page uses to open a column */}
-              <motion.span
-                aria-hidden="true"
-                className="mb-5 block h-px w-full origin-left"
-                style={{ backgroundColor: "var(--color-gold)" }}
-                initial={{ scaleX: 0 }}
-                animate={show ? { scaleX: 1 } : undefined}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: DELAY_COLUMN_RIGHT + 0.15 }}
-              />
-              <p className="mb-6 max-w-md text-pretty text-[14px] leading-relaxed min-[768px]:text-[15px]" style={{ color: "rgba(245,245,245,0.7)" }}>
-                {statement.paragraph}
-              </p>
-              <div className="flex items-center gap-5">
-                <a href={statement.cta.href} className={`group inline-flex items-center gap-2 text-sm font-medium outline-none hover:text-[var(--color-gold-light)] focus-visible:text-[var(--color-gold-light)] ${EASE_UI}`}>
-                  <span className="relative block pb-0.5">
-                    {statement.cta.label}
-                    {/* the rule beneath wipes across in gold */}
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 block h-px" style={{ backgroundColor: "rgba(245,245,245,0.4)" }} />
-                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 block h-px origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100" style={{ backgroundColor: "var(--color-gold)" }} />
-                  </span>
-                  <ArrowDown />
-                </a>
-                <a href={statement.secondary.href} className={`text-sm outline-none hover:text-[var(--color-gold-light)] focus-visible:text-[var(--color-gold-light)] ${EASE_UI}`} style={{ color: MUTED }}>
-                  {statement.secondary.label} <span style={{ fontFamily: STACK_ARROW }}>→</span>
-                </a>
-              </div>
-            </motion.div>
-          </div>
+        {/* the writing */}
+        <div className="relative z-10 flex flex-col gap-7 pb-20 tablet:gap-8 desktop:py-24">
+          <motion.h2 className="max-w-[640px] text-balance text-[38px] font-bold leading-[1.04] tracking-[-0.01em] tablet:text-[52px] desktop:text-[clamp(52px,4.4vw,68px)]" style={{ fontFamily: SERIF }} {...rise(0.25)}>
+            {goldRuns(statement.title).map((run, i) =>
+              run.gold ? (
+                <span key={i} style={{ color: "var(--color-gold)" }}>{run.text}</span>
+              ) : (
+                <span key={i}>{run.text}</span>
+              ),
+            )}
+          </motion.h2>
+
+          {statement.paragraph && (
+            <motion.p className="max-w-[580px] text-pretty font-inter text-[15px] leading-[24px] text-white/75 tablet:text-[16px] tablet:leading-[26px]" {...rise(0.35)}>
+              {statement.paragraph}
+            </motion.p>
+          )}
+
+          <motion.div className="flex flex-wrap items-center gap-x-7 gap-y-4" {...rise(0.45)}>
+            {statement.cta.label && (
+              <a
+                href={statement.cta.href}
+                className="group inline-flex items-center gap-2.5 rounded-[12px] px-8 py-4 font-inter text-[15px] font-semibold text-black outline-none transition-[filter,box-shadow] duration-300 hover:brightness-110 hover:shadow-[0_0_28px_rgba(230,207,143,0.4)] focus-visible:shadow-[0_0_0_2px_#000,0_0_0_4px_var(--color-gold-light)]"
+                style={{ background: "linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 100%)" }}
+              >
+                {statement.cta.label}
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} aria-hidden="true" />
+              </a>
+            )}
+            {statement.secondary.label && (
+              <a href={statement.secondary.href} className="font-inter text-[14px] text-white/60 outline-none transition-colors duration-300 hover:text-[color:var(--color-gold-light)] focus-visible:text-[color:var(--color-gold-light)]">
+                {statement.secondary.label} →
+              </a>
+            )}
+          </motion.div>
+
+          {statement.stats.length > 0 && (
+            <motion.dl
+              className="grid max-w-[580px] grid-cols-3 gap-4 rounded-[18px] border bg-white/[0.02] px-5 py-5 tablet:gap-6 tablet:px-7 tablet:py-6"
+              style={{ borderColor: "rgba(201,169,98,0.35)" }}
+              {...rise(0.55)}
+            >
+              {statement.stats.map((stat, i) => (
+                <div key={i} className="flex flex-col-reverse gap-1">
+                  <dt className="font-inter text-[12px] leading-[16px] text-white/60 tablet:text-[13px]">{stat.label}</dt>
+                  <dd className="text-[24px] font-bold leading-none tablet:text-[30px]" style={{ fontFamily: SERIF, color: "var(--color-gold)" }}>{stat.value}</dd>
+                </div>
+              ))}
+            </motion.dl>
+          )}
         </div>
       </div>
     </section>

@@ -18,8 +18,9 @@ import { cn } from "@/lib/utils";
  *   than the screen (the phone layout, where it sits behind a long stack of cards): a ratio of its
  *   own height would never reach the threshold there.
  * - `rate` is applied on load and re-applied on every play, since some engines reset the rate when
- *   the source (re)loads. 0.5 on a 30fps source shows each frame twice, the slowest rate that still
- *   reads as smooth; going lower makes the steps visible.
+ *   the source (re)loads. Below 1 each frame is held for longer and the motion reads as steps (the
+ *   client called the services video at 0.5 "not smooth"), so slow it in the file, not here.
+ * - The element is promoted to its own compositor layer so the zoom over it never re-rasterises it.
  * - With `prefers-reduced-motion` the video stays on its first frame.
  * ---------------------------------------------------------------------------------------------- */
 
@@ -27,7 +28,7 @@ const PLAY_AT = 0.3;
 /** Fine-grained thresholds so the observer reports as the visible share changes. */
 const THRESHOLDS = Array.from({ length: 21 }, (_, i) => i / 20);
 
-export function SectionVideo({ src, rate = 0.5, className }: { src: string; rate?: number; className?: string }) {
+export function SectionVideo({ src, rate = 1, className }: { src: string; rate?: number; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -78,7 +79,7 @@ export function SectionVideo({ src, rate = 0.5, className }: { src: string; rate
       disableRemotePlayback
       aria-hidden="true"
       tabIndex={-1}
-      className={cn("pointer-events-none absolute inset-0 h-full w-full object-cover", className)}
+      className={cn("pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover", className)}
     />
   );
 }

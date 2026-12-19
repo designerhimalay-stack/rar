@@ -1,5 +1,5 @@
 import { AGENCY_SERVICES, AGENCY_SERVICES_SECTION, CONTACT, DEALS, DEALS_SECTION, DEALS_SIZES, DEALS_VISIT, HERO, PROJECT_MARQUEE, PROJECT_MARQUEE_SECTION, PROJECT_TABS_SECTION, SCATTER_SECTION, SITE_FOOTER, STATS_TICKER } from "@/lib/content";
-import type { MediaItem, Property, SiteContent } from "@/lib/cms/schema";
+import type { Area, MediaItem, Property, Review, SiteContent, TrustItem } from "@/lib/cms/schema";
 
 /* ------------------------------------------------------------------------------------------------
  * The first content document: today's hard-coded copy and photos, plus a set of Dubai property
@@ -10,6 +10,9 @@ import type { MediaItem, Property, SiteContent } from "@/lib/cms/schema";
 const NOW = "2026-09-20T00:00:00.000Z";
 
 const SEED_IMAGES: { src: string; alt: string }[] = [
+  // the client's own logo and mark, taken from rarproperties.ae and trimmed of their empty margins
+  { src: "/brand/rar-properties-logo.png", alt: "RAR Properties logo" },
+  { src: "/brand/rar-properties-mark.png", alt: "RAR Properties mark" },
   { src: "/images/hero-dubai-balcony.jpg", alt: "Balcony over Dubai Marina at dusk" },
   { src: "/images/hero-side-bedroom.jpg", alt: "Bedroom with sea view" },
   { src: "/images/hero-side-living.jpg", alt: "Living room with curved sofa" },
@@ -51,6 +54,58 @@ const prop = (p: Omit<Property, "id" | "updatedAt" | "archived" | "order"> & { o
   ...p,
 });
 
+/** Listed under the Hot Deals filter. */
+const HOT_DEALS = ["palm-villa", "hills-penthouse", "jvc-studio"];
+
+/** Amenities per listing, for the listings filter. */
+const AMENITIES_BY_SLUG: Record<string, string[]> = {
+  "marina-residence-2br": ["Balcony", "Built-in Wardrobes", "Central Air Conditioning", "Covered Parking", "Shared Pool", "Shared Gym", "Security", "View of Water"],
+  "downtown-loft-1br": ["Central Air Conditioning", "Kitchen Appliances", "Shared Pool", "Shared Gym", "Concierge", "Security", "View of Landmark"],
+  "hills-penthouse": ["Balcony", "Built-in Wardrobes", "Central Air Conditioning", "Covered Parking", "Maid's Room", "Shared Pool", "Shared Gym", "Concierge", "Walk-in Closet", "View of Landmark"],
+  "jvc-studio": ["Built-in Wardrobes", "Central Air Conditioning", "Covered Parking", "Shared Pool", "Shared Gym", "Children's Play Area", "Pets Allowed"],
+  "palm-villa": ["Private Pool", "Private Garden", "Maid's Room", "Covered Parking", "Built-in Wardrobes", "Walk-in Closet", "Security", "View of Water"],
+  "ranches-villa": ["Private Garden", "Maid's Room", "Covered Parking", "Shared Pool", "Children's Play Area", "Pets Allowed", "Security"],
+  "damac-hills-villa": ["Private Pool", "Private Garden", "Maid's Room", "Covered Parking", "Walk-in Closet", "Security"],
+  "creek-townhouse": ["Balcony", "Covered Parking", "Shared Pool", "Shared Gym", "View of Water", "View of Landmark"],
+  "marina-gate-rental-1br": ["Balcony", "Central Air Conditioning", "Kitchen Appliances", "Covered Parking", "Shared Pool", "Shared Gym", "Concierge", "View of Water"],
+  "hills-rental-townhouse": ["Private Garden", "Maid's Room", "Covered Parking", "Shared Pool", "Children's Play Area", "Pets Allowed"],
+};
+
+/** Under the hero's introduction (feedback 1.3). */
+const TRUST: TrustItem[] = [
+  { icon: "shield", label: "Trusted Expertise" },
+  { icon: "diamond", label: "Premium Properties" },
+  { icon: "handshake", label: "Invest with Confidence" },
+  { icon: "badge", label: "RERA Certified" },
+  { icon: "award", label: "20+ years expert knowledge" },
+];
+
+/**
+ * SAMPLES ONLY, to show the cards. They are not real clients and must be replaced with genuine
+ * client feedback in the admin (Work band → Client feedback) before the site goes live.
+ */
+const REVIEWS: Review[] = [
+  { quote: "They listened to what we actually needed and came back with three homes that fit, not thirty that didn't. We moved in within two months.", name: "Client name", detail: "Bought a villa · Arabian Ranches", rating: 5 },
+  { quote: "Clear advice on the off-plan payment plan and honest numbers on the rental yield. No pressure at any point.", name: "Client name", detail: "Invested off-plan · Dubai Hills Estate", rating: 5 },
+  { quote: "Buying from abroad felt simple. Every document, every appointment and every question was handled for us.", name: "Client name", detail: "Overseas buyer · Dubai Marina", rating: 5 },
+  { quote: "Our apartment was let within a fortnight, to tenants they had vetted, at the rent they said it would achieve.", name: "Client name", detail: "Landlord · Jumeirah Village Circle", rating: 5 },
+  { quote: "They found us an office with the right licence in a week, and negotiated a better rent than we expected.", name: "Client name", detail: "Leased an office · Business Bay", rating: 5 },
+  { quote: "Patient, knowledgeable and always on the phone when we needed them. We will buy with them again.", name: "Client name", detail: "Bought an apartment · Downtown Dubai", rating: 5 },
+];
+
+/**
+ * Areas and Communities (feedback §7). Only Dubai Marina has a photograph of the area itself; the
+ * others use interiors until the agency supplies area photographs (admin → Areas).
+ */
+const AREAS: Area[] = [
+  { name: "Dubai Marina", image: "/images/hero-dubai-balcony.jpg", match: "Dubai Marina" },
+  { name: "Downtown Dubai", image: "/images/hero-side-living.jpg", match: "Downtown Dubai" },
+  { name: "Business Bay", image: "/images/project-corporate-office.png", match: "Business Bay" },
+  { name: "JVC", image: "/images/gallery-studio-six.png", match: "Jumeirah Village Circle" },
+  { name: "Palm Jumeirah", image: "/images/deals-pool-terrace.jpg", match: "Palm Jumeirah" },
+  { name: "Dubai Hills Estate", image: "/images/deals-feature.jpg", match: "Dubai Hills Estate" },
+];
+
 /** Dubai proxies (AED, sq ft). Residential ~AED 1,300–2,800/sq ft, offices ~1,750, warehouses ~600–800, villas ~1,800–4,600. */
 const properties: Property[] = [
   prop({ slug: "marina-residence-2br", name: "Marina Residence", category: "Residential", community: "Dubai Marina", type: "Apartment", status: "Ready", priceAed: 2_950_000, areaSqft: 1_450, bedrooms: 2, bathrooms: 3, unitsAvailable: 4, handover: "Ready", developer: "Emaar", images: ["/images/deals-bedroom.jpg", "/images/hero-side-living.jpg", "/images/hero-dubai-balcony.jpg"], highlights: ["Full marina view", "Wraparound terrace", "Two parking bays", "Chiller-free"], description: "A corner two-bedroom on a high floor with the marina on two sides, a wraparound terrace and a fitted kitchen open to the living room.", featured: true, order: 1 }),
@@ -66,13 +121,18 @@ const properties: Property[] = [
   prop({ slug: "ranches-villa", name: "Ranches Family Villa", category: "Villas", community: "Arabian Ranches III", type: "Villa", status: "Ready", priceAed: 6_800_000, areaSqft: 3_800, bedrooms: 4, bathrooms: 5, unitsAvailable: 2, handover: "Ready", developer: "Emaar", images: ["/images/deals-feature.jpg", "/images/deals-dining.jpg"], highlights: ["Single row", "Landscaped garden", "Maid's room", "Near the school"], description: "A single-row four-bedroom on a landscaped plot, a short walk from the community school.", featured: true, order: 2 }),
   prop({ slug: "damac-hills-villa", name: "Hills Golf Villa", category: "Villas", community: "DAMAC Hills", type: "Villa", status: "Off-plan", priceAed: 9_200_000, areaSqft: 5_100, bedrooms: 5, bathrooms: 6, unitsAvailable: 3, handover: "Q1 2028", developer: "DAMAC", images: ["/images/project-serenity-villa.jpg", "/images/deals-pool-terrace.jpg"], highlights: ["Golf course frontage", "Private pool", "80/20 payment plan"], description: "A five-bedroom on the golf course with a private pool, on an 80/20 plan with handover in 2028.", featured: true, order: 3 }),
   prop({ slug: "creek-townhouse", name: "Canal Townhouse", category: "Villas", community: "Dubai Creek Harbour", type: "Townhouse", status: "Off-plan", priceAed: 4_600_000, areaSqft: 2_650, bedrooms: 3, bathrooms: 4, unitsAvailable: 5, handover: "Q3 2027", developer: "Emaar", images: ["/images/hero-side-living.jpg", "/images/gallery-croft-end.png"], highlights: ["Waterfront", "Own mooring", "Roof terrace"], description: "A three-storey townhouse on the water with its own mooring and a roof terrace towards the creek.", featured: false, order: 4 }),
-];
+  // Two lettings, so the Rent menu link has something to show. Prices are per year.
+  prop({ slug: "marina-gate-rental-1br", name: "Marina Gate One-Bed", listing: "Rent", category: "Residential", community: "Dubai Marina", type: "Apartment", status: "Ready", priceAed: 135_000, areaSqft: 860, bedrooms: 1, bathrooms: 2, unitsAvailable: 1, handover: "Ready", developer: "Select Group", images: ["/images/hero-dubai-balcony.jpg", "/images/hero-side-bedroom.jpg"], highlights: ["Marina view", "Furnished", "Available now"], description: "A furnished one-bedroom with a balcony over the marina, available on an annual lease.", featured: false, order: 5 }),
+  prop({ slug: "hills-rental-townhouse", name: "Hills Family Townhouse", listing: "Rent", category: "Villas", community: "Dubai Hills Estate", type: "Townhouse", status: "Ready", priceAed: 260_000, areaSqft: 2_400, bedrooms: 3, bathrooms: 4, unitsAvailable: 1, handover: "Ready", developer: "Emaar", images: ["/images/deals-feature.jpg", "/images/deals-dining.jpg"], highlights: ["Park-facing", "Maid's room", "Close to schools"], description: "A three-bedroom townhouse facing the park, on an annual lease with up to four cheques.", featured: false, order: 5 }),
+].map((p) => ({ listing: "Sale" as const, reraNumber: "", permitNumber: "", permitQr: null, hotDeal: HOT_DEALS.includes(p.slug), amenities: AMENITIES_BY_SLUG[p.slug] ?? [], ...p }));
 
 export function seedContent(): SiteContent {
   return {
     version: 1,
     updatedAt: NOW,
+    brand: { logo: "/brand/rar-properties-logo.png", mark: "/brand/rar-properties-mark.png" },
     hero: {
+      trust: TRUST.map((t) => ({ ...t })),
       headline: [HERO.headline[0], HERO.headline[1]],
       labels: [HERO.labels[0], HERO.labels[1]],
       paragraph: HERO.paragraph,
@@ -90,21 +150,22 @@ export function seedContent(): SiteContent {
       images: PROJECT_MARQUEE.map((p) => ({ src: p.image, alt: p.alt })),
       stats: [...STATS_TICKER],
       figure: { enabled: true, value: 100, suffix: "+", label: "People we have helped find a place they love" },
+      reviews: REVIEWS.map((r) => ({ ...r })),
     },
     categories: {
       eyebrow: PROJECT_TABS_SECTION.eyebrow,
       heading: PROJECT_TABS_SECTION.heading,
       enquiry: {
-        title: "Nothing quite right?",
-        text: "Tell us what you are looking for in {category} and we will send matching options within a day.",
-        cta: "Enquire about {category}",
+        title: "Haven\u2019t found what you\u2019re looking for?",
+        text: "Tell us what you have in mind. Our team will help you discover properties that match your requirements.",
+        cta: "",
       },
       viewAll: "See all {count} {category}",
     },
     listings: {
-      eyebrow: "Every listing",
+      eyebrow: "Explore our property collection",
       heading: "Find your place in Dubai.",
-      subtitle: "Filter by category, status, size and price. Everything on our books, updated as it moves.",
+      subtitle: "Discover properties that match your lifestyle and investment goals. Browse our latest listings and filter by property type, availability, size and price, all in one place.",
       empty: "Nothing matches those filters yet. Widen them, or tell us what you are looking for and we will go and find it.",
     },
     deals: {
@@ -139,12 +200,25 @@ export function seedContent(): SiteContent {
     statement: {
       enabled: true,
       word: "Riyaz",
-      heading: { lead: "Helping you find the right place in", italic: "and around", tail: "Dubai." },
+      title: "Real Estate Is More Than Property. It\u2019s About *People*, *Trust* and *Opportunity*.",
       paragraph:
-        "RAR Properties is a dedicated agency helping buyers, investors, and families find the right property in and around Dubai. From luxury villas and waterfront penthouses to prime commercial investments, we provide curated shortlists, verified market intelligence, and hands-on guidance from initial viewing to final deed.",
-      cta: { label: "Explore properties", href: "/properties" },
-      secondary: { label: "Speak with Riyaz", href: "#contact" },
+        "Our team at RAR Properties brings together expertise, market insight and a fresh perspective to make every property move count. Together, we\u2019re committed to creating opportunities, building relationships and delivering results that matter.",
+      cta: { label: "Speak with Riyaz", href: "#contact" },
+      secondary: { label: "Explore properties", href: "/properties" },
       image: "/project/riyaz.png",
+      stats: [
+        { value: "RERA", label: "Certified" },
+        { value: "20+", label: "Years of Knowledge" },
+        { value: "100+", label: "Customers Served" },
+      ],
+    },
+    areas: {
+      enabled: true,
+      eyebrow: "Area guides",
+      heading: "Areas and Communities",
+      subtitle: "Dubai area guides covering",
+      cta: { label: "Explore all properties", href: "/properties" },
+      items: AREAS.map((a) => ({ ...a })),
     },
     visit: {
       heading: SCATTER_SECTION.heading,
@@ -157,12 +231,15 @@ export function seedContent(): SiteContent {
       marquee: SITE_FOOTER.marquee.text,
       outline: SITE_FOOTER.outline,
       copyright: SITE_FOOTER.copyright,
+      labels: { visit: SITE_FOOTER.contact.visit, call: SITE_FOOTER.contact.call, email: SITE_FOOTER.contact.email },
     },
     contact: {
       phone: CONTACT.phone,
       whatsapp: CONTACT.whatsapp,
+      rera: CONTACT.rera,
       email: CONTACT.email,
       address: CONTACT.address,
+      mapUrl: CONTACT.mapUrl,
       hours: CONTACT.hours,
       socials: CONTACT.socials.map((s) => ({ ...s })),
     },

@@ -1,6 +1,10 @@
 export interface NavLink {
   label: string;
   href: string;
+  /** Set in glowing gold (Hot Deals). */
+  glow?: boolean;
+  /** Opens the enquiry drawer with this subject instead of following the link. */
+  enquire?: string;
 }
 
 export interface HeroContent {

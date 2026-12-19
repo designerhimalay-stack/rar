@@ -67,6 +67,18 @@ model whose API key is entered on that screen.
 - [ ] Connect the enquiry form and the visit booking. Both collect and validate input and then stop:
       `sendEnquiry` and `bookVisit` do not deliver anywhere yet.
 - [ ] Point the property photographs at real listings.
+- [ ] Confirm with the client that the logo taken from rarproperties.ae (`public/brand/`) is their
+      current master; swap in an SVG or higher-resolution file if they have one (Admin → Footer & contact → Logo).
+- [ ] Replace the sample client reviews (Admin → Client feedback). The seeded ones are invented
+      samples signed "Client name" and must not be published as real feedback.
+- [ ] Fill in each listing's RERA number, Trakheesi permit number and permit QR code (Admin →
+      Properties). Until then the property page says "Available on request".
+- [ ] Replace the area photographs (Admin → Areas). Only Dubai Marina's fits; the others are
+      stand-ins from the property photos.
+- [ ] Set the real Facebook, Instagram, TikTok and LinkedIn links (Admin → Footer & contact), and
+      confirm +971 54 554 4560 (from rarproperties.ae) is also the WhatsApp number.
+
+The client feedback of 2026-12-19 and what was done about it: `docs/client-feedback/2026-12-19-plan.md`.
 
 ## Notes
 

@@ -1,77 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { BookVisit } from "@/components/sections/BookVisit";
-import { DealsGalleryRow } from "@/components/sections/DealsGalleryRow";
-import { ACCENT, Caption, Card, StepNumber, TICK } from "@/components/sections/DealsPrimitives";
-import { DEALS_PRICE_CTA } from "@/lib/content";
+import { ACCENT, Card, MUTED } from "@/components/sections/DealsPrimitives";
+import { PhotoAlbum } from "@/components/ui/PhotoAlbum";
+import { listingPrice } from "@/components/sections/PropertyCard";
 import { useSiteContent } from "@/lib/cms/context";
-import { findProperty, isRemoteImage, pricePerSqft } from "@/lib/cms/schema";
-import { useEnquiry } from "@/components/enquiry/EnquiryContext";
+import { findProperty, isRemoteImage, sqftLabel, type Property } from "@/lib/cms/schema";
+import { LABEL } from "@/lib/design";
 
 /* ------------------------------------------------------------------------------------------------
  * DealsCards
  *
- * Hot deals on the property, in the card language of the project reference's process cards
- * (measured 2026-09-18, see docs/research/components/process-cards.spec.md) recomposed as a
- * minimal bento at the user's request: different widths, different positions, a different
- * composition per card, and each illustration cut down to its essence.
+ * The hot deal, as a bento in the card language of the project reference's process cards
+ * (docs/research/components/process-cards.spec.md). After the client's feedback (§5):
  *
- * Layout (desktop, 1236px = three 412px columns, all cells sharing 1px dashed lines):
- *   row 1  [ photograph ....................... wide ] [ 01 Book a visit ]
- *   row 2  [ 02 Pricing ] [ hover row of featured units ..... wide ]
- * The wide/narrow alternation gives the rhythm; a large muted number anchors every card. The
- * reserved-share gauge, the extras ticker and the offer band were removed on request while the
- * user re-plans the content; the wide top-left cell carries a photograph and the wide bottom-right
- * cell the project reference's hover row (DealsGalleryRow).
+ *   row 1  [ photograph ....................... wide ] [ Book a private viewing: text, month, times ]
+ *   row 2  [ the property in points ] [ slideshow of its photos, click to enlarge ...... wide ]
  *
- * Illustrations, each a single idea tied to its deal:
- *   01 the seven days from today; click one and the card becomes a month calendar with visit times
- *      and a Book button (BookVisit.tsx)
- *   02 one ruler along the bottom edge with unit sizes beneath, drifting at the source's 10px/s
- * Colours and the shared primitives (number, caption, card, tokens) live in DealsPrimitives.tsx.
+ * The step numbers ("01", "02") are gone; the price card ("From AED … per sq ft", the ruler and
+ * "Request the price list") is replaced by the property's details as points; the room row is
+ * replaced by a slideshow (PhotoAlbum) that opens full screen on a click.
+ * Phone: the cells become a swipe carousel with gold dots. Tablet: two columns. Desktop: three.
  * ---------------------------------------------------------------------------------------------- */
-
-/* ----------------------------------- 02 ruler ------------------------------------------------ */
-
-function Ruler({ tall, short, shortCount, gap, speed, height }: { tall: number; short: number; shortCount: number; gap: number; speed: number; height: number }) {
-  const reduceMotion = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(348);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => setWidth(el.clientWidth);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  const x = useMotionValue(0);
-  const unit = (shortCount + 1) * (1 + gap);
-  useAnimationFrame((_, delta) => {
-    if (reduceMotion) return;
-    const next = x.get() + (speed * delta) / 1000;
-    x.set(((next % unit) + unit) % unit - unit);
-  });
-  const units = Math.ceil(width / unit) + 2;
-  return (
-    <div ref={ref} className="w-full overflow-hidden" style={{ height }}>
-      <motion.div className="flex items-end" style={{ x, gap, height }}>
-        {Array.from({ length: units }).map((_, u) =>
-          Array.from({ length: shortCount + 1 }).map((__, i) => (
-            <span key={`${u}-${i}`} className="w-px shrink-0" style={{ height: i === 0 ? tall : short, backgroundColor: TICK, borderRadius: i === 0 ? "0 0 90px 90px" : 0 }} />
-          )),
-        )}
-      </motion.div>
-    </div>
-  );
-}
-
-/* ----------------------------------- cards --------------------------------------------------- */
 
 const PHONE_QUERY = "(max-width: 809px)";
 function subscribeToPhone(onChange: () => void) {
@@ -80,20 +35,47 @@ function subscribeToPhone(onChange: () => void) {
   return () => mq.removeEventListener("change", onChange);
 }
 
-/**
- * Phone: the four cells become a swipe carousel (one card at a time, snapping), so the section is
- * one screen tall instead of four; gold dots track the position. Tablet: two columns. Desktop: the
- * three-column bento.
- */
+/** The property, in points: what it is, where, its size and rooms, price, status and highlights. */
+function DetailPoints({ property }: { property: Property }) {
+  const points = [
+    `${property.type} in ${property.community}`,
+    property.bedrooms !== null ? (property.bedrooms === 0 ? "Studio layout" : `${property.bedrooms} bedrooms`) : null,
+    property.bathrooms !== null ? `${property.bathrooms} bathrooms` : null,
+    `${sqftLabel(property.areaSqft)} built-up area`,
+    `${property.status === "Off-plan" ? "From" : "Asking"} ${listingPrice(property)}`,
+    property.status === "Off-plan" ? `Off-plan, handover ${property.handover}` : "Ready to move in",
+    property.developer ? `By ${property.developer}` : null,
+    ...property.highlights,
+  ].filter((p): p is string => !!p);
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <p className={LABEL} style={{ color: ACCENT }}>Property details</p>
+        <h4 className="font-display text-[22px] font-normal leading-[1.15] text-white">{property.name}</h4>
+      </div>
+      <ul className="flex flex-col">
+        {points.map((p) => (
+          <li key={p} className="flex items-start gap-3 border-b border-dashed py-2.5 font-inter text-[14px] font-medium leading-[20px] text-white/85" style={{ borderColor: "rgba(255,255,255,0.14)" }}>
+            <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={2} style={{ color: ACCENT }} />
+            {p}
+          </li>
+        ))}
+      </ul>
+      <Link href={`/property/${property.slug}`} className={cn(LABEL, "hit-slop group flex w-fit items-center gap-2 py-1 outline-none transition-colors hover:text-[var(--color-gold-light)] focus-visible:text-[var(--color-gold-light)]")} style={{ color: ACCENT }}>
+        View the property
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1"><path d="M2 7h9.5M8 3.5L11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </Link>
+    </div>
+  );
+}
+
 export function DealsCards({ className }: { className?: string }) {
-  const enquiry = useEnquiry();
   const content = useSiteContent();
   const { deals } = content;
   const property = findProperty(content, deals.propertyId);
   const altFor = (src: string) => content.media.find((m) => m.src === src)?.alt ?? property?.name ?? "";
   const photo = deals.photoOverride ?? property?.images[0] ?? "/images/deals-feature.jpg";
-  const priceTitle = deals.pricing.title ?? (property ? `From AED ${pricePerSqft(property).toLocaleString("en-US")} per sq ft` : "Launch pricing");
-  const gallery = deals.gallery ?? (property ? property.images.map((src) => ({ src, alt: altFor(src), title: property.name })) : []);
+  const slides = (deals.gallery ?? (property ? property.images.map((src) => ({ src, alt: altFor(src), title: property.name })) : [])).map((g) => ({ src: g.src, alt: g.alt || g.title }));
   const isPhone = useSyncExternalStore(subscribeToPhone, () => window.matchMedia(PHONE_QUERY).matches, () => false);
   const trackRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
@@ -103,36 +85,31 @@ export function DealsCards({ className }: { className?: string }) {
     const step = el.firstElementChild ? (el.firstElementChild as HTMLElement).offsetWidth + 12 : el.clientWidth;
     setPage(Math.round(el.scrollLeft / step));
   };
+  const phoneCell = isPhone && "min-h-[440px] w-[84vw] shrink-0 snap-center p-5";
   const cells = [
-    <Card key="photo" className={cn(isPhone ? "min-h-[440px] w-[84vw] shrink-0 snap-center p-5" : "tablet:col-span-2")}>
+    <Card key="photo" className={cn(isPhone ? phoneCell : "tablet:col-span-2")}>
       <div className="relative min-h-[256px] flex-1 overflow-hidden">
-        <Image src={photo} alt={altFor(photo)} fill sizes="(min-width: 810px) 760px, 90vw" unoptimized={isRemoteImage(photo)} className="object-cover" />
+        <Image src={photo} alt={altFor(photo)} fill sizes="(min-width: 810px) 760px, 90vw" quality={90} unoptimized={isRemoteImage(photo)} className="object-cover" />
       </div>
     </Card>,
-    <Card key="visit" className={cn(isPhone && "min-h-[440px] w-[84vw] shrink-0 snap-center p-5")}>
+    <Card key="visit" className={cn(phoneCell)}>
       <BookVisit settings={deals.booking} visit={deals.visit} />
     </Card>,
-    <Card key="price" className={cn("justify-between gap-10", isPhone && "min-h-[440px] w-[84vw] shrink-0 snap-center p-5")}>
-        <div className="flex flex-col gap-10">
-          <StepNumber n={2} />
-          <div className="flex flex-col gap-5">
-            <Caption title={priceTitle} description={deals.pricing.description} />
-            <button type="button" onClick={() => enquiry.open("Price list")} className="hit-slop group flex w-fit cursor-pointer items-center gap-2 py-1 font-inter text-[11px] font-medium uppercase leading-[14px] tracking-[0.44px] outline-none transition-colors hover:text-[var(--color-gold-light)] focus-visible:text-[var(--color-gold-light)]" style={{ color: ACCENT }}>
-              {DEALS_PRICE_CTA}
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1"><path d="M2 7h9.5M8 3.5L11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
-          </div>
-        </div>
-        <div className="flex flex-col gap-2">
-          <Ruler tall={28} short={14} shortCount={7} gap={7} speed={-10} height={28} />
-          <div className="flex justify-between font-inter text-[12px] font-medium leading-[16.8px]" style={{ color: ACCENT }}>
-            {deals.pricing.sizes.map((n) => <span key={n}>{n}</span>)}
-          </div>
-        </div>
-      </Card>,
-    <Card key="gallery" className={cn(isPhone ? "min-h-[440px] w-[84vw] shrink-0 snap-center p-5" : "tablet:col-span-2")}>
-      <DealsGalleryRow items={gallery} />
-    </Card>,
+    ...(property
+      ? [
+          <Card key="details" className={cn("justify-between", phoneCell)}>
+            <DetailPoints property={property} />
+          </Card>,
+        ]
+      : []),
+    ...(slides.length
+      ? [
+          <Card key="slides" className={cn(isPhone ? phoneCell : "tablet:col-span-2", "justify-center gap-3")}>
+            <PhotoAlbum photos={slides} aspect={isPhone ? "aspect-[4/3]" : "aspect-[16/10]"} autoplay={4500} thumbs={!isPhone} swipe={!isPhone} sizes="(min-width: 1200px) 760px, 90vw" />
+            <p className="font-inter text-[12px] font-medium" style={{ color: MUTED }}>Click a photo to see it full screen.</p>
+          </Card>,
+        ]
+      : []),
   ];
 
   if (isPhone) {

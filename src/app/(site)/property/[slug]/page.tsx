@@ -27,7 +27,7 @@ export default async function PropertyPage({ params }: Params) {
   const property = findProperty(await readContent(), slug);
   if (!property || property.archived) notFound();
   return (
-    <main id="top" className="flex w-full flex-col items-center overflow-clip bg-cream">
+    <main id="top" className="flex w-full flex-col items-center overflow-clip bg-black">
       <Navbar />
       <PropertyDetail property={property} />
       <SiteFooter />

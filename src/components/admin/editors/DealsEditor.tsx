@@ -1,7 +1,7 @@
 "use client";
 
 import type { EditorProps } from "@/components/admin/AdminApp";
-import { findProperty, pricePerSqft } from "@/lib/cms/schema";
+import { findProperty } from "@/lib/cms/schema";
 import { Button, Card, Field, ListEditor, NumberInput, Select, TextArea, TextInput, Toggle } from "@/components/admin/ui";
 import { ImageSlot } from "@/components/admin/MediaPicker";
 
@@ -11,7 +11,6 @@ export function DealsEditor({ content, update, setMedia }: EditorProps) {
   const setBooking = (patch: Partial<typeof d.booking>) => set({ booking: { ...d.booking, ...patch } });
   const live = content.properties.filter((p) => !p.archived);
   const property = findProperty(content, d.propertyId);
-  const derivedTitle = property ? `From AED ${pricePerSqft(property).toLocaleString("en-US")} per sq ft` : "Launch pricing";
   return (
     <>
       <Card title="Header">
@@ -20,7 +19,7 @@ export function DealsEditor({ content, update, setMedia }: EditorProps) {
           <Field label="Heading"><TextInput value={d.heading} onChange={(v) => set({ heading: v })} /></Field>
         </div>
       </Card>
-      <Card title="The property on offer" hint="Its cover photo fills the first cell, its price sets the price card and its photos fill the room row, unless you override them below.">
+      <Card title="The property on offer" hint="Its cover photo fills the first cell, its details are listed as points (type, rooms, size, price, status, developer and highlights, all from the property's own listing) and its photos fill the slideshow, unless you override them below.">
         <Field label="Property">
           <Select value={d.propertyId ?? ""} onChange={(v) => set({ propertyId: v || null })} options={[{ value: "", label: "None" }, ...live.map((p) => ({ value: p.id, label: `${p.name} · ${p.community}` }))]} />
         </Field>
@@ -29,31 +28,19 @@ export function DealsEditor({ content, update, setMedia }: EditorProps) {
           <p className="font-inter text-[13px] font-medium leading-5 text-[var(--color-ink-2)]">Leave empty to show the property&rsquo;s cover photo{property ? ` (${property.images[0]?.split("/").pop() ?? "none"})` : ""}.</p>
         </div>
       </Card>
-      <Card title="Card 01 · Book a visit">
+      <Card title="Book a private viewing" hint="The words over the calendar.">
         <Field label="Title"><TextInput value={d.visit.title} onChange={(v) => set({ visit: { ...d.visit, title: v } })} /></Field>
         <Field label="Text"><TextArea value={d.visit.description} onChange={(v) => set({ visit: { ...d.visit, description: v } })} /></Field>
       </Card>
-      <Card title="Card 02 · Price">
-        <Toggle checked={d.pricing.title === null} onChange={(auto) => set({ pricing: { ...d.pricing, title: auto ? null : derivedTitle } })} label="Work the title out from the property" hint={`Currently: ${d.pricing.title ?? derivedTitle}`} />
-        {d.pricing.title !== null && <Field label="Title"><TextInput value={d.pricing.title} onChange={(v) => set({ pricing: { ...d.pricing, title: v } })} /></Field>}
-        <Field label="Text"><TextArea value={d.pricing.description} onChange={(v) => set({ pricing: { ...d.pricing, description: v } })} rows={2} /></Field>
-        <Field label="Unit sizes under the ruler" hint="Six short figures, smallest to largest, e.g. 1.2k">
-          <div className="grid grid-cols-3 gap-2 tablet:grid-cols-6">
-            {d.pricing.sizes.map((s, i) => (
-              <TextInput key={i} value={s} onChange={(v) => set({ pricing: { ...d.pricing, sizes: d.pricing.sizes.map((x, k) => (k === i ? v : x)) } })} />
-            ))}
-          </div>
-        </Field>
-      </Card>
-      <Card title="Room photos" hint="The click row in the wide cell: 3 or 4 photos by width. Defaults to the property's photos.">
+      <Card title="Slideshow photos" hint="The slideshow beside the points; a click opens a photo full screen. Defaults to the property's photos.">
         <Toggle checked={d.gallery === null} onChange={(auto) => set({ gallery: auto ? null : (property?.images ?? []).map((src) => ({ src, alt: "", title: property?.name ?? "" })) })} label="Use the property's photos" />
         {d.gallery !== null && (
           <ListEditor
             items={d.gallery}
             onChange={(gallery) => set({ gallery })}
             add={() => ({ src: content.media.find((m) => !m.archived)?.src ?? "", alt: "", title: "" })}
-            addLabel="Add a room"
-            max={6}
+            addLabel="Add a photo"
+            max={12}
             render={(g, upd) => (
               <div className="flex items-start gap-4">
                 <div className="w-[120px] shrink-0"><ImageSlot value={g.src || null} onChange={(src) => src && upd({ ...g, src })} media={content.media} onUploaded={setMedia} aspect="aspect-square" /></div>

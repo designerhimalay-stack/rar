@@ -13,7 +13,7 @@ import { DealsEditor } from "@/components/admin/editors/DealsEditor";
 import { ServicesEditor } from "@/components/admin/editors/ServicesEditor";
 import { PartnersEditor } from "@/components/admin/editors/PartnersEditor";
 import { StatementEditor } from "@/components/admin/editors/StatementEditor";
-import { VisitEditor } from "@/components/admin/editors/VisitEditor";
+import { AreasEditor } from "@/components/admin/editors/AreasEditor";
 import { FooterEditor } from "@/components/admin/editors/FooterEditor";
 import { PropertiesEditor } from "@/components/admin/editors/PropertiesEditor";
 import { MediaLibrary } from "@/components/admin/editors/MediaLibrary";
@@ -61,15 +61,15 @@ const useAdmin = () => {
 
 const SCREENS: Record<string, { title: string; hint: string; render: (p: EditorProps) => ReactNode }> = {
   "": { title: "Overview", hint: "What the site is showing right now.", render: (p) => <Overview {...p} /> },
-  hero: { title: "Hero", hint: "The first screen: headline, labels, intro, links and the three photos.", render: (p) => <HeroEditor {...p} /> },
-  work: { title: "Work band", hint: "The black band: header, the counting figure beside it, the 3D image marquee and the stats ribbon.", render: (p) => <WorkEditor {...p} /> },
+  hero: { title: "Hero", hint: "The first screen: headline, labels, intro, links, the trust row and the three photos.", render: (p) => <HeroEditor {...p} /> },
+  work: { title: "Client feedback", hint: "The black band: header, the counting figure beside it, the drifting review cards and the stats ribbon.", render: (p) => <WorkEditor {...p} /> },
   categories: { title: "Categories", hint: "The tabs and the property cards. Cards come from your property listings.", render: (p) => <CategoriesEditor {...p} /> },
-  deals: { title: "Hot deals", hint: "Which property is on offer, the price card, the room photos and the booking calendar.", render: (p) => <DealsEditor {...p} /> },
-  services: { title: "Services", hint: "The eight service cards and what each pop-up says.", render: (p) => <ServicesEditor {...p} /> },
-  partners: { title: "Partners", hint: "The ribbon of developers you work with.", render: (p) => <PartnersEditor {...p} /> },
-  statement: { title: "Statement", hint: "The full screen after the ribbon: one word behind a portrait, a heading over it, and a paragraph with two links.", render: (p) => <StatementEditor {...p} /> },
-  visit: { title: "Book a visit", hint: "The scattering photos and the invitation beneath them.", render: (p) => <VisitEditor {...p} /> },
-  footer: { title: "Footer & contact", hint: "How people reach you, and the footer's lines.", render: (p) => <FooterEditor {...p} /> },
+  deals: { title: "Hot deals", hint: "Which property is on offer, the booking calendar, the details in points and the photo slideshow.", render: (p) => <DealsEditor {...p} /> },
+  services: { title: "Services", hint: "The service cards and what each pop-up says.", render: (p) => <ServicesEditor {...p} /> },
+  partners: { title: "Partners", hint: "The developers you work with: the ribbon, and the footer marquee.", render: (p) => <PartnersEditor {...p} /> },
+  statement: { title: "Profile", hint: "The portrait with the gold stripes, the heading, the gold button and the figures.", render: (p) => <StatementEditor {...p} /> },
+  areas: { title: "Areas and Communities", hint: "The area photos either side of the heading, each opening its listings.", render: (p) => <AreasEditor {...p} /> },
+  footer: { title: "Footer & contact", hint: "The logo, how people reach you, and the footer's lines.", render: (p) => <FooterEditor {...p} /> },
   properties: { title: "Properties", hint: "Every listing: what a card shows and what its page says.", render: (p) => <PropertiesEditor {...p} /> },
   media: { title: "Media library", hint: "Every photo on the site. Upload, retitle, archive or delete.", render: (p) => <MediaLibrary {...p} /> },
   import: { title: "Import from a sheet", hint: "Paste or upload a spreadsheet of properties. Map the columns yourself or let an AI model do it.", render: (p) => <ImportPage {...p} /> },

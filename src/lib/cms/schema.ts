@@ -6,8 +6,26 @@
 export const CATEGORIES = ["Residential", "Commercial", "Warehouse", "Villas"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export const PROPERTY_TYPES = ["Apartment", "Penthouse", "Townhouse", "Villa", "Office", "Retail", "Warehouse", "Plot"] as const;
+/** The client's list (feedback 1.8), then the commercial types the categories need. */
+export const PROPERTY_TYPES = [
+  "Apartment", "Villa", "Townhouse", "Penthouse", "Duplex", "Hotel Apartment", "Residential Building", "Residential Floor", "Residential Land", "Bungalow", "Compound",
+  "Office", "Retail", "Warehouse", "Plot", "Other",
+] as const;
 export type PropertyType = (typeof PROPERTY_TYPES)[number];
+
+/** Filter options on the listings page (feedback 1.8). */
+export const AMENITIES = [
+  "Balcony", "Built-in Wardrobes", "Central Air Conditioning", "Covered Parking", "Kitchen Appliances", "Maid's Room", "Private Garden", "Private Pool", "Shared Pool", "Shared Gym", "Security", "Concierge", "Children's Play Area", "Pets Allowed", "View of Landmark", "View of Water", "Walk-in Closet",
+] as const;
+export type Amenity = (typeof AMENITIES)[number];
+
+/** For sale or to rent; a listing without one is for sale. */
+export const LISTINGS = ["Sale", "Rent"] as const;
+export type Listing = (typeof LISTINGS)[number];
+
+/** Residential / Commercial (feedback 1.8), over the four categories the site is built on. */
+export const SECTORS = { Residential: ["Residential", "Villas"], Commercial: ["Commercial", "Warehouse"] } as const;
+export type Sector = keyof typeof SECTORS;
 
 export const STATUSES = ["Ready", "Off-plan"] as const;
 /** Web address for a category, and back again: /properties/residential. */
@@ -58,6 +76,40 @@ export interface Property {
   /** Lower first within a category. */
   order: number;
   updatedAt: string;
+  /** For sale (default) or to rent; a rent price is per year. */
+  listing?: Listing;
+  amenities?: string[];
+  /** Shown on the property page (feedback 1.9). */
+  reraNumber?: string;
+  /** Trakheesi advertising permit number, and the QR image the DLD issues with it. */
+  permitNumber?: string;
+  permitQr?: string | null;
+  /** Listed under the Hot Deals filter. */
+  hotDeal?: boolean;
+}
+
+/** A client's words on the feedback cards (second section). */
+export interface Review {
+  quote: string;
+  name: string;
+  /** e.g. "Bought in Dubai Marina". */
+  detail: string;
+  /** 1 to 5. */
+  rating: number;
+}
+
+/** One community in the Areas and Communities section; a click lists its properties. */
+export interface Area {
+  name: string;
+  image: string;
+  /** Matched against a property's community (case-insensitive, contains). Defaults to the name. */
+  match: string;
+}
+
+/** The trust row under the hero's introduction. */
+export interface TrustItem {
+  icon: "shield" | "diamond" | "handshake" | "badge" | "award";
+  label: string;
 }
 
 export interface Partner {
@@ -98,7 +150,14 @@ export interface BookingSettings {
 export interface SiteContent {
   version: 1;
   updatedAt: string;
+  /**
+   * The full logo (menu bar) and the mark alone (service cards), both taken from rarproperties.ae.
+   * null = the typeset stand-in (a gold R in a ring).
+   */
+  brand: { logo: string | null; mark: string | null };
   hero: {
+    /** The row of trust indicators under the introduction. */
+    trust: TrustItem[];
     headline: [string, string];
     labels: [string, string];
     paragraph: string;
@@ -117,6 +176,8 @@ export interface SiteContent {
     stats: string[];
     /** The figure at the far end of the header line; it runs up from zero when scrolled to. */
     figure: { enabled: boolean; value: number; suffix: string; label: string };
+    /** The feedback cards that drift across the band. */
+    reviews: Review[];
   };
   categories: {
     eyebrow: string;
@@ -163,20 +224,31 @@ export interface SiteContent {
     eyebrow: string;
     items: Partner[];
   };
-  /** The full-bleed statement after the partners ribbon (docs/research/components/statement-section.spec.md). */
+  /** The profile after the partners ribbon: portrait left, heading, paragraph, button and figures right. */
   statement: {
     enabled: boolean;
-    /** Set very large behind the portrait; it drifts against the scroll. */
+    /** Kept for older documents; no longer shown. */
     word: string;
-    /** Three parts: the italic run sits between the two roman ones. */
-    heading: { lead: string; italic: string; tail: string };
+    /** Words between *asterisks* are set in gold. */
+    title: string;
     paragraph: string;
-    /** The underlined link. */
+    /** The gold button. */
     cta: Link;
     /** The quieter link beside it. */
     secondary: Link;
     /** The portrait. A cut-out on transparency reads best against the black. */
     image: string;
+    /** The figures in the box under the button. */
+    stats: { value: string; label: string }[];
+  };
+  /** Areas and Communities: photos either side of the heading, each opening its listings. */
+  areas: {
+    enabled: boolean;
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    cta: Link;
+    items: Area[];
   };
   visit: {
     heading: string;
@@ -186,15 +258,22 @@ export interface SiteContent {
   };
   footer: {
     collab: { text: string; italic: string };
+    /** Words in the marquee, separated by •; the developers' names or logos run between them. */
     marquee: string;
     outline: string;
     copyright: string;
+    /** The three headings over the contact columns. */
+    labels: { visit: string; call: string; email: string };
   };
   contact: {
     phone: string;
     whatsapp: string;
+    /** The agency's RERA registration number, shown in the footer as "RERA No. …". Empty hides it. */
+    rera: string;
     email: string;
     address: string;
+    /** Where the address links to (Google Maps). */
+    mapUrl: string;
     hours: string;
     socials: { name: string; label: string; href: string }[];
   };
@@ -238,6 +317,17 @@ export function findProperty(content: Pick<SiteContent, "properties">, idOrSlug:
   return content.properties.find((p) => p.id === idOrSlug || p.slug === idOrSlug) ?? null;
 }
 
+/** Does a property sit in an area ("Dubai Marina", "Jumeirah Village Circle")? */
+export const inArea = (p: Pick<Property, "community">, area: string) => p.community.toLowerCase().includes(area.trim().toLowerCase());
+
+/** The listings page filtered to one area. */
+export const areaHref = (a: Pick<Area, "name" | "match">) => `/properties?area=${encodeURIComponent(a.match || a.name)}`;
+
+/** Splits "More than *people* and *trust*" into plain and gold runs. */
+export function goldRuns(text: string): { text: string; gold: boolean }[] {
+  return text.split(/(\*[^*]+\*)/g).filter(Boolean).map((t) => (t.startsWith("*") && t.endsWith("*") ? { text: t.slice(1, -1), gold: true } : { text: t, gold: false }));
+}
+
 /** A photo hosted elsewhere; rendered as-is rather than through the image optimiser. */
 export const isRemoteImage = (src: string) => /^https?:\/\//i.test(src);
 
@@ -251,6 +341,11 @@ export function mediaReferences(c: SiteContent, src: string): string[] {
   hit("Hero main photo", c.hero.mainImage);
   hit("Hero left photo", c.hero.leftImage);
   hit("Hero right photo", c.hero.rightImage);
+  hit("Logo", c.brand?.logo);
+  hit("Logo mark", c.brand?.mark);
+  hit("Profile portrait", c.statement.image);
+  c.areas?.items.forEach((a) => hit(`Area: ${a.name}`, a.image));
+  c.properties.forEach((p) => hit(`Property permit QR: ${p.name}`, p.permitQr));
   c.work.images.forEach((p, i) => hit(`Work band image ${i + 1}`, p.src));
   hit("Hot deals photo", c.deals.photoOverride);
   c.deals.gallery?.forEach((p, i) => hit(`Hot deals room ${i + 1}`, p.src));

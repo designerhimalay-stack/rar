@@ -1,8 +1,17 @@
 "use client";
 
 import type { EditorProps } from "@/components/admin/AdminApp";
-import { Card, Field, TextArea, TextInput } from "@/components/admin/ui";
+import { Card, Field, ListEditor, Select, TextArea, TextInput } from "@/components/admin/ui";
 import { ImageSlot } from "@/components/admin/MediaPicker";
+import type { TrustItem } from "@/lib/cms/schema";
+
+const TRUST_ICONS: readonly { value: TrustItem["icon"]; label: string }[] = [
+  { value: "shield", label: "Shield" },
+  { value: "diamond", label: "Diamond" },
+  { value: "handshake", label: "Handshake" },
+  { value: "badge", label: "Certified badge" },
+  { value: "award", label: "Award" },
+];
 
 export function HeroEditor({ content, update, setMedia }: EditorProps) {
   const h = content.hero;
@@ -18,9 +27,24 @@ export function HeroEditor({ content, update, setMedia }: EditorProps) {
         </div>
         <Field label="Introduction"><TextArea value={h.paragraph} onChange={(v) => set({ paragraph: v })} /></Field>
         <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
-          <Field label="First link (to the work band)" hint="The destination is fixed."><TextInput value={h.link.label} onChange={(v) => set({ link: { ...h.link, label: v } })} /></Field>
+          <Field label="First link" hint="Opens the property listings."><TextInput value={h.link.label} onChange={(v) => set({ link: { ...h.link, label: v } })} /></Field>
           <Field label="Gold link (to the booking card)"><TextInput value={h.cta.label} onChange={(v) => set({ cta: { ...h.cta, label: v } })} /></Field>
         </div>
+      </Card>
+      <Card title="Trust row" hint="The short promises in a row under the introduction, each with a gold icon. Five fit on one line on a wide screen.">
+        <ListEditor
+          items={h.trust}
+          onChange={(trust) => set({ trust })}
+          max={6}
+          add={(): TrustItem => ({ icon: "shield", label: "" })}
+          addLabel="Add a promise"
+          render={(item, upd) => (
+            <div className="grid grid-cols-1 gap-3 tablet:grid-cols-[180px_1fr]">
+              <Field label="Icon"><Select value={item.icon} onChange={(icon) => upd({ ...item, icon })} options={TRUST_ICONS} /></Field>
+              <Field label="Words"><TextInput value={item.label} onChange={(label) => upd({ ...item, label })} placeholder="Trusted Expertise" /></Field>
+            </div>
+          )}
+        />
       </Card>
       <Card title="Photos" hint="The main photo fills the screen; the two side photos appear when the hero shrinks on scroll.">
         <div className="grid grid-cols-1 gap-5 tablet:grid-cols-3">

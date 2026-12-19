@@ -5,9 +5,10 @@ import { SteppedPanelSection } from "@/components/sections/SteppedPanelSection";
 import { CategoryPanelContent } from "@/components/sections/CategoryPanelContent";
 import { DealsPanelContent } from "@/components/sections/DealsPanelContent";
 import { ServicesRail } from "@/components/sections/ServicesRail";
-import { ScatterCtaSection } from "@/components/sections/ScatterCtaSection";
+import { AreasSection } from "@/components/sections/AreasSection";
 import { PartnersRibbon } from "@/components/sections/PartnersRibbon";
 import { StatementSection } from "@/components/sections/StatementSection";
+import { BlogSection } from "@/components/sections/BlogSection";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 
 /**
@@ -22,9 +23,8 @@ import { SiteFooter } from "@/components/sections/SiteFooter";
  * is the same panel again without a notch, rising over the pinned fourth the same way; inside it a
  * stage pins for a few viewports: the slow ambient video, and the agency's services on a rail that
  * arrives once the section is fully on screen and then travels sideways with the scroll.
- * After the pinned block come two sections built to the project reference: the stack of
- * photos that scatters as its stage is scrolled through, revealing the invitation to book a visit,
- * and the footer. The original Framer content column (projects, services, expertise, process,
+ * After the pinned block: the developers ribbon, the profile, the areas (photos that scatter as
+ * their stage is scrolled through), the journal and the footer. The original Framer content column (projects, services, expertise, process,
  * reviews, quote, contact, footer) was removed from the page on 2026-09-19 at the user's request; the
  * components are still in src/components/sections.
  */
@@ -67,11 +67,14 @@ export default function Home() {
       </div>
       {/* Developers we work with: a quiet ribbon of names, managed in the admin. */}
       <PartnersRibbon />
-      {/* The statement: a photograph, a line, and the name set across the bottom
-          (built to an earlier project reference; see docs/research/components/project-statement-earlier.spec.md). */}
+      {/* The profile: portrait before gold stripes, the heading with gold words, the figures. */}
       <StatementSection />
-      {/* The photo stack that scatters with the scroll, then the invitation to book a visit. */}
-      <ScatterCtaSection />
+      {/* Areas and Communities: the area photos scatter to either side of the heading with the
+          scroll; each opens the listings filtered to its area. (Replaced the "Ready to see it for
+          yourself?" scatter on 2026-12-19, whose layout the client asked to reuse for the areas.) */}
+      <AreasSection />
+      {/* The journal: the three latest articles (src/lib/blog.ts), each opening at /blog/<slug>. */}
+      <BlogSection />
       <SiteFooter />
     </main>
   );

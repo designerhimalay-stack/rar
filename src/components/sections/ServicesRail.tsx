@@ -1,73 +1,72 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
+import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SECTION_FIVE_VIDEO } from "@/lib/content";
 import { useSiteContent } from "@/lib/cms/context";
 import type { ServiceItem as AgencyService } from "@/lib/cms/schema";
+import { CONTENT, HEADING_SECTION, LABEL, railInset } from "@/lib/design";
 import { SectionVideo } from "@/components/sections/SectionVideo";
 import { ServiceModal } from "@/components/sections/ServiceModal";
 import { TextReveal } from "@/components/motion/TextReveal";
+import { BrandSymbol } from "@/components/ui/BrandMark";
 
 /* ------------------------------------------------------------------------------------------------
  * ServicesRail: the fifth section's content.
  *
- * A stage one viewport tall pins while the section scrolls through TRACK_VH viewports. On it: the
- * slow ambient video, a header, eight service cards on a horizontal rail, a progress line and a
- * counter. See docs/research/components/services-rail.md for what was (and was not) taken from the
- * reference the user pointed at.
+ * Reworked on 2026-12-19 from the client's feedback (docs/client-feedback/2026-12-19-plan.md, §6):
+ * the cards used to travel with the scroll through a 320vh pin; now they slide slowly to the left by
+ * themselves, like a slideshow, with arrows to move through them by hand.
  *
- * Choreography
- * - Landing: nothing but the video until the section is FULLY on screen (the stage 98% visible,
- *   which is the moment the takeover of the fourth section completes). The video eases from 1.08x
- *   to 1x and is shown on its own for VIDEO_SOLO.
- * - Then the header reveals (eyebrow, heading word by word) and the cards are dealt the way the
- *   site deals cards everywhere else (the category row, the marquee): each starts a full stage-width
- *   to the right, edge-on (rotateY 90deg) under the same 1200px perspective, flies to its slot with
- *   a fast launch and a long expo settle (1.4s, cubic-bezier(0.16, 1, 0.3, 1)), stays edge-on for
- *   the first 45% of the flight and swings round to face front as it lands. Launches are 140ms
- *   apart in slot order, so the row builds left to right. Positions (320x440, every second card
- *   32px lower) are unchanged. The progress line and counter fade in as the row completes.
- * - Travel: the rail follows the scroll only once the first cards have landed (RAIL_RELEASE after
- *   the deal begins) and after the first HOLD of the track; its position eases toward the
- *   scroll-derived target every frame, so the release never jumps. The counter reads the card
- *   nearest the left edge; the gold line is the travel.
- * - Hover lifts a card 8px and slides its arrow.
+ * - Landing: the video eases in from a slight zoom; shortly after, the header reveals and the cards
+ *   are dealt in from the right (edge-on, swinging round as they land), as everywhere else on the
+ *   site. The stage pins only briefly (TRACK_VH) so the arrival can be watched.
+ * - Drift: the row then slides left at DRIFT px/s and loops without a seam (the set of cards is
+ *   repeated as often as the screen needs). It eases to a stop while the pointer is over the row,
+ *   while a card has focus or is open, and when the section is off screen; it eases back in after.
+ * - Arrows: the large arrow on the right (and a quieter one on the left) moves exactly one card,
+ *   pausing the drift for a few seconds so the card can be read.
+ * - Cards follow the client's reference: translucent black, the logo top-left, the title as a white
+ *   word over gold ones, a gold rule, the description, "View details →", and the service photo
+ *   blurred into the lower right. No index number, no category label.
  *
- * Below 810px there is no pin and no solo: the video sits behind a vertical stack of full-width
- * cards, each dealt from the right as it scrolls into view.
+ * Below 810px the row is a native swipe that also advances by itself every PHONE_STEP ms (pausing
+ * after a touch), with the same arrow on the right.
  * ---------------------------------------------------------------------------------------------- */
 
-/** Scroll length of the pinned stage, in viewport heights. */
-const TRACK_VH = 320;
-/** First part of the track during which the rail holds still regardless. */
-const HOLD = 0.18;
-/** The video alone, before the header and the deal (ms). */
-const VIDEO_SOLO = 3000;
-/** The rail may start travelling this long after the deal begins (ms): the first cards have landed. */
-const RAIL_RELEASE = 1200;
+/** Scroll length of the pinned stage, in viewport heights: a short hold while the cards arrive. */
+const TRACK_VH = 150;
+/** The video alone before the header and the deal (ms). */
+const VIDEO_SOLO = 700;
+/** The drift may start this long after the deal begins (ms): the first cards have landed. */
+const RAIL_RELEASE = 1600;
+/** Drift speed, px per second. */
+const DRIFT = 24;
+/** After an arrow press the drift waits this long (ms). */
+const ARROW_HOLD = 5000;
+/** Phone: one card every PHONE_STEP ms, paused for PHONE_HOLD ms after a touch. */
+const PHONE_STEP = 4200;
+const PHONE_HOLD = 9000;
 /** The site's card deal (CategoryShowcase). */
 const ENTER = { duration: 1.4, ease: [0.16, 1, 0.3, 1] as const, stagger: 0.14, holdEdgeOnUntil: 0.45, headerLead: 0.3 };
 const PERSPECTIVE = 1200;
 const CARD_W = 320;
 const CARD_H = 440;
 const GAP = 16;
-/** Every second card sits this much lower. */
-const STAGGER_Y = 32;
-const PAD_X = 40; // the rail's own gutter; railInset() widens it above 1600px so card 01 meets the header
+const STEP = CARD_W + GAP;
+const PAD_X = 40;
 const EASE = [0.16, 1, 0.3, 1] as const;
 const PHONE_QUERY = "(max-width: 809px)";
-
-type Material = "black" | "glass" | "white";
-const MATERIALS: Material[] = ["black", "glass", "white"];
-import { CONTENT, HEADING_SECTION, LABEL, railInset } from "@/lib/design";
 const GOLD = "var(--color-gold)";
-/** The same accent for a white card, where --color-gold reads at 2.25:1. */
-const GOLD_INK = "var(--color-gold-ink)";
+const GOLD_TEXT = "linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 100%)";
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const pad2 = (n: number) => String(n).padStart(2, "0");
+/** Always-positive remainder. */
+const mod = (v: number, m: number) => ((v % m) + m) % m;
 
 function subscribeToPhone(onChange: () => void) {
   const mq = window.matchMedia(PHONE_QUERY);
@@ -75,34 +74,42 @@ function subscribeToPhone(onChange: () => void) {
   return () => mq.removeEventListener("change", onChange);
 }
 
+/** "Property sales" -> ["Property", "sales"]; a single word is set wholly in gold. */
+function splitTitle(title: string): [string, string] {
+  const [first, ...rest] = title.trim().split(/\s+/);
+  return rest.length ? [first, rest.join(" ")] : ["", first ?? ""];
+}
+
 /* ----------------------------------- card ---------------------------------------------------- */
 
 function Arrow() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M2 7h9.5M8 3.5L11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="16" height="14" viewBox="0 0 16 14" fill="none" aria-hidden="true">
+      <path d="M1 7h13M9.5 2.5L14 7l-4.5 4.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 interface CardProps {
+  service: AgencyService;
+  /** Position in the row, for the deal's stagger. */
   index: number;
-  material: Material;
+  /** A repeat for the seamless loop: hidden from assistive tech and the tab order. */
+  clone?: boolean;
   /** Desktop: deal now. Phone: ignored, each card deals itself when scrolled into view. */
   dealt: boolean;
   /** Where the flight starts, px to the right of the slot. */
   fromX: number;
   phone: boolean;
-  /** Opens the service's detail pop-up. */
   onOpen: (service: AgencyService) => void;
+  onFocus?: () => void;
 }
 
-function ServiceCard({ index, material, dealt, fromX, phone, onOpen }: CardProps) {
-  const { services } = useSiteContent();
-  const service = services.items[index];
+function ServiceCard({ service, index, clone, dealt, fromX, phone, onOpen, onFocus }: CardProps) {
+  const { services, brand } = useSiteContent();
   const reduceMotion = useReducedMotion();
-  const dark = material !== "white";
-  const delay = phone ? 0.05 : ENTER.headerLead + index * ENTER.stagger;
+  const [white, gold] = splitTitle(service.title);
+  const delay = phone ? 0.05 : ENTER.headerLead + Math.min(index, 10) * ENTER.stagger;
   const from = reduceMotion ? { opacity: 0, x: 0, rotateY: 0 } : { opacity: 0, x: fromX, rotateY: 90 };
   const to = {
     opacity: 1,
@@ -116,44 +123,46 @@ function ServiceCard({ index, material, dealt, fromX, phone, onOpen }: CardProps
       opacity: { duration: 0.35, delay },
     },
   };
-  const surface =
-    material === "black"
-      ? "bg-black text-white border-white/10 hover:border-[var(--color-gold)]"
-      : material === "glass"
-        ? // 35% black let the video through: over a bright frame the gold index fell to 2.97:1.
-          // 60% keeps the glass reading while holding 5.2:1 against the brightest frame measured.
-          "bg-black/60 text-white border-white/15 backdrop-blur-xl hover:border-[var(--color-gold)]"
-        : "bg-white text-ink border-transparent hover:border-[var(--color-gold-ink)]";
 
   return (
     <motion.button
       type="button"
       onClick={() => onOpen(service)}
-      aria-label={`${service.title}: ${services.cta}`}
-      className={cn("group relative flex shrink-0 cursor-pointer flex-col justify-between overflow-hidden border p-6 text-left outline-none transition-colors duration-300 focus-visible:border-[var(--color-gold)] tablet:p-7", surface)}
-      style={{ width: phone ? "100%" : CARD_W, height: phone ? 460 : CARD_H, marginTop: phone ? 0 : index % 2 ? STAGGER_Y : 0, transformStyle: "preserve-3d", transformOrigin: "center", willChange: "transform" }}
+      onFocus={onFocus}
+      aria-hidden={clone || undefined}
+      tabIndex={clone ? -1 : undefined}
+      aria-label={clone ? undefined : `${service.title}: ${services.cta}`}
+      className="group relative flex shrink-0 cursor-pointer flex-col overflow-hidden border border-white/10 bg-black/60 p-7 text-left text-white outline-none backdrop-blur-md transition-colors duration-300 hover:border-[color:var(--color-gold)] focus-visible:border-[color:var(--color-gold)]"
+      style={{ width: phone ? "100%" : CARD_W, height: phone ? 440 : CARD_H, transformStyle: "preserve-3d", transformOrigin: "center", willChange: "transform" }}
       initial={from}
       animate={phone ? undefined : dealt ? to : from}
       whileInView={phone ? to : undefined}
       viewport={phone ? { once: true, amount: 0.3 } : undefined}
       whileHover={{ y: -8, transition: { duration: 0.35, ease: EASE } }}
     >
-      {/* top row: index and category */}
-      <div className="flex items-start justify-between gap-4">
-        <span className={LABEL} style={{ color: dark ? GOLD : GOLD_INK }}>{pad2(index + 1)}</span>
-        <span className={cn(LABEL, dark ? "text-white/55" : "text-ink/55")}>{service.category}</span>
-      </div>
+      {/* the service photo, blurred into the lower right like the city in the reference */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-[85%]"
+        style={{ maskImage: "radial-gradient(130% 85% at 100% 100%, #000 25%, transparent 72%)", WebkitMaskImage: "radial-gradient(130% 85% at 100% 100%, #000 25%, transparent 72%)" }}
+      >
+        <Image src={service.image} alt="" fill sizes="280px" className="scale-110 object-cover opacity-55 blur-[3px] transition-[opacity,filter] duration-700 group-hover:opacity-75 group-hover:blur-[1.5px]" />
+      </span>
 
-      <h3 className="line-clamp-2 font-display text-[28px] font-normal leading-[1.05] tracking-[-0.02em] tablet:text-[30px]">{service.title}</h3>
+      <BrandSymbol mark={brand.mark} className="relative" />
 
-      <div className="flex flex-col gap-5">
-        <p className={cn("line-clamp-3 font-inter text-[14px] font-medium leading-[20px] tracking-[0.28px]", dark ? "text-white/60" : "text-ink/65")}>{service.description}</p>
-        <span className={cn("block h-px w-full border-t border-dashed", dark ? "border-white/20" : "border-ink/15")} />
-        <span className={cn(LABEL, "flex items-center gap-2")} style={{ color: dark ? GOLD : GOLD_INK }}>
+      <span className="relative mt-auto flex flex-col">
+        <h3 className="font-display text-[27px] font-normal uppercase leading-[1.08] tracking-[0.1em] tablet:text-[29px]">
+          {white && <span className="block text-white">{white}</span>}
+          <span className="block bg-clip-text text-transparent" style={{ backgroundImage: GOLD_TEXT }}>{gold}</span>
+        </h3>
+        <span className="mt-5 block h-px w-24" style={{ background: "linear-gradient(90deg, var(--color-gold) 0%, rgba(201,169,98,0) 100%)" }} />
+        <span className="mt-5 line-clamp-4 font-inter text-[14px] font-normal leading-[21px] text-white/75">{service.description}</span>
+        <span className={cn(LABEL, "mt-7 flex items-center gap-3 tracking-[0.16em]")} style={{ color: GOLD }}>
           {services.cta}
-          <span className="transition-transform duration-300 group-hover:translate-x-1"><Arrow /></span>
+          <span className="transition-transform duration-300 group-hover:translate-x-1.5"><Arrow /></span>
         </span>
-      </div>
+      </span>
     </motion.button>
   );
 }
@@ -176,21 +185,39 @@ function Header({ show, className }: { show: boolean; className?: string }) {
   );
 }
 
+/** The round arrow that moves the row by one card. */
+function RailArrow({ dir, onClick, quiet, className }: { dir: 1 | -1; onClick: () => void; quiet?: boolean; className?: string }) {
+  const Icon = dir > 0 ? ArrowRight : ArrowLeft;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={dir > 0 ? "Next service" : "Previous service"}
+      className={cn(
+        "pointer-events-auto flex cursor-pointer items-center justify-center rounded-full border bg-black/55 text-[color:var(--color-gold-light)] outline-none backdrop-blur-md transition-[background-color,color,border-color,box-shadow] duration-300 hover:bg-[color:var(--color-gold)] hover:text-black focus-visible:bg-[color:var(--color-gold)] focus-visible:text-black",
+        quiet ? "h-11 w-11 border-white/25" : "h-14 w-14 border-[color:var(--color-gold)] shadow-[0_0_24px_rgba(201,169,98,0.35)]",
+        className,
+      )}
+    >
+      <Icon className={quiet ? "h-4 w-4" : "h-5 w-5"} strokeWidth={1.5} />
+    </button>
+  );
+}
+
 /* ----------------------------------- rail ---------------------------------------------------- */
 
 export function ServicesRail() {
   const isPhone = useSyncExternalStore(subscribeToPhone, () => window.matchMedia(PHONE_QUERY).matches, () => false);
   const reduceMotion = useReducedMotion();
   const { services } = useSiteContent();
-  const trackRef = useRef<HTMLDivElement>(null);
+  const items = services.items;
+  const count = items.length;
   const stageRef = useRef<HTMLDivElement>(null);
-  const railRef = useRef<HTMLDivElement>(null);
 
-  // "Fully on screen": the stage at 98% visible (its top has reached the viewport top). On phone,
-  // where there is no pin, things start when a sixth of the stack is in view.
-  const ready = useInView(stageRef, { once: true, amount: isPhone ? 0.15 : 0.98 });
+  // Starts when most of the stage is on screen; on phone, when a sixth of it is.
+  const ready = useInView(stageRef, { once: true, amount: isPhone ? 0.15 : 0.75 });
+  const onScreen = useInView(stageRef);
 
-  // The video plays alone for VIDEO_SOLO, then the deal begins; the rail is released a little later.
   const [dealt, setDealt] = useState(false);
   const [released, setReleased] = useState(false);
   const [active, setActive] = useState<AgencyService | null>(null);
@@ -206,54 +233,108 @@ export function ServicesRail() {
     };
   }, [ready, isPhone]);
 
-  // Stage width (where the flight starts) and how far the rail can travel, re-measured on resize.
+  // Stage width (where the flight starts, and how many repeats the loop needs), re-measured on resize.
   const [stageWidth, setStageWidth] = useState(1440);
-  const shift = useRef(0);
-  const measured = useMotionValue(0);
   useEffect(() => {
-    const rail = railRef.current, stage = stageRef.current;
+    const stage = stageRef.current;
     if (!stage) return;
-    const measure = () => {
-      setStageWidth(stage.clientWidth);
-      shift.current = rail ? Math.max(0, rail.scrollWidth - stage.clientWidth) : 0;
-      measured.set(measured.get() + 1);
-    };
+    const measure = () => setStageWidth(stage.clientWidth);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(stage);
-    if (rail) observer.observe(rail);
     return () => observer.disconnect();
-  }, [measured, isPhone]);
+  }, [isPhone]);
+  const setWidth = count * STEP;
+  const copies = count ? Math.max(2, Math.ceil(stageWidth / setWidth) + 1) : 0;
 
-  // Scroll-derived target for the rail, and the eased position that actually drives it.
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
-  const xTarget = useTransform([scrollYProgress, measured], ([p]: number[]) => -clamp01((p - HOLD) / (1 - HOLD)) * shift.current);
+  // ---- desktop drift --------------------------------------------------------------------------
+  // `pos` is the distance drifted, `nudge` what the arrows added; the row sits at -(pos + nudge),
+  // wrapped into one set's width so it loops without a seam.
+  const pos = useRef(0);
+  const speed = useRef(0);
+  const nudge = useMotionValue(0);
+  const nudgeGoal = useRef(0);
+  /** Seconds the drift still waits after an arrow press. */
+  const holdLeft = useRef(0);
+  const hovering = useRef(false);
+  const focused = useRef(false);
   const x = useMotionValue(0);
-  const releasedRef = useRef(false);
+  const live = useRef({ released, onScreen, active: !!active, reduceMotion: !!reduceMotion, setWidth });
   useEffect(() => {
-    releasedRef.current = released;
-  }, [released]);
-  useAnimationFrame((_, delta) => {
-    const target = releasedRef.current ? xTarget.get() : 0;
-    const current = x.get();
-    if (current === target) return;
-    const k = 1 - Math.exp(-(delta / 1000) * 14); // ~70ms time constant: tight to the scroll, no jump on release
-    const next = current + (target - current) * k;
-    x.set(Math.abs(next - target) < 0.05 ? target : next);
+    live.current = { released, onScreen, active: !!active, reduceMotion: !!reduceMotion, setWidth };
   });
-  const travel = useTransform(x, (v) => (shift.current ? clamp01(-v / shift.current) : 0));
-  const count = services.items.length;
-  const counter = useTransform(travel, (t) => `${pad2(1 + Math.round(t * (count - 1)))} / ${pad2(count)}`);
+  useAnimationFrame((_, delta) => {
+    const s = live.current;
+    if (!s.setWidth) return;
+    const dt = Math.min(delta, 64) / 1000;
+    if (holdLeft.current > 0) holdLeft.current -= dt;
+    const drifting = s.released && s.onScreen && !s.active && !s.reduceMotion && !hovering.current && !focused.current && holdLeft.current <= 0;
+    speed.current += ((drifting ? DRIFT : 0) - speed.current) * (1 - Math.exp(-dt * 2.5));
+    if (speed.current < 0.01 && !drifting) speed.current = 0;
+    pos.current += speed.current * dt;
+    const next = -mod(pos.current + nudge.get(), s.setWidth);
+    if (next !== x.get()) x.set(next);
+  });
+  const travel = useTransform(x, (v) => (setWidth ? clamp01(-v / setWidth) : 0));
+  const counter = useTransform(x, (v) => `${pad2((Math.round(-v / STEP) % Math.max(1, count)) + 1)} / ${pad2(count)}`);
 
-  // Phone: the same counter and line, driven by the native swipe position.
+  /** Move the row by `delta` px, eased, holding the drift so the move lands exactly. */
+  const moveBy = (delta: number) => {
+    speed.current = 0;
+    holdLeft.current = ARROW_HOLD / 1000;
+    nudgeGoal.current += delta;
+    animate(nudge, nudgeGoal.current, { duration: reduceMotion ? 0 : 0.9, ease: EASE });
+  };
+  const stepBy = (dir: 1 | -1) => {
+    const total = pos.current + nudgeGoal.current;
+    const goal = dir > 0 ? (Math.floor(total / STEP + 0.02) + 1) * STEP : (Math.ceil(total / STEP - 0.02) - 1) * STEP;
+    moveBy(goal - total);
+  };
+  /** Tabbing onto a card brings it to the left edge (and undoes the browser's own scroll of the clipped stage). */
+  const revealCard = (i: number) => {
+    focused.current = true;
+    if (stageRef.current) stageRef.current.scrollLeft = 0;
+    if (!setWidth) return;
+    const current = mod(pos.current + nudgeGoal.current, setWidth);
+    const delta = mod(i * STEP - current + setWidth / 2, setWidth) - setWidth / 2;
+    if (Math.abs(delta) > 1) moveBy(delta);
+  };
+
+  // ---- phone: native swipe that also advances by itself ----------------------------------------
   const phoneRailRef = useRef<HTMLDivElement>(null);
   const phoneTravel = useMotionValue(0);
+  const phoneHold = useRef(0);
   const onPhoneScroll = () => {
     const el = phoneRailRef.current;
     if (!el) return;
     phoneTravel.set(clamp01(el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth)));
   };
   const phoneCounter = useTransform(phoneTravel, (t) => `${pad2(1 + Math.round(t * (count - 1)))} / ${pad2(count)}`);
+  const advancePhone = (dir: 1 | -1) => {
+    const el = phoneRailRef.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    const step = card ? card.offsetWidth + 12 : el.clientWidth * 0.8;
+    const max = el.scrollWidth - el.clientWidth;
+    let to = el.scrollLeft + dir * step;
+    if (dir > 0 && el.scrollLeft >= max - 2) to = 0;
+    else if (dir < 0 && el.scrollLeft <= 2) to = max;
+    el.scrollTo({ left: to, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  useEffect(() => {
+    if (!isPhone || !ready || reduceMotion || active || !onScreen) return;
+    const id = window.setInterval(() => {
+      if (Date.now() >= phoneHold.current) advancePhone(1);
+    }, PHONE_STEP);
+    return () => window.clearInterval(id);
+    // advancePhone only reads refs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isPhone, ready, reduceMotion, active, onScreen]);
+  const holdPhone = () => {
+    phoneHold.current = Date.now() + PHONE_HOLD;
+  };
+
+  const modal = <AnimatePresence>{active && <ServiceModal key={active.title} service={active} onClose={closeModal} />}</AnimatePresence>;
 
   if (isPhone) {
     return (
@@ -263,13 +344,30 @@ export function ServicesRail() {
           <div className="absolute inset-0 bg-black/45" />
         </div>
         <Header show={ready} className={`relative mb-8 ${CONTENT}`} />
-        {/* the rail is a native swipe: each card deals itself in from the right as it enters the screen */}
-        <div ref={phoneRailRef} onScroll={onPhoneScroll} className="no-scrollbar relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 scroll-pl-5" style={{ perspective: PERSPECTIVE }}>
-          {services.items.map((_, i) => (
-            <div key={i} className="shrink-0 snap-start" style={{ width: "76vw" }}>
-              <ServiceCard index={i} material={MATERIALS[i % MATERIALS.length]} dealt fromX={Math.min(160, stageWidth * 0.4)} phone onOpen={setActive} />
-            </div>
-          ))}
+        <div className="relative">
+          <div
+            ref={phoneRailRef}
+            onScroll={onPhoneScroll}
+            onPointerDown={holdPhone}
+            onTouchStart={holdPhone}
+            className="no-scrollbar relative flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 scroll-pl-5"
+            style={{ perspective: PERSPECTIVE }}
+          >
+            {items.map((service, i) => (
+              <div key={i} className="shrink-0 snap-start" style={{ width: "76vw" }}>
+                <ServiceCard service={service} index={i} dealt fromX={Math.min(160, stageWidth * 0.4)} phone onOpen={setActive} />
+              </div>
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+            <RailArrow
+              dir={1}
+              onClick={() => {
+                holdPhone();
+                advancePhone(1);
+              }}
+            />
+          </div>
         </div>
         <div className={`relative mt-6 flex items-center gap-4 ${CONTENT}`}>
           <div className="h-px flex-1 bg-white/20">
@@ -277,18 +375,19 @@ export function ServicesRail() {
           </div>
           <motion.p className={cn(LABEL, "shrink-0 text-white/70")}><motion.span>{phoneCounter}</motion.span></motion.p>
         </div>
-        <AnimatePresence>{active && <ServiceModal key={active.title} service={active} onClose={closeModal} />}</AnimatePresence>
+        {modal}
       </div>
     );
   }
 
   const chromeIn = dealt ? { opacity: 1 } : undefined;
-  const chromeDelay = ENTER.headerLead + (count - 1) * ENTER.stagger + 0.4;
+  const chromeDelay = ENTER.headerLead + Math.min(count - 1, 6) * ENTER.stagger + 0.4;
+  const inset = railInset(stageWidth, PAD_X);
 
   return (
-    <div ref={trackRef} className="relative" style={{ height: `${TRACK_VH}svh` }}>
+    <div className="relative" style={{ height: `${TRACK_VH}svh` }}>
       <div ref={stageRef} className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        {/* the video, easing from a slight zoom as the section lands; alone for the first seconds */}
+        {/* the video, easing from a slight zoom as the section lands */}
         <motion.div className="absolute inset-0" initial={{ scale: reduceMotion ? 1 : 1.08 }} animate={{ scale: reduceMotion || ready ? 1 : 1.08 }} transition={{ duration: 2.4, ease: EASE }}>
           <SectionVideo src={SECTION_FIVE_VIDEO.src} rate={SECTION_FIVE_VIDEO.playbackRate} />
         </motion.div>
@@ -297,29 +396,57 @@ export function ServicesRail() {
         <motion.div className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-black/60 to-transparent" initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 1.2, ease: EASE }} />
 
         {/* header: top padding clears the fixed navbar while the stage is pinned */}
-        <div className={`relative z-10 flex items-end justify-between gap-10 pt-24 ${CONTENT}`}>
+        <div className={`relative z-10 pt-24 ${CONTENT}`}>
           <Header show={dealt} />
-          <motion.p className={cn(LABEL, "shrink-0 text-white/70")} aria-live="off" initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
-            <motion.span>{counter}</motion.span>
-          </motion.p>
         </div>
 
-        {/* the rail: cards dealt from the right under perspective, then travelling with the scroll */}
-        <div className="relative z-10 flex flex-1 items-center overflow-visible" style={{ perspective: PERSPECTIVE, perspectiveOrigin: "50% 50%" }}>
-          <motion.div ref={railRef} className="flex items-start" style={{ x, gap: GAP, paddingLeft: railInset(stageWidth, PAD_X), paddingRight: railInset(stageWidth, PAD_X), transformStyle: "preserve-3d" }}>
-            {services.items.map((_, i) => (
-              <ServiceCard key={i} index={i} material={MATERIALS[i % MATERIALS.length]} dealt={dealt} fromX={stageWidth} phone={false} onOpen={setActive} />
-            ))}
+        {/* the row: dealt in from the right under perspective, then sliding slowly left on a loop */}
+        <div className="relative z-10 flex flex-1 items-center" style={{ perspective: PERSPECTIVE, perspectiveOrigin: "50% 50%" }}>
+          <motion.div
+            className="flex items-start"
+            style={{ x, gap: GAP, paddingLeft: inset, transformStyle: "preserve-3d" }}
+            onPointerEnter={() => (hovering.current = true)}
+            onPointerLeave={() => (hovering.current = false)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) focused.current = false;
+            }}
+          >
+            {Array.from({ length: copies }, (_, copy) =>
+              items.map((service, i) => (
+                <ServiceCard
+                  key={`${copy}-${i}`}
+                  service={service}
+                  index={copy * count + i}
+                  clone={copy > 0}
+                  dealt={dealt}
+                  fromX={stageWidth}
+                  phone={false}
+                  onOpen={setActive}
+                  onFocus={copy === 0 ? () => revealCard(i) : undefined}
+                />
+              )),
+            )}
+          </motion.div>
+
+          {/* arrows: the main one on the right, as the client asked, and a quieter one back */}
+          <motion.div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center" style={{ paddingLeft: Math.max(12, inset - 64) }} initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
+            <RailArrow dir={-1} quiet onClick={() => stepBy(-1)} />
+          </motion.div>
+          <motion.div className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center" style={{ paddingRight: Math.max(16, inset - 8) }} initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
+            <RailArrow dir={1} onClick={() => stepBy(1)} />
           </motion.div>
         </div>
 
-        <motion.div className={`relative z-10 pb-10 ${CONTENT}`} initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
-          <div className="h-px w-full bg-white/20">
+        <motion.div className={`relative z-10 flex items-center gap-6 pb-10 ${CONTENT}`} initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
+          <div className="h-px flex-1 bg-white/20">
             <motion.div className="h-full origin-left" style={{ scaleX: travel, backgroundColor: GOLD }} />
           </div>
+          <p className={cn(LABEL, "shrink-0 text-white/70")} aria-live="off">
+            <motion.span>{counter}</motion.span>
+          </p>
         </motion.div>
       </div>
-      <AnimatePresence>{active && <ServiceModal key={active.title} service={active} onClose={closeModal} />}</AnimatePresence>
+      {modal}
     </div>
   );
 }

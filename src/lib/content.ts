@@ -15,16 +15,21 @@ export const SITE_NAME = "RAR Properties";
 /** Nav wordmark: lowercase brand with a trailing period, as on the reference nav. */
 export const NAV_BRAND = "rar.";
 
-/** Links inside the full-width menu that drops down from the "MENU +" button. */
-/** Every entry is an in-page anchor; each id exists on the page (see page.tsx). */
+/**
+ * Links inside the full-width menu that drops down from the "MENU +" button (client feedback 1.5).
+ * Page anchors exist on the home page (see page.tsx); the listing links carry their filter in the
+ * address, which the listings page reads.
+ */
 export const MENU_LINKS: NavLink[] = [
   { label: "Home", href: "/#top" },
-  { label: "Work", href: "/#work" },
-  { label: "Properties", href: "/properties" },
-  { label: "Hot deals", href: "/#hot-deals" },
-  { label: "Services", href: "/#services" },
-  { label: "Book a visit", href: "/#visit" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Buy", href: "/properties?listing=sale" },
+  { label: "Rent", href: "/properties?listing=rent" },
+  { label: "List With Us", href: "/#contact", enquire: "List my property" },
+  { label: "Hot Deals", href: "/properties?deals=1", glow: true },
+  { label: "New Launches", href: "/properties?status=off-plan" },
+  { label: "Explore Communities", href: "/#areas" },
+  { label: "Our Story", href: "/#about" },
+  { label: "Let\u2019s Talk", href: "/#contact" },
 ];
 
 /** The nav's gold pill; opens the enquiry drawer. */
@@ -35,7 +40,7 @@ export const HERO: HeroContent = {
   labels: ["Based in Dubai", "RAR Properties"],
   paragraph:
     "RAR Properties helps buyers, investors, and families discover and secure the right residential and commercial properties in and around Dubai.",
-  link: { label: "View our work", href: "#work" },
+  link: { label: "Explore properties", href: "/properties" },
   cta: { label: "Book a visit", href: "#hot-deals" },
   mainImage: "/images/hero-dubai-balcony.jpg",
   leftImage: "/images/hero-side-bedroom.jpg",
@@ -50,15 +55,15 @@ export const HERO: HeroContent = {
  */
 /** Header above the marquee, laid out like the project reference's material section header. */
 export const PROJECT_MARQUEE_SECTION = {
-  eyebrow: "Selected Work",
-  heading: "Shaped by How You Live",
-  subtitle: "Homes and workplaces across Dubai, since 2014.",
-  link: { label: "Explore by category", href: "#categories" },
+  eyebrow: "Testimonials",
+  heading: "Client Feedback",
+  subtitle: "",
+  link: { label: "", href: "#categories" },
 };
 
 /** Header above the category tabs in the stepped white panel (heading styled like the project reference). */
 export const PROJECT_TABS_SECTION = {
-  eyebrow: "Explore our work by category",
+  eyebrow: "Explore our property portfolio",
   heading: "Spaces for every purpose.",
 };
 
@@ -71,12 +76,12 @@ export const PROJECT_TABS = ["Residential", "Commercial", "Warehouse", "Villas"]
  */
 export const DEALS_SECTION = {
   eyebrow: "Hot deals",
-  heading: "Limited-time offers on this property.",
+  heading: "A premium property at an exceptional price.",
 };
 
 /** One deal per card; the illustration each card carries is fixed (strip, ruler, gauge, ticker). */
 export const DEALS = [
-  { title: "Book a visit", description: "Walk the property with us any day this week. Choose a date and we keep it for you, no obligation." },
+  { title: "Book a private viewing.", description: "Schedule a visit at your convenience. No obligation, just an opportunity to explore." },
   { title: "From AED 1,850 per sq ft", description: "Launch pricing on the remaining units, from 1,200 to 4,800 sq ft." },
   { title: "62% already reserved", description: "Over half the units are gone. The rest keep the launch price until month end." },
   { title: "Included at no extra cost", description: "Every reservation this month comes with the extras below." },
@@ -474,21 +479,27 @@ export const CONTACT = {
   paragraph:
     "Every collaboration begins with a conversation. We’d love to hear about your project, idea, or partnership.",
   phoneLabel: "Phone Number",
-  /** Placeholder numbers until the agency supplies its own. */
-  phone: "+971 4 000 0000",
-  whatsapp: "+971 50 000 0000",
+  /** From rarproperties.ae ("Contact # 0545544560"); used for WhatsApp too until the client says otherwise. */
+  phone: "+971 54 554 4560",
+  whatsapp: "+971 54 554 4560",
+  /** The agency's RERA registration number, from the footer of rarproperties.ae. */
+  rera: "29627",
   emailLabel: "Email",
-  email: "hello@rarproperties.ae",
-  emailHref: "mailto:hello@rarproperties.ae",
+  email: "admin@rarproperties.ae",
+  emailHref: "mailto:admin@rarproperties.ae",
   socialLabel: "Social Media",
+  /** Profile addresses are placeholders until the agency supplies its own. */
   socials: [
+    { name: "FacebookLogo", label: "Facebook", href: "https://www.facebook.com/" },
     { name: "InstagramLogo", label: "Instagram", href: "https://www.instagram.com/" },
+    { name: "TiktokLogo", label: "TikTok", href: "https://www.tiktok.com/" },
+    { name: "WhatsappLogo", label: "WhatsApp", href: "https://wa.me/971545544560" },
     { name: "LinkedinLogo", label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { name: "XLogo", label: "X", href: "https://x.com/" },
   ],
   addressLabel: "Address",
-  address: "Marina Plaza, Level 12, Dubai Marina, Dubai",
-  hours: "Sunday to Saturday, 9:00 to 19:00 GST",
+  address: "Office #1008, Al Moosa Tower 1, Sheikh Zayed Road, Dubai",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Al+Moosa+Tower+1%2C+Sheikh+Zayed+Road%2C+Dubai",
+  hours: "Monday \u2013 Saturday | 9:00 AM \u2013 6:00 PM",
   form: {
     heading: "Enter Your Details",
     fields: {
@@ -559,16 +570,16 @@ export const FOOTER = {
 
 /**
  * Fifth section: an ambient video filling the panel edge to edge (supplied by the user, 1280x720
- * 30fps). Played at half speed: on a 30fps source that is the slowest rate that still reads as
- * smooth motion (each frame is shown twice); lower rates show visible steps.
+ * 30fps). Played at its natural rate since 2026-12-19: at half speed each frame showed twice, which
+ * the client saw as stutter ("make the video run more smoothly").
  */
-export const SECTION_FIVE_VIDEO = { src: "/videos/section-five.mp4", playbackRate: 0.5 };
+export const SECTION_FIVE_VIDEO = { src: "/videos/section-five.mp4", playbackRate: 1 };
 
 /** Fifth section: the agency's services, on a rail over the ambient video. */
 export const AGENCY_SERVICES_SECTION = {
   eyebrow: "Services",
-  heading: "Everything your property needs, under one roof.",
-  cta: "Learn more",
+  heading: "Property expertise. All in one place.",
+  cta: "View details",
 };
 
 export const AGENCY_SERVICES: AgencyService[] = [
@@ -638,12 +649,14 @@ export const SCATTER_SECTION = {
 
 /** Footer, built to the project reference (see docs/research/components/site-footer.spec.md). */
 export const SITE_FOOTER = {
-  collab: { text: "Want to talk", italic: "property?" },
-  /** The marquee link opens the enquiry drawer. */
-  marquee: { text: "Let\u2019s find your place" },
+  collab: { text: "Let\u2019s make your next move count.", italic: "" },
+  /** The marquee: words separated by •, with the developers' names or logos running between them. */
+  marquee: { text: "Buy \u2022 Sell \u2022 Rent \u2022 Invest \u2022 Discover" },
   /** The huge outlined word at the bottom. */
   outline: "RAR",
-  contact: { visit: "Visit us", call: "Call or WhatsApp", email: "Write to us" },
+  contact: { visit: "Visit our office", call: "Speak with our team", email: "Get in touch" },
+  /** The link under the email address that opens the enquiry form. */
+  enquire: "Send us an enquiry",
   social: CONTACT.socials.map((s) => ({ label: s.label, href: s.href })),
   backToTop: "Back to top",
   copyright: "\u00a9 2026 ArcSphere Real Estate LLC. All rights reserved.",
@@ -653,8 +666,8 @@ export const SITE_FOOTER = {
 /** The enquiry drawer (src/components/enquiry). */
 export const ENQUIRY = {
   eyebrow: "Enquiry",
-  title: "Tell us what you are looking for.",
-  intro: "A consultant replies within one working day.",
+  title: "Let\u2019s Find the Right Property for You.",
+  intro: "We\u2019ll make sure your enquiry gets the attention it deserves. Our team will be in touch shortly.",
   subjectPrefix: "Regarding",
   fields: { name: "Name", email: "Email", phone: "Phone (optional)", message: "Message (optional)" },
   interestLabel: "I want to",
@@ -663,7 +676,7 @@ export const ENQUIRY = {
   submit: "Send enquiry",
   pending: "Sending\u2026",
   close: "Close",
-  success: { title: "Thank you", note: "We will reply to {email} within one working day." },
+  success: { title: "Thank you", note: "Our team will be in touch shortly at {email}." },
   channels: { title: "Or reach us directly", whatsapp: "WhatsApp", call: "Call", email: "Email" },
   errors: { name: "Enter your name", email: "Enter a valid email address", phone: "Enter a valid phone number", failed: "Something went wrong. Please try again." },
 };

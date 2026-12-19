@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { Award, BadgeCheck, Diamond, Handshake, Shield, type LucideIcon } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/context";
+import type { TrustItem } from "@/lib/cms/schema";
 import { clamp01, takeoverEase } from "@/lib/motion";
 import { ArrowDownIcon, ArrowUpRightIcon } from "@/components/icons";
 import { FadeUp } from "@/components/motion/FadeUp";
@@ -117,11 +119,43 @@ function HeroLinks() {
  * ---------------------------------------------------------------------------------------------- */
 function HeroScrim() {
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 z-[3]"
-      style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0) 28%, rgba(0,0,0,0.45) 62%, rgba(0,0,0,0.62) 100%)" }}
-    />
+    <>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[3]"
+        style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0) 28%, rgba(0,0,0,0.45) 62%, rgba(0,0,0,0.62) 100%)" }}
+      />
+      {/* The left side, shaded a little so the logo in the top-left corner stands out (feedback 1.1). */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[3]"
+        style={{ background: "linear-gradient(to right, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.32) 22%, rgba(0,0,0,0.08) 42%, rgba(0,0,0,0) 55%)" }}
+      />
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Trust indicators (feedback 1.3): five in a row under the introduction, level with the links.
+ * Gold line icons, white uppercase labels; on a phone they wrap into rows.
+ * ---------------------------------------------------------------------------------------------- */
+
+const TRUST_ICONS: Record<TrustItem["icon"], LucideIcon> = { shield: Shield, diamond: Diamond, handshake: Handshake, badge: BadgeCheck, award: Award };
+
+function TrustRow({ items, desktop }: { items: TrustItem[]; desktop: boolean }) {
+  if (!items?.length) return null;
+  return (
+    <ul aria-label="Why RAR" className={desktop ? "flex flex-wrap items-center gap-x-7 gap-y-3" : "grid w-full grid-cols-2 gap-x-4 gap-y-3 tablet:flex tablet:flex-wrap tablet:gap-x-6"}>
+      {items.map((t) => {
+        const Icon = TRUST_ICONS[t.icon] ?? Shield;
+        return (
+          <li key={t.label} className="flex items-center gap-2.5">
+            <Icon aria-hidden className="h-[18px] w-[18px] shrink-0" strokeWidth={1.5} style={{ color: "var(--color-gold-light)" }} />
+            <span className="font-inter text-[11px] font-medium uppercase leading-[14px] tracking-[0.6px] text-white/90">{t.label}</span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -178,17 +212,22 @@ function HeroOverlay({ variant }: { variant: "desktop" | "mobile" }) {
         </FadeUp>
       </div>
 
-      {/* Secondary: intro paragraph | text link */}
+      {/* Secondary: intro paragraph over the trust row | text links, level with the trust row */}
       <div className={desktop ? "flex w-full items-end justify-between gap-8" : "flex w-full flex-col items-start gap-6 pb-10"}>
-        <TextReveal
-          as="p"
-          preset="hero-paragraph"
-          startOnMount
-          delay={INTRO_DELAY}
-          text={HERO.paragraph}
-          className={`w-full max-w-[560px] font-sans font-light leading-[1.65] tracking-normal text-white/90 ${desktop ? "text-[18px]" : "text-[15px]"}`}
-        />
-        <FadeUp onMount delay={INTRO_DELAY + 0.2}>
+        <div className={desktop ? "flex min-w-0 flex-col gap-7" : "flex w-full flex-col gap-5"}>
+          <TextReveal
+            as="p"
+            preset="hero-paragraph"
+            startOnMount
+            delay={INTRO_DELAY}
+            text={HERO.paragraph}
+            className={`w-full max-w-[560px] font-sans font-light leading-[1.65] tracking-normal text-white/90 ${desktop ? "text-[18px]" : "text-[15px]"}`}
+          />
+          <FadeUp onMount delay={INTRO_DELAY + 0.3}>
+            <TrustRow items={HERO.trust} desktop={desktop} />
+          </FadeUp>
+        </div>
+        <FadeUp onMount delay={INTRO_DELAY + 0.2} className="shrink-0">
           <HeroLinks />
         </FadeUp>
       </div>

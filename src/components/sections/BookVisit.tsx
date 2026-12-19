@@ -5,15 +5,15 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DEALS, DEALS_VISIT } from "@/lib/content";
 import type { BookingSettings } from "@/lib/cms/schema";
 import { bookVisit, visitIcs } from "@/lib/booking";
-import { ACCENT, Caption, DASHED, LINE, MARK, MUTED, StepNumber, SURFACE_ACTIVE } from "@/components/sections/DealsPrimitives";
+import { ACCENT, Caption, LINE, MARK, MUTED, SURFACE_ACTIVE } from "@/components/sections/DealsPrimitives";
 
 /* ------------------------------------------------------------------------------------------------
  * BookVisit: card 01 of the deals bento. A complete book-a-visit flow inside one card, the card's
  * height animating between its views:
  *
- *   week      "01", the caption and a seven-day strip starting from today. Hovering previews a day;
- *             clicking one opens the calendar on it. A day with no times left is greyed out.
- *   calendar  The whole month, six rows, Sunday-first, month paging up to the configured months ahead. Past
+ *   calendar  The first view (client feedback §5): the caption on top, then the whole month with the
+ *             visit times under it, opened on the first day that still has a time. Six rows,
+ *             Sunday-first, month paging up to the configured months ahead. Past
  *             days and times are disabled (a time needs the configured notice); today carries a dot
  *             and aria-current. The chosen day is the one tab stop of the grid and the arrow keys,
  *             Home/End and PageUp/PageDown move it (WAI-ARIA grid pattern). The time row states the
@@ -24,7 +24,7 @@ import { ACCENT, Caption, DASHED, LINE, MARK, MUTED, StepNumber, SURFACE_ACTIVE 
  *             an "Add to calendar" (.ics download) and "Change booking", which reopens the calendar
  *             with everything kept.
  *
- * Escape steps back one view from anywhere on the page. Details typed are kept while stepping back.
+ * Escape steps back from the details to the calendar. Details typed are kept while stepping back.
  *
  * Time: visits happen at the property, so every date here is the PROPERTY's wall clock (Dubai,
  * fixed UTC+4), held in a Date's local fields. `wallNow()` shifts the visitor's clock into that
@@ -77,13 +77,6 @@ function slotTime(day: Date, slot: string): Date {
 const slotOpen = (b: BookingSettings, day: Date, slot: string, now: Date) => slotTime(day, slot).getTime() - now.getTime() >= b.leadMinutes * 60000;
 const dayOpen = (b: BookingSettings, day: Date, now: Date) => b.slots.some((s) => slotOpen(b, day, s, now));
 const firstOpenSlot = (b: BookingSettings, day: Date, now: Date) => b.slots.find((s) => slotOpen(b, day, s, now)) ?? b.slots[0];
-
-/** "September 2026", or "September – October 2026" / "December 2026 – January 2027" when the week crosses a boundary. */
-function rangeLabel(from: Date, to: Date) {
-  if (from.getMonth() === to.getMonth()) return `${MONTH_NAMES[from.getMonth()]} ${from.getFullYear()}`;
-  if (from.getFullYear() === to.getFullYear()) return `${MONTH_NAMES[from.getMonth()]} – ${MONTH_NAMES[to.getMonth()]} ${to.getFullYear()}`;
-  return `${MONTH_NAMES[from.getMonth()]} ${from.getFullYear()} – ${MONTH_NAMES[to.getMonth()]} ${to.getFullYear()}`;
-}
 
 /* ----------------------------------- styles -------------------------------------------------- */
 
@@ -142,60 +135,47 @@ function BackButton({ onClick, label = DEALS_VISIT.back }: { onClick: () => void
   );
 }
 
-/* ----------------------------------- week strip ---------------------------------------------- */
-
-function WeekStrip({ now, onPick }: { now: Date | null; onPick: (d: Date) => void }) {
-  const b = useBooking();
-  const [hover, setHover] = useState<number | null>(null);
-  const today = now ? startOfDay(now) : null;
-  const days = today ? Array.from({ length: 7 }, (_, i) => addDays(today, i)) : [];
-  const open = days.map((d) => (now ? dayOpen(b, d, now) : false));
-  const active = hover ?? Math.max(0, open.indexOf(true));
-  return (
-    <div className="flex w-full flex-col gap-3" onPointerLeave={() => setHover(null)}>
-      <div className="flex items-baseline justify-between gap-4">
-        <p className={LABEL} style={{ color: MUTED }}>{today ? rangeLabel(days[0], days[6]) : " "}</p>
-        <p className={LABEL} style={{ color: ACCENT }}>{today && !open[0] ? DEALS_VISIT.noTimesToday : DEALS_VISIT.hint}</p>
-      </div>
-      <div role="group" aria-label="This week" className="grid grid-cols-7 border-t" style={DASHED}>
-        {today
-          ? days.map((d, i) => {
-              const isActive = i === active && open[i];
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={`${longDate(d)}${open[i] ? "" : `, ${DEALS_VISIT.noTimesToday.toLowerCase()}`}`}
-                  aria-current={i === 0 ? "date" : undefined}
-                  disabled={!open[i]}
-                  onPointerEnter={() => open[i] && setHover(i)}
-                  onFocus={() => setHover(i)}
-                  onClick={() => onPick(d)}
-                  className={`flex h-14 cursor-pointer flex-col items-center justify-center gap-1 border-b border-r border-dashed outline-none transition-colors duration-200 first:border-l disabled:cursor-default ${RING}`}
-                  style={isActive ? CELL_ACTIVE : CELL_REST}
-                >
-                  <span className="font-inter text-[10px] font-medium" style={{ color: open[i] ? MUTED : DIM }}>{WEEKDAY_LETTERS[d.getDay()]}</span>
-                  <span className="font-inter text-[14px] font-medium" style={{ color: !open[i] ? DIM : isActive ? ACCENT : "#fff" }}>{d.getDate()}</span>
-                </button>
-              );
-            })
-          : Array.from({ length: 7 }, (_, i) => <div key={i} className="h-14 border-b border-r border-dashed first:border-l" style={{ borderColor: LINE }} />)}
-      </div>
-    </div>
-  );
-}
-
 /* ----------------------------------- month calendar ------------------------------------------ */
 
 interface CalendarProps {
   now: Date;
   initialDate: Date;
   initialSlot?: string;
-  onBack: () => void;
+  /** Omitted when the calendar is the card's first view: there is nothing to go back to. */
+  onBack?: () => void;
   onContinue: (date: Date, slot: string) => void;
+  /** Move focus to the chosen day on mount (true when opened by the visitor, false on page load). */
+  focusOnMount?: boolean;
 }
 
-function MonthCalendar({ now, initialDate, initialSlot, onBack, onContinue }: CalendarProps) {
+/** The first day from today that still has a bookable time (today, or the next open day). */
+function firstOpenDay(b: BookingSettings, now: Date): Date {
+  const today = startOfDay(now);
+  for (let i = 0; i < 60; i++) {
+    const d = addDays(today, i);
+    if (dayOpen(b, d, now)) return d;
+  }
+  return today;
+}
+
+/** Same footprint as the calendar, shown before the visitor's clock is known (server render). */
+function CalendarPlaceholder() {
+  return (
+    <div className="flex w-full flex-col gap-4" aria-hidden="true">
+      <div className="h-7" />
+      <div className="grid grid-cols-7">
+        <div className="col-span-7 h-6" />
+        {Array.from({ length: 42 }, (_, i) => (
+          <div key={i} className={`h-10 border-b border-r border-dashed tablet:h-9 ${i < 7 ? "border-t" : ""} ${i % 7 === 0 ? "border-l" : ""}`} style={{ borderColor: LINE }} />
+        ))}
+      </div>
+      <div className="h-[66px]" />
+      <div className="h-11" />
+    </div>
+  );
+}
+
+function MonthCalendar({ now, initialDate, initialSlot, onBack, onContinue, focusOnMount = true }: CalendarProps) {
   const b = useBooking();
   const today = startOfDay(now);
   const [selected, setSelected] = useState(initialDate);
@@ -247,19 +227,23 @@ function MonthCalendar({ now, initialDate, initialSlot, onBack, onContinue }: Ca
     choose(target);
   };
 
-  // Focus follows the chosen day (including on open: the strip button that opened this has unmounted).
+  // Focus follows the chosen day once the visitor is using the calendar; on page load it is left
+  // where it is, so the calendar never takes focus from someone who has not reached it.
   const selectedRef = useRef<HTMLButtonElement>(null);
+  const opened = useRef({ selected, month });
   useEffect(() => {
+    const untouched = selected === opened.current.selected && month === opened.current.month;
+    if (!focusOnMount && untouched) return;
     selectedRef.current?.focus({ preventScroll: true });
-  }, [selected, month]);
+  }, [selected, month, focusOnMount]);
 
   const navButton = `flex h-7 w-7 cursor-pointer items-center justify-center text-white/70 outline-none transition-colors hover:text-white focus-visible:text-white disabled:cursor-default disabled:text-white/20`;
 
   return (
     <div className="flex w-full flex-col gap-4">
-      {/* header: back on the left, month with paging on the right */}
+      {/* header: back on the left (when there is somewhere to go back to), month with paging on the right */}
       <div className="flex items-center justify-between gap-4">
-        <BackButton onClick={onBack} />
+        {onBack ? <BackButton onClick={onBack} /> : <p className={LABEL} style={{ color: MUTED }}>Choose a day</p>}
         <div className="flex items-center gap-1">
           <button type="button" aria-label="Previous month" disabled={!canPrev} onClick={() => page(-1)} className={navButton}><Chevron dir="left" /></button>
           <p className={`${LABEL} min-w-[112px] text-center text-white`} aria-live="polite">{MONTH_NAMES[month.getMonth()]} {month.getFullYear()}</p>
@@ -468,7 +452,6 @@ function Booked({ date, slot, details, onChange }: { date: Date; slot: string; d
   };
   return (
     <div className="flex flex-col gap-8">
-      <StepNumber n={1} />
       <div className="flex flex-col gap-3">
         <span className="flex h-9 w-9 items-center justify-center rounded-full border" style={{ borderColor: ACCENT, color: ACCENT }} aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7.5l3 3 6-6" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -488,18 +471,22 @@ function Booked({ date, slot, details, onChange }: { date: Date; slot: string; d
 
 /* ----------------------------------- card ---------------------------------------------------- */
 
+/**
+ * The card opens straight on the month with its visit times (client feedback §5: "show the entire
+ * calendar along with the visit time", the text moved to the top); `date` is empty until the visitor
+ * picks one, which means the first open day.
+ */
 type View =
-  | { name: "week" }
-  | { name: "calendar"; date: Date; slot?: string }
+  | { name: "calendar"; date?: Date; slot?: string; touched?: boolean }
   | { name: "details"; date: Date; slot: string }
   | { name: "booked"; date: Date; slot: string };
 
 const subscribeNoop = () => () => {};
 
 export function BookVisit({ settings = DEFAULT_BOOKING, visit }: { settings?: BookingSettings; visit?: { title: string; description: string } }) {
-  // Client-only clock: the server snapshot is false, so the strip hydrates empty and fills on mount.
+  // Client-only clock: the server snapshot is false, so the calendar hydrates as a placeholder and fills on mount.
   const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
-  const [view, setView] = useState<View>({ name: "week" });
+  const [view, setView] = useState<View>({ name: "calendar" });
   const [details, setDetails] = useState<Details>(EMPTY_DETAILS);
   // Re-read the clock whenever the view changes or the tab comes back, so a card left open overnight
   // does not offer yesterday.
@@ -512,12 +499,12 @@ export function BookVisit({ settings = DEFAULT_BOOKING, visit }: { settings?: Bo
   // eslint-disable-next-line react-hooks/exhaustive-deps -- `view` is the intended re-read trigger
   const now = useMemo(() => (mounted ? wallNow(settings) : null), [mounted, tick, view, settings]);
 
-  // Escape steps back one view, from anywhere on the page.
+  // Escape steps back from the details to the calendar.
   useEffect(() => {
-    if (view.name === "week" || view.name === "booked") return;
+    if (view.name !== "details") return;
     const onKey = (e: globalThis.KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setView(view.name === "details" ? { name: "calendar", date: view.date, slot: view.slot } : { name: "week" });
+      setView({ name: "calendar", date: view.date, slot: view.slot, touched: true });
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -527,24 +514,20 @@ export function BookVisit({ settings = DEFAULT_BOOKING, visit }: { settings?: Bo
     <BookingContext.Provider value={settings}>
     <AutoHeight>
       <AnimatePresence mode="wait" initial={false}>
-        {view.name === "week" && (
-          <motion.div key="week" {...VIEW_MOTION} className="flex flex-col gap-10">
-            <div className="flex flex-col gap-10">
-              <StepNumber n={1} />
-              <Caption title={visit?.title ?? DEALS[0].title} description={visit?.description ?? DEALS[0].description} />
-            </div>
-            <WeekStrip now={now} onPick={(date) => setView({ name: "calendar", date })} />
-          </motion.div>
-        )}
-        {view.name === "calendar" && now && (
-          <motion.div key="calendar" {...VIEW_MOTION}>
-            <MonthCalendar
-              now={now}
-              initialDate={view.date}
-              initialSlot={view.slot}
-              onBack={() => setView({ name: "week" })}
-              onContinue={(date, slot) => setView({ name: "details", date, slot })}
-            />
+        {view.name === "calendar" && (
+          <motion.div key="calendar" {...VIEW_MOTION} className="flex flex-col gap-8">
+            <Caption title={visit?.title ?? DEALS[0].title} description={visit?.description ?? DEALS[0].description} />
+            {now ? (
+              <MonthCalendar
+                now={now}
+                initialDate={view.date ?? firstOpenDay(settings, now)}
+                initialSlot={view.slot}
+                focusOnMount={!!view.touched}
+                onContinue={(date, slot) => setView({ name: "details", date, slot })}
+              />
+            ) : (
+              <CalendarPlaceholder />
+            )}
           </motion.div>
         )}
         {view.name === "details" && (
@@ -554,14 +537,14 @@ export function BookVisit({ settings = DEFAULT_BOOKING, visit }: { settings?: Bo
               slot={view.slot}
               details={details}
               onChange={setDetails}
-              onBack={() => setView({ name: "calendar", date: view.date, slot: view.slot })}
+              onBack={() => setView({ name: "calendar", date: view.date, slot: view.slot, touched: true })}
               onBooked={() => setView({ name: "booked", date: view.date, slot: view.slot })}
             />
           </motion.div>
         )}
         {view.name === "booked" && (
           <motion.div key="booked" {...VIEW_MOTION}>
-            <Booked date={view.date} slot={view.slot} details={details} onChange={() => setView({ name: "calendar", date: view.date, slot: view.slot })} />
+            <Booked date={view.date} slot={view.slot} details={details} onChange={() => setView({ name: "calendar", date: view.date, slot: view.slot, touched: true })} />
           </motion.div>
         )}
       </AnimatePresence>

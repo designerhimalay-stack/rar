@@ -220,7 +220,6 @@ export function EnquiryDrawer({ subject, onClose }: { subject?: string; onClose:
               </a>
             ))}
           </div>
-          <p className={SMALL} style={{ color: MUTED }}>{CONTACT.hours}</p>
         </div>
       </motion.div>
     </>,

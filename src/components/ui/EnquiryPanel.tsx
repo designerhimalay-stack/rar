@@ -22,6 +22,7 @@ export function EnquiryPanel({ title, text, label, onClick, className }: { title
     <button
       type="button"
       onClick={onClick}
+      aria-label={label ? undefined : `${title} ${text}`}
       className={cn("group relative flex h-full w-full cursor-pointer flex-col justify-between gap-6 overflow-hidden p-6 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset", className)}
       style={{ color: hover ? "#ffffff" : "#000000", transition: `color 0.5s ${EASE_CSS}` }}
       onPointerEnter={() => setHover(true)}
@@ -34,11 +35,11 @@ export function EnquiryPanel({ title, text, label, onClick, className }: { title
       <span className="relative flex flex-col gap-3">
         <span className="line-clamp-2 font-display text-[20px] font-normal leading-[1.15] tracking-[-0.01em]">{title}</span>
         <span className="max-w-[420px] font-inter text-[13px] font-medium leading-[19px] tracking-[-0.1px]" style={{ color: hover ? "rgba(255,255,255,0.7)" : "rgba(0,0,0,0.55)", transition: `color 0.5s ${EASE_CSS}` }}>
-          <span className="line-clamp-3 block">{text}</span>
+          <span className="line-clamp-4 block">{text}</span>
         </span>
       </span>
-      <span className="relative flex items-center justify-between gap-4 font-inter text-[11px] font-medium uppercase leading-[14px] tracking-[0.44px]" style={{ color: hover ? "var(--color-gold-light)" : "#000000", transition: `color 0.5s ${EASE_CSS}` }}>
-        <span className="line-clamp-2 max-w-[70%]">{label}</span>
+      <span className={cn("relative flex items-center gap-4 font-inter text-[11px] font-medium uppercase leading-[14px] tracking-[0.44px]", label ? "justify-between" : "justify-end")} style={{ color: hover ? "var(--color-gold-light)" : "#000000", transition: `color 0.5s ${EASE_CSS}` }}>
+        {label ? <span className="line-clamp-2 max-w-[70%]">{label}</span> : null}
         <span aria-hidden className="text-[18px] leading-none transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.3,1)] group-hover:translate-x-1">
           →
         </span>
