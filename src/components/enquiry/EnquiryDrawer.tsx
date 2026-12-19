@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ENQUIRY } from "@/lib/content";
+import type { EnquiryOpen } from "@/types/content";
 import { useSiteContent } from "@/lib/cms/context";
 import { sendEnquiry } from "@/lib/booking";
 import { pauseScroll } from "@/components/LenisProvider";
@@ -16,6 +17,9 @@ import { CloseIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons
  * The page's one way to reach the agency in writing: a panel sliding in from the right (full width
  * on phone) in the deals section's language: black, white type, gold accent, dashed hairlines.
  *
+ * - The heading is the client's (feedback 1.4) unless the button that opened it gives its own
+ *   (List With Us, a property, a service); the intro under it is always the client's. The "I want
+ *   to" choice starts where that button says (Buy by default, none for owner-only services).
  * - Shows what the visitor was looking at as a chip ("Regarding: Residential") when opened with a
  *   subject, and sends it with the message.
  * - Name and email required, phone optional, an "I want to" choice, a message. Validation on
@@ -49,12 +53,14 @@ function validate(f: Fields): Partial<Record<Field, string>> {
   return errors;
 }
 
-export function EnquiryDrawer({ subject, onClose }: { subject?: string; onClose: () => void }) {
+export function EnquiryDrawer({ request, onClose }: { request: EnquiryOpen; onClose: () => void }) {
+  const { subject } = request;
+  const title = request.title || ENQUIRY.title;
   const { contact: CONTACT } = useSiteContent();
   const whatsappHref = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`;
   const telHref = `tel:${CONTACT.phone.replace(/[^\d+]/g, "")}`;
   const [fields, setFields] = useState<Fields>(EMPTY);
-  const [interest, setInterest] = useState<string>(ENQUIRY.interests[0]);
+  const [interest, setInterest] = useState<string>(request.interest === undefined ? ENQUIRY.interests[0] : request.interest ?? "");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -139,7 +145,7 @@ export function EnquiryDrawer({ subject, onClose }: { subject?: string; onClose:
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={ENQUIRY.title}
+        aria-label={title}
         data-lenis-prevent
         className="fixed inset-y-0 right-0 z-[60] flex w-full max-w-[480px] flex-col overflow-y-auto bg-black text-white outline-none"
         initial={{ x: "100%" }}
@@ -153,7 +159,7 @@ export function EnquiryDrawer({ subject, onClose }: { subject?: string; onClose:
         <div className="flex items-start justify-between gap-6 p-6 tablet:p-8">
           <div className="flex flex-col gap-3">
             <p className={LABEL} style={{ color: GOLD }}>{ENQUIRY.eyebrow}</p>
-            <h2 className="font-display text-[28px] font-normal leading-[1.1] tracking-[-0.02em] text-white tablet:text-[34px]">{ENQUIRY.title}</h2>
+            <h2 className="font-display text-[28px] font-normal leading-[1.1] tracking-[-0.02em] text-white tablet:text-[34px]">{title}</h2>
             <p className="font-inter text-[14px] font-medium leading-5 tracking-[0.28px]" style={{ color: MUTED }}>{ENQUIRY.intro}</p>
             {subject && (
               <span className={cn(LABEL, "inline-flex w-fit items-center gap-2 border border-dashed px-3 py-2")} style={{ borderColor: "rgba(201, 169, 98, 0.6)", color: GOLD_LIGHT }}>
@@ -186,7 +192,7 @@ export function EnquiryDrawer({ subject, onClose }: { subject?: string; onClose:
                 {ENQUIRY.interests.map((it) => {
                   const on = it === interest;
                   return (
-                    <button key={it} type="button" aria-pressed={on} onClick={() => setInterest(it)} className="h-10 cursor-pointer border border-dashed font-inter text-[12px] font-medium outline-none transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-white/60" style={{ borderColor: on ? GOLD_LIGHT : LINE, backgroundColor: on ? "#262626" : "transparent", color: on ? GOLD : "#fff" }}>
+                    <button key={it} type="button" aria-pressed={on} onClick={() => setInterest(on ? "" : it)} className="h-10 cursor-pointer border border-dashed font-inter text-[12px] font-medium outline-none transition-colors duration-200 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-white/60" style={{ borderColor: on ? GOLD_LIGHT : LINE, backgroundColor: on ? "#262626" : "transparent", color: on ? GOLD : "#fff" }}>
                       {it}
                     </button>
                   );

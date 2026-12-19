@@ -7,12 +7,13 @@ import { motion } from "framer-motion";
 import { ArrowRight, Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LABEL } from "@/lib/design";
-import { SERVICE_DETAIL_CTA } from "@/lib/content";
+import { SERVICE_DETAIL_CTA, enquiryForService } from "@/lib/content";
 import { useEnquiry } from "@/components/enquiry/EnquiryContext";
 import type { Service, ServiceDetail } from "@/types/content";
 
 interface ServiceModalProps {
-  service: Service;
+  /** The rail's services carry a category ("Buy", "Rent", ...), which picks the enquiry's starting choice. */
+  service: Service & { category?: string };
   onClose: () => void;
 }
 
@@ -136,7 +137,7 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
             type="button"
             onClick={() => {
               onClose();
-              enquiry.open(detail.title);
+              enquiry.open(enquiryForService({ title: detail.title, category: service.category }));
             }}
             className="flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-6 py-3.5 font-inter text-[14px] font-semibold text-black outline-none transition-[filter,box-shadow] duration-300 hover:brightness-110 hover:shadow-[0_0_24px_rgba(230,207,143,0.45)] focus-visible:shadow-[0_0_0_2px_#000,0_0_0_4px_var(--color-gold-light)]"
             style={{ background: "linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 100%)" }}

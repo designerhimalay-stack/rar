@@ -13,6 +13,7 @@ import { PropertyCard } from "@/components/sections/PropertyCard";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { LABEL } from "@/lib/design";
+import { enquiryForListings } from "@/lib/content";
 
 /* ------------------------------------------------------------------------------------------------
  * PropertiesBrowser: every listing, at /properties (and /properties/<category>).
@@ -221,7 +222,7 @@ export function PropertiesBrowser({ category, initial = EMPTY_FILTERS }: { categ
           <motion.div className="min-h-[300px]" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.8, delay: 0.1, ease: EASE }}>
             <button
               type="button"
-              onClick={() => enquiry.open(areaLabel ?? category ?? "Properties")}
+              onClick={() => enquiry.open(enquiryForListings(areaLabel ?? category ?? "Properties", f))}
               className="group flex h-full min-h-[300px] w-full cursor-pointer flex-col justify-between gap-6 border border-dashed p-7 text-left outline-none transition-colors hover:border-[var(--color-gold)] hover:bg-white/[0.03] focus-visible:border-[var(--color-gold)]"
               style={{ borderColor: "rgba(201,169,98,0.45)" }}
             >

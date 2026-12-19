@@ -8,12 +8,22 @@ import type {
   Project,
   Review,
   Service,
- AgencyService } from "@/types/content";
+ AgencyService,
+  EnquiryInterest,
+  EnquiryOpen,
+} from "@/types/content";
 
 export const SITE_NAME = "RAR Properties";
 
 /** Nav wordmark: lowercase brand with a trailing period, as on the reference nav. */
 export const NAV_BRAND = "rar.";
+
+/** "List With Us" in the menu: an owner listing a property for sale or rent. */
+export const ENQUIRY_LISTING: EnquiryOpen = {
+  subject: "List my property",
+  title: "Let\u2019s Find the Right Buyer or Tenant for Your Property.",
+  interest: "Sell",
+};
 
 /**
  * Links inside the full-width menu that drops down from the "MENU +" button (client feedback 1.5).
@@ -24,7 +34,7 @@ export const MENU_LINKS: NavLink[] = [
   { label: "Home", href: "/#top" },
   { label: "Buy", href: "/properties?listing=sale" },
   { label: "Rent", href: "/properties?listing=rent" },
-  { label: "List With Us", href: "/#contact", enquire: "List my property" },
+  { label: "List With Us", href: "/#contact", enquire: ENQUIRY_LISTING },
   { label: "Hot Deals", href: "/properties?deals=1", glow: true },
   { label: "New Launches", href: "/properties?status=off-plan" },
   { label: "Explore Communities", href: "/#areas" },
@@ -680,3 +690,33 @@ export const ENQUIRY = {
   channels: { title: "Or reach us directly", whatsapp: "WhatsApp", call: "Call", email: "Email" },
   errors: { name: "Enter your name", email: "Enter a valid email address", phone: "Enter a valid phone number", failed: "Something went wrong. Please try again." },
 };
+
+/*
+ * The drawer opened from something specific (ENQUIRY_LISTING, for the menu, is defined above MENU_LINKS). `title` and `intro` above are the client's wording
+ * (feedback 1.4) and stay the default: the Enquire button, the footer and the "Haven't found what
+ * you're looking for?" cards use them unchanged, and every version keeps the intro. Only the heading
+ * and the "I want to" choice follow the button, in the same voice as the client's heading.
+ */
+
+/** "Enquire about this property" on a listing. */
+export function enquiryForProperty(p: { name: string; community: string; listing?: string; status?: string }): EnquiryOpen {
+  return {
+    subject: `${p.name}, ${p.community}`,
+    title: `Let\u2019s Talk About ${p.name}.`,
+    interest: p.listing === "Rent" ? "Rent" : p.status === "Off-plan" ? "Invest" : "Buy",
+  };
+}
+
+/** Which choice each service starts on (by its category); services for owners start on none. */
+const SERVICE_INTEREST: Record<string, EnquiryInterest> = { Buy: "Buy", Rent: "Rent", Finance: "Buy", Invest: "Invest", Value: "Sell", Reside: "Invest" };
+
+/** The "Enquire" button in a service's pop-up. */
+export function enquiryForService(service: { title: string; category?: string }): EnquiryOpen {
+  const name = service.title.replace(/(^|[\s-])(\p{L})/gu, (_, gap: string, letter: string) => gap + letter.toUpperCase());
+  return { subject: service.title, title: `Let\u2019s Talk About ${name}.`, interest: SERVICE_INTEREST[service.category ?? ""] ?? null };
+}
+
+/** The listings page's enquiry card: the client's heading, starting on what the filters show. */
+export function enquiryForListings(subject: string, filters: { listing: string; status: string }): EnquiryOpen {
+  return { subject, interest: filters.listing === "rent" ? "Rent" : filters.status === "off-plan" ? "Invest" : "Buy" };
+}

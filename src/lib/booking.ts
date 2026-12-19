@@ -39,7 +39,7 @@ export interface EnquiryRequest {
   name: string;
   email: string;
   phone: string;
-  /** "Buy" | "Rent" | "Invest" | "Sell" */
+  /** "Buy" | "Rent" | "Invest" | "Sell", or "" when none was chosen. */
   interest: string;
   message: string;
   /** What the visitor was looking at when they opened the drawer (a category, a service, "Price list"). */

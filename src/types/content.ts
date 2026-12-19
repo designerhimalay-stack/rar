@@ -3,8 +3,23 @@ export interface NavLink {
   href: string;
   /** Set in glowing gold (Hot Deals). */
   glow?: boolean;
-  /** Opens the enquiry drawer with this subject instead of following the link. */
-  enquire?: string;
+  /** Opens the enquiry drawer (for this subject, or with this heading and choice) instead of following the link. */
+  enquire?: string | EnquiryOpen;
+}
+
+/** The "I want to" choices in the enquiry drawer. */
+export type EnquiryInterest = "Buy" | "Rent" | "Invest" | "Sell";
+
+/**
+ * How a button opens the enquiry drawer. The heading defaults to the client's wording (feedback
+ * 1.4); a button about something specific (listing a property, one property, one service) gives
+ * its own heading and the choice to start on. `interest: null` starts with no choice made.
+ */
+export interface EnquiryOpen {
+  /** Shown as "Regarding: ..." and sent with the message. */
+  subject?: string;
+  title?: string;
+  interest?: EnquiryInterest | null;
 }
 
 export interface HeroContent {

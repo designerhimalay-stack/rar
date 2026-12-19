@@ -11,6 +11,7 @@ import { PhotoAlbum } from "@/components/ui/PhotoAlbum";
 import { listingPrice } from "@/components/sections/PropertyCard";
 import { categorySlug, isRemoteImage, pricePerSqft, sqftLabel, type Property } from "@/lib/cms/schema";
 import { HEADING_PAGE, LABEL } from "@/lib/design";
+import { enquiryForProperty } from "@/lib/content";
 
 /* ------------------------------------------------------------------------------------------------
  * PropertyDetail: the page a property card opens (client feedback 1.9).
@@ -157,7 +158,7 @@ export function PropertyDetail({ property }: { property: Property }) {
               <Link href="/#hot-deals" className={`${LABEL} flex h-12 items-center justify-center bg-[var(--color-gold)] text-black outline-none transition-colors hover:bg-[var(--color-gold-light)] focus-visible:bg-[var(--color-gold-light)]`}>
                 Book a viewing
               </Link>
-              <button type="button" onClick={() => enquiry.open(`${property.name}, ${property.community}`)} className={`${LABEL} flex h-12 cursor-pointer items-center justify-center border text-white outline-none transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)] focus-visible:border-[var(--color-gold)]`} style={{ borderColor: "rgba(255,255,255,0.3)" }}>
+              <button type="button" onClick={() => enquiry.open(enquiryForProperty(property))} className={`${LABEL} flex h-12 cursor-pointer items-center justify-center border text-white outline-none transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)] focus-visible:border-[var(--color-gold)]`} style={{ borderColor: "rgba(255,255,255,0.3)" }}>
                 Enquire about this property
               </button>
             </div>
