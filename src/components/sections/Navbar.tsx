@@ -55,6 +55,22 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
   const backdrop = open ? "rgba(0, 0, 0, 1)" : scrolled ? "rgba(0, 0, 0, 0.72)" : "rgba(0, 0, 0, 0)";
 
   return (
+    <>
+    {/* While the menu is open the page under the drop-down dims, and a tap on it closes the menu. */}
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="menu-scrim"
+          aria-hidden="true"
+          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={EASE_MENU}
+          onClick={close}
+        />
+      )}
+    </AnimatePresence>
     <motion.nav
       aria-label="Main"
       data-scrolled={scrolled || undefined}
@@ -154,6 +170,7 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
         </AnimatePresence>
       </motion.div>
     </motion.nav>
+    </>
   );
 }
 

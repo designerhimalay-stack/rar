@@ -196,7 +196,11 @@ export function SiteFooter() {
           {CONTACT.mapUrl ? (
             <a href={CONTACT.mapUrl} target="_blank" rel="noreferrer" className={cn(CONTACT_LINK, "py-1")}>
               <span>
-                {CONTACT.address} <ArrowNE className="inline h-3 w-[13px] align-baseline" />
+                {/* the arrow stays with the last word, so it never wraps onto a line of its own */}
+                {CONTACT.address.replace(/\s*\S+$/, "")}{" "}
+                <span className="whitespace-nowrap">
+                  {CONTACT.address.match(/\S+$/)?.[0]} <ArrowNE className="inline h-3 w-[13px] align-baseline" />
+                </span>
               </span>
             </a>
           ) : (

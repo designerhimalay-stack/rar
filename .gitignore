@@ -50,3 +50,6 @@ public/uploads/*
 
 .vercel
 .env*
+
+# screenshots from scripts/visual-check.mjs
+/visual-check/

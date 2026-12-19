@@ -57,16 +57,17 @@ export function StatementSection() {
         {/* portrait, in front of the gold stripes */}
         <div className="relative h-[58svh] min-h-[380px] tablet:h-[70svh] desktop:h-svh">
           <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={reduced ? undefined : { y: stripeDrift }}>
+            {/* skew through framer-motion: a skew class would be overwritten by the scaleY transform */}
             <motion.span
-              className="absolute left-[46%] top-[-8%] block h-[74%] w-[13%] min-w-[48px] origin-top -skew-x-[22deg]"
-              style={{ background: GOLD_BAND }}
+              className="absolute left-[46%] top-[-8%] block h-[74%] w-[13%] min-w-[48px] origin-top"
+              style={{ background: GOLD_BAND, skewX: -22 }}
               initial={{ scaleY: reduced ? 1 : 0 }}
               animate={show ? { scaleY: 1 } : undefined}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
             />
             <motion.span
-              className="absolute left-[64%] top-[-8%] block h-[62%] w-[3px] origin-top -skew-x-[22deg]"
-              style={{ background: GOLD_BAND }}
+              className="absolute left-[64%] top-[-8%] block h-[62%] w-[3px] origin-top"
+              style={{ background: GOLD_BAND, skewX: -22 }}
               initial={{ scaleY: reduced ? 1 : 0 }}
               animate={show ? { scaleY: 1 } : undefined}
               transition={{ duration: 1.1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}

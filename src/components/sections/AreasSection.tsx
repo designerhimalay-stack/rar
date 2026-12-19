@@ -19,15 +19,25 @@ import { RollButton } from "@/components/sections/ScatterCtaSection";
  * to three on each side and the heading appears between them. Each photo carries its area's name
  * and opens the listings page filtered to that area (/properties?area=...).
  *
- * Below 810px a scatter would bury the heading, so the areas are a plain two-column grid of photo
- * cards under the heading instead.
+ * The spread is over by SPREAD_END of the travel, so the finished layout (photos, names, heading)
+ * holds on screen for the rest of it rather than only at its last pixel. The whole layout is scaled
+ * down to fit windows smaller than the 1440x900 it is drawn for.
+ *
+ * Below 1200px three photos either side would crowd the heading, so the areas are a plain grid of
+ * photo cards under the heading instead (two columns on phones, three on tablets).
  * ---------------------------------------------------------------------------------------------- */
 
 const TRAVEL = 900;
-/** The heading and the names appear over the last part of the travel. */
-const TEXT_FROM = 0.7;
+/** Where in the travel the photos reach their places; the rest is held. */
+const SPREAD_END = 0.7;
+/** The heading and the names fade in from TEXT_FROM to SPREAD_END. */
+const TEXT_FROM = 0.45;
+/* Every range runs from 0 to 1. framer-motion hands these to the browser's scroll timeline, and
+   there a range that stops short of 1 does not hold its last value: it plays back to the first. */
+const HOLD = [0, SPREAD_END, 1];
+const TEXT_HOLD = [0, TEXT_FROM, SPREAD_END, 1];
 const BOX = 420;
-const PHONE_QUERY = "(max-width: 809px)";
+const COMPACT_QUERY = "(max-width: 1199px)";
 
 /** Final scale and offset from the centre for each position: three down the left, three down the right. */
 const SPOTS = [
@@ -38,23 +48,36 @@ const SPOTS = [
   { s: 0.5, x: 560, y: 40 },
   { s: 0.42, x: 470, y: 310 },
 ];
-/** Narrow desktops (810-1199px): the same pattern pulled in. */
-const SPOTS_NARROW = SPOTS.map((t) => ({ s: t.s * 0.82, x: Math.round(t.x * 0.62), y: t.y }));
+/** Half the layout's width and height at full size: the outermost photo edge, and the lowest name. */
+const HALF_W = Math.max(...SPOTS.map((t) => Math.abs(t.x) + (BOX * t.s) / 2));
+const REACH_UP = Math.max(...SPOTS.map((t) => -t.y + (BOX * t.s) / 2));
+const REACH_DOWN = Math.max(...SPOTS.map((t) => t.y + (BOX * t.s) / 2 + 30));
+/** Space kept clear above the layout for the fixed navbar, and below it. */
+const CLEAR_TOP = 96;
+const CLEAR_BOTTOM = 24;
+
+/** How much to shrink the layout so it fits a window of this size (1 = drawn size). */
+function fitFor(width: number, height: number) {
+  const across = (width / 2 - 24) / HALF_W;
+  // the layout is centred in the window, so each half has to clear its own edge
+  const down = Math.min((height / 2 - CLEAR_TOP) / REACH_UP, (height / 2 - CLEAR_BOTTOM) / REACH_DOWN);
+  return Math.max(0.55, Math.min(1, across, down));
+}
 
 const INK = "var(--color-ink)";
 const INK_SOFT = "var(--color-ink-2)";
 const LINE = "rgba(79, 71, 66, 0.18)";
 
-function subscribe(query: string) {
-  return (onChange: () => void) => {
-    const mq = window.matchMedia(query);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  };
+function subscribeCompact(onChange: () => void) {
+  const mq = window.matchMedia(COMPACT_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
 }
-const subscribePhone = subscribe(PHONE_QUERY);
-const NARROW_QUERY = "(max-width: 1199px)";
-const subscribeNarrow = subscribe(NARROW_QUERY);
+function subscribeResize(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
+const windowFit = () => fitFor(window.innerWidth, window.innerHeight);
 
 /** "covering" + "Dubai Marina, Downtown Dubai and JVC." */
 function covering(lead: string, areas: Area[]) {
@@ -64,12 +87,12 @@ function covering(lead: string, areas: Area[]) {
   return lead ? `${lead} ${list}.` : `${list}.`;
 }
 
-function ScatterArea({ index, area, progress, narrow, reveal, events }: { index: number; area: Area; progress: MotionValue<number>; narrow: boolean; reveal: MotionValue<number>; events: MotionValue<"auto" | "none"> }) {
-  const spot = (narrow ? SPOTS_NARROW : SPOTS)[index % SPOTS.length];
-  const x = useTransform(progress, [0, 1], [0, spot.x]);
-  const y = useTransform(progress, [0, 1], [0, spot.y]);
-  const scale = useTransform(progress, [0, 1], [1, spot.s]);
-  const size = BOX * spot.s;
+function ScatterArea({ index, area, progress, fit, reveal, events }: { index: number; area: Area; progress: MotionValue<number>; fit: number; reveal: MotionValue<number>; events: MotionValue<"auto" | "none"> }) {
+  const spot = SPOTS[index % SPOTS.length];
+  const x = useTransform(progress, HOLD, [0, spot.x * fit, spot.x * fit]);
+  const y = useTransform(progress, HOLD, [0, spot.y * fit, spot.y * fit]);
+  const scale = useTransform(progress, HOLD, [1, spot.s * fit, spot.s * fit]);
+  const size = BOX * spot.s * fit;
   const left = index % SPOTS.length < 3;
   return (
     <motion.div className="pointer-events-none absolute inset-0" style={{ x, y }}>
@@ -132,27 +155,27 @@ function Heading({ className }: { className?: string }) {
 
 export function AreasSection() {
   const { areas } = useSiteContent();
-  const isPhone = useSyncExternalStore(subscribePhone, () => window.matchMedia(PHONE_QUERY).matches, () => false);
-  const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW_QUERY).matches, () => false);
+  const compact = useSyncExternalStore(subscribeCompact, () => window.matchMedia(COMPACT_QUERY).matches, () => false);
+  const fit = useSyncExternalStore(subscribeResize, windowFit, () => 1);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const textOpacity = useTransform(scrollYProgress, [TEXT_FROM, 1], [0, 1]);
-  const textScale = useTransform(scrollYProgress, [TEXT_FROM, 1], [0.92, 1]);
-  const textEvents = useTransform(scrollYProgress, (p) => (p > TEXT_FROM + 0.1 ? "auto" : "none"));
+  const textOpacity = useTransform(scrollYProgress, TEXT_HOLD, [0, 0, 1, 1]);
+  const textScale = useTransform(scrollYProgress, TEXT_HOLD, [0.92, 0.92, 1, 1]);
+  const textEvents = useTransform(scrollYProgress, (p) => (p > (TEXT_FROM + SPREAD_END) / 2 ? "auto" : "none"));
 
   if (!areas.enabled || !areas.items.length) return null;
   const items = areas.items.slice(0, SPOTS.length);
 
-  if (isPhone) {
+  if (compact) {
     return (
-      <section id="areas" aria-label={areas.heading} className="w-full bg-cream px-5 py-20">
-        <Heading className="mx-auto mb-10 flex max-w-[520px] flex-col items-center gap-4 text-center" />
-        <ul className="grid grid-cols-2 gap-3">
+      <section id="areas" aria-label={areas.heading} className="w-full bg-cream px-5 py-20 tablet:px-10 tablet:py-28">
+        <Heading className="mx-auto mb-10 flex max-w-[560px] flex-col items-center gap-4 text-center" />
+        <ul className="grid grid-cols-2 gap-3 tablet:grid-cols-3 tablet:gap-5">
           {areas.items.map((area, i) => (
             <li key={`${area.name}-${i}`}>
               <Link href={areaHref(area)} className="group block outline-none">
                 <span className="relative block aspect-square overflow-hidden">
-                  <Image src={area.image} alt="" fill sizes="50vw" unoptimized={isRemoteImage(area.image)} className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
+                  <Image src={area.image} alt="" fill sizes="(min-width: 810px) 33vw, 50vw" unoptimized={isRemoteImage(area.image)} className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
                 </span>
                 <span className="mt-2 flex items-center gap-1">
                   <span className={`${LABEL} tracking-[0.12em] text-ink group-focus-visible:underline`}>{area.name}</span>
@@ -192,7 +215,7 @@ export function AreasSection() {
             The square itself takes no clicks, so it never covers the button once the photos have gone. */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 z-[1]" style={{ width: BOX, height: BOX, marginLeft: -BOX / 2, marginTop: -BOX / 2 }}>
           {items.map((area, i) => (
-            <ScatterArea key={`${area.name}-${i}`} index={i} area={area} progress={scrollYProgress} narrow={narrow} reveal={textOpacity} events={textEvents} />
+            <ScatterArea key={`${area.name}-${i}`} index={i} area={area} progress={scrollYProgress} fit={fit} reveal={textOpacity} events={textEvents} />
           ))}
         </div>
       </div>

@@ -57,6 +57,8 @@ const CARD_W = 320;
 const CARD_H = 440;
 const GAP = 16;
 const STEP = CARD_W + GAP;
+/** The arrows' centre: 150px below the top of a card (the cards are centred in the row). */
+const ARROW_TOP = `calc(50% - ${CARD_H / 2 - 150}px)`;
 const PAD_X = 40;
 const EASE = [0.16, 1, 0.3, 1] as const;
 const PHONE_QUERY = "(max-width: 809px)";
@@ -428,11 +430,13 @@ export function ServicesRail() {
             )}
           </motion.div>
 
-          {/* arrows: the main one on the right, as the client asked, and a quieter one back */}
-          <motion.div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center" style={{ paddingLeft: Math.max(12, inset - 64) }} initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
+          {/* arrows: the main one on the right, as the client asked, and a quieter one back. They sit
+              level with the empty band under the cards' mark, not on the centre line, where they
+              would cover the first and last cards' titles. */}
+          <motion.div className="pointer-events-none absolute left-0 z-20 flex items-center" style={{ top: ARROW_TOP, y: "-50%", paddingLeft: Math.max(12, inset - 64) }} initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
             <RailArrow dir={-1} quiet onClick={() => stepBy(-1)} />
           </motion.div>
-          <motion.div className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center" style={{ paddingRight: Math.max(16, inset - 8) }} initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
+          <motion.div className="pointer-events-none absolute right-0 z-20 flex items-center" style={{ top: ARROW_TOP, y: "-50%", paddingRight: Math.max(16, inset - 8) }} initial={{ opacity: 0 }} animate={chromeIn} transition={{ duration: 0.8, delay: chromeDelay, ease: EASE }}>
             <RailArrow dir={1} onClick={() => stepBy(1)} />
           </motion.div>
         </div>
