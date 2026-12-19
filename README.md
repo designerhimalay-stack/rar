@@ -73,8 +73,9 @@ model whose API key is entered on that screen.
       samples signed "Client name" and must not be published as real feedback.
 - [ ] Fill in each listing's RERA number, Trakheesi permit number and permit QR code (Admin →
       Properties). Until then the property page says "Available on request".
-- [ ] Replace the area photographs (Admin → Areas). Only Dubai Marina's fits; the others are
-      stand-ins from the property photos.
+- [ ] Add photos of JVC and Dubai Hills Estate (Admin → Areas); both still use stand-ins from the
+      property photos. The other four are free-licence photos listed in `docs/image-credits.md`
+      (Business Bay's licence requires the credit shown under the section).
 - [ ] Set the real Facebook, Instagram, TikTok and LinkedIn links (Admin → Footer & contact), and
       confirm +971 54 554 4560 (from rarproperties.ae) is also the WhatsApp number.
 
