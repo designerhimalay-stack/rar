@@ -83,5 +83,10 @@ The client feedback of 2026-12-19 and what was done about it: `docs/client-feedb
 
 ## Notes
 
+Visual check: `npm run build`, `npx next start -p 3107`, then `npm run visual-check` saves phone and
+desktop screenshots of every page (scrolled a screen at a time, plus the menu, the enquiry drawer, an
+open service card and the photo viewer) to `visual-check/<time>/`, with console errors and failed
+requests in `report.txt`.
+
 `data/site.json` and `public/uploads` are written at runtime. On a host with an ephemeral filesystem
 they need a persistent volume, or the content resets on every deploy.
