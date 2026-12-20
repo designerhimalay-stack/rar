@@ -70,7 +70,8 @@ model whose API key is entered on that screen.
 - [ ] Confirm with the client that the logo taken from rarproperties.ae (`public/brand/`) is their
       current master; swap in an SVG or higher-resolution file if they have one (Admin → Footer & contact → Logo).
 - [ ] Replace the sample client reviews (Admin → Client feedback). The seeded ones are invented
-      samples signed "Client name" and must not be published as real feedback.
+      samples signed with proxy names (e.g. "Sarah & James Whitfield") for the client demo on the
+      staging site; swap in real reviews before the site goes on the client's own domain.
 - [ ] Fill in each listing's RERA number, Trakheesi permit number and permit QR code (Admin →
       Properties). Until then the property page says "Available on request".
 - [ ] Add photos of JVC and Dubai Hills Estate (Admin → Areas); both still use stand-ins from the

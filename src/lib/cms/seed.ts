@@ -90,12 +90,12 @@ const TRUST: TrustItem[] = [
  * client feedback in the admin (Work band → Client feedback) before the site goes live.
  */
 const REVIEWS: Review[] = [
-  { quote: "They listened to what we actually needed and came back with three homes that fit, not thirty that didn't. We moved in within two months.", name: "Client name", detail: "Bought a villa · Arabian Ranches", rating: 5 },
-  { quote: "Clear advice on the off-plan payment plan and honest numbers on the rental yield. No pressure at any point.", name: "Client name", detail: "Invested off-plan · Dubai Hills Estate", rating: 5 },
-  { quote: "Buying from abroad felt simple. Every document, every appointment and every question was handled for us.", name: "Client name", detail: "Overseas buyer · Dubai Marina", rating: 5 },
-  { quote: "Our apartment was let within a fortnight, to tenants they had vetted, at the rent they said it would achieve.", name: "Client name", detail: "Landlord · Jumeirah Village Circle", rating: 5 },
-  { quote: "They found us an office with the right licence in a week, and negotiated a better rent than we expected.", name: "Client name", detail: "Leased an office · Business Bay", rating: 5 },
-  { quote: "Patient, knowledgeable and always on the phone when we needed them. We will buy with them again.", name: "Client name", detail: "Bought an apartment · Downtown Dubai", rating: 5 },
+  { quote: "They listened to what we actually needed and came back with three homes that fit, not thirty that didn't. We moved in within two months.", name: "Sarah & James Whitfield", detail: "Bought a villa · Arabian Ranches", rating: 5 },
+  { quote: "Clear advice on the off-plan payment plan and honest numbers on the rental yield. No pressure at any point.", name: "Rohan Mehta", detail: "Invested off-plan · Dubai Hills Estate", rating: 5 },
+  { quote: "Buying from abroad felt simple. Every document, every appointment and every question was handled for us.", name: "Elena Petrova", detail: "Overseas buyer · Dubai Marina", rating: 5 },
+  { quote: "Our apartment was let within a fortnight, to tenants they had vetted, at the rent they said it would achieve.", name: "Ahmed Al Mansouri", detail: "Landlord · Jumeirah Village Circle", rating: 5 },
+  { quote: "They found us an office with the right licence in a week, and negotiated a better rent than we expected.", name: "Priya Nair", detail: "Leased an office · Business Bay", rating: 5 },
+  { quote: "Patient, knowledgeable and always on the phone when we needed them. We will buy with them again.", name: "Daniel & Aisha Okafor", detail: "Bought an apartment · Downtown Dubai", rating: 5 },
 ];
 
 /**
