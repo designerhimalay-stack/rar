@@ -21,16 +21,15 @@ import { LABEL } from "@/lib/design";
  * top-left at (-15.26%, -0.49%), so the head sits at 14.8% of the height and the box's bottom edge
  * cuts the figure across the forearms.
  *
- * The stripes start behind the head (client, 2026-12-20: in the reference they ran up past the head
- * to the section's top, which on the page read as a slash standing on top of the photo). Placed
- * against the portrait's own outline, measured from its alpha in the same box units:
- * - wide band: 13.27% wide, its top edge at 19.38% of the height, spanning 38.14%-51.41% there,
- *   which is inside the hair; leaning 22 degrees it leaves the head at the temple, is full width
- *   beside the jaw and neck, and goes behind the left shoulder at about 62%;
- * - thin line: 0.66% (4px at a 609px box), 34.0% along its top edge, 21px outside the band, the
- *   same lean, also gone behind the shoulder;
- * - both fade in from 21% to 34% of the height, so neither has a visible end beside the hair.
- * Gold #e2bf59 darkening to #b5953e, as measured down the reference's band.
+ * The stripes (client, 2026-12-20) start at the section's top edge, the bottom of the developers
+ * ribbon above, and are a light, see-through gold that fades as it goes down rather than the
+ * reference's solid gold. Placed against the portrait's own outline, measured from its alpha in the
+ * same box units, leaning 22 degrees:
+ * - wide band: 13.27% wide, 46.05%-59.32% along the top edge; it runs down to the head, passes
+ *   behind it (at 19% of the height it is entirely inside the hair), leaves it at the temple, is
+ *   full width beside the jaw and neck, and goes behind the left shoulder at about 62%;
+ * - thin line: 0.66% (4px at a 609px box), 41.9% along the top edge, 21px outside the band, beside
+ *   the head down to the shoulder, behind which it goes.
  *
  * Size: the reference is a zoomed screenshot, so the section is not scaled up to the screen. From
  * 1200px the composition is at most 1160 x 643 px (the reference's shape, just above its own pixel
@@ -52,12 +51,10 @@ import { LABEL } from "@/lib/design";
 
 const SPRING: Transition = { type: "spring", stiffness: 75, damping: 21, mass: 1 };
 
-/** The stripes' gold, measured down the reference's band: #e1be58 at the top, #b5953e at 54%. */
-const STRIPE_GOLD = "linear-gradient(180deg, #e2bf59 0%, #d9b755 12%, #b5953e 54%, #8f7228 100%)";
+/** The stripes: see-through gold, brightest at the ribbon and fading out down the section. */
+const BAND_GOLD = "linear-gradient(180deg, rgba(230,207,143,0.34) 0%, rgba(212,175,79,0.2) 38%, rgba(201,169,98,0.08) 72%, rgba(201,169,98,0) 100%)";
+const LINE_GOLD = "linear-gradient(180deg, rgba(230,207,143,0.55) 0%, rgba(212,175,79,0.3) 40%, rgba(201,169,98,0.1) 75%, rgba(201,169,98,0) 100%)";
 const STRIPE_SKEW = -22;
-/** Where the stripes begin (inside the hair) and the soft fade that hides their top ends. */
-const STRIPE_TOP = "19.38%";
-const STRIPE_FADE = "linear-gradient(to bottom, transparent 21%, #000 34%)";
 
 /** The feedback cards' surface, so the figures box reads as part of the same site. */
 const CARD_BORDER = "rgba(201,169,98,0.28)";
@@ -96,13 +93,12 @@ export function StatementSection() {
             <motion.div
               aria-hidden="true"
               className="absolute inset-0"
-              style={{ WebkitMaskImage: STRIPE_FADE, maskImage: STRIPE_FADE }}
               initial={reduced ? false : { clipPath: "inset(0% 0% 100% 0%)" }}
               animate={show ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
               transition={{ duration: 1.1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span data-stripe="band" className="absolute bottom-0 block origin-top" style={{ top: STRIPE_TOP, left: "38.14%", width: "13.27%", background: STRIPE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
-              <span data-stripe="line" className="absolute bottom-0 block origin-top" style={{ top: STRIPE_TOP, left: "34%", width: "max(3px, 0.66%)", background: STRIPE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
+              <span data-stripe="band" className="absolute inset-y-0 block origin-top" style={{ left: "46.05%", width: "13.27%", background: BAND_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
+              <span data-stripe="line" className="absolute inset-y-0 block origin-top" style={{ left: "41.9%", width: "max(3px, 0.66%)", background: LINE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
             </motion.div>
 
             {statement.image && (
