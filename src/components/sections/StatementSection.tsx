@@ -6,44 +6,58 @@ import { motion, useInView, useReducedMotion, type Transition } from "framer-mot
 import { ArrowRight } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/context";
 import { goldRuns } from "@/lib/cms/schema";
-import { CONTENT_MAX, LABEL } from "@/lib/design";
+import { LABEL } from "@/lib/design";
 
 /* ------------------------------------------------------------------------------------------------
  * StatementSection: the profile ("Our Story" in the menu, #about).
  *
- * Rebuilt on 2026-12-20 to the client's profile reference. The portrait and the gold stripes behind
- * it follow the reference to the pixel; the writing is set in the site's own type (Inter Display and
- * Inter, gold eyebrow and labels, the square gold button), not the reference's serif.
+ * Rebuilt on 2026-12-20 to the client's profile reference. The portrait follows the reference to the
+ * pixel; the writing is set in the site's own type (Inter Display and Inter, gold eyebrow and
+ * labels, the square gold button), not the reference's serif.
  *
  * The art (portrait + stripes) is laid out in a box with the reference's own proportions: the left
- * 603 x 609 px of its 1099 x 609 px section. Every number below was measured from the reference by
- * template-matching /project/riyaz.png into it (mean error 12/765) and fitting lines to the stripes:
- * - portrait: 117.93% of the box's width, its top-left at (-15.26%, -0.49%), so the head sits at
- *   14.8% of the height and the box's bottom edge cuts the figure across the forearms;
- * - wide band: 13.6% wide, its left edge at 46.33% along the top, leaning 16 degrees (top to the
- *   right), solid gold #e2bf59 darkening to #b5953e halfway down; it passes behind the head and
- *   shows again beside the neck before the shoulder covers it;
- * - thin line: 4px at a 609px box (0.66%), its left edge at 65.27%, the same lean and gold.
- * From 1200px the box is the left 54.9% of the section, which keeps the reference's 1099:609 shape
- * unless the writing needs more height (the portrait then shows a little more of the suit below the
- * cut, the head and stripes stay put). Below 1200px the art stacks above the writing, centred on the
- * figure, at most 600px wide, and fades into the black where the writing begins.
+ * 603 x 609 px of its 1099 x 609 px section. The portrait was measured from the reference by
+ * template-matching /project/riyaz.png into it (mean error 12/765): 117.93% of the box's width, its
+ * top-left at (-15.26%, -0.49%), so the head sits at 14.8% of the height and the box's bottom edge
+ * cuts the figure across the forearms.
+ *
+ * The stripes start behind the head (client, 2026-12-20: in the reference they ran up past the head
+ * to the section's top, which on the page read as a slash standing on top of the photo). Placed
+ * against the portrait's own outline, measured from its alpha in the same box units:
+ * - wide band: 13.27% wide, its top edge at 19.38% of the height, spanning 38.14%-51.41% there,
+ *   which is inside the hair; leaning 22 degrees it leaves the head at the temple, is full width
+ *   beside the jaw and neck, and goes behind the left shoulder at about 62%;
+ * - thin line: 0.66% (4px at a 609px box), 34.0% along its top edge, 21px outside the band, the
+ *   same lean, also gone behind the shoulder;
+ * - both fade in from 21% to 34% of the height, so neither has a visible end beside the hair.
+ * Gold #e2bf59 darkening to #b5953e, as measured down the reference's band.
+ *
+ * Size: the reference is a zoomed screenshot, so the section is not scaled up to the screen. From
+ * 1200px the composition is at most 1160 x 643 px (the reference's shape, just above its own pixel
+ * size) and never taller than the screen less the navigation bar and some air; the portrait fills
+ * its left 54.9%. If the writing needs more height the box grows and the portrait shows a little
+ * more of the suit below the cut; head and stripes stay put. Below 1200px the art stacks above the
+ * writing, centred on the figure, at most 440px wide, and fades into the black where the writing
+ * begins.
  *
  * The portrait file itself was cleaned the same day: the cut-out kept a thin white rim from its
  * original white background (edge pixels coloured 255,255,255 at partial opacity), which showed as
  * a pale outline round the hair, shoulders and hands on the black. The edge pixels now carry the
  * colour of the figure next to them; the outline's shape (alpha) is unchanged.
  *
- * Motion: the stripes wipe down from the top, the portrait rises in, the writing follows. Nothing
- * drifts while scrolling, so the stripes never slide off their marks behind the head. Reduced motion
- * shows everything in place.
+ * Motion: the portrait rises in first, then the stripes wipe down behind it (so they are never seen
+ * through a half-faded face), then the writing. Nothing drifts while scrolling, so the stripes never
+ * slide off their marks behind the head. Reduced motion shows everything in place.
  * ---------------------------------------------------------------------------------------------- */
 
 const SPRING: Transition = { type: "spring", stiffness: 75, damping: 21, mass: 1 };
 
 /** The stripes' gold, measured down the reference's band: #e1be58 at the top, #b5953e at 54%. */
 const STRIPE_GOLD = "linear-gradient(180deg, #e2bf59 0%, #d9b755 12%, #b5953e 54%, #8f7228 100%)";
-const STRIPE_SKEW = -16;
+const STRIPE_SKEW = -22;
+/** Where the stripes begin (inside the hair) and the soft fade that hides their top ends. */
+const STRIPE_TOP = "19.38%";
+const STRIPE_FADE = "linear-gradient(to bottom, transparent 21%, #000 34%)";
 
 /** The feedback cards' surface, so the figures box reads as part of the same site. */
 const CARD_BORDER = "rgba(201,169,98,0.28)";
@@ -73,28 +87,37 @@ export function StatementSection() {
 
   return (
     <section ref={sectionRef} id="about" aria-label={statement.eyebrow || "Our story"} className="relative w-full overflow-clip bg-black text-white">
-      <div className={`${CONTENT_MAX} grid grid-cols-1 desktop:aspect-[1099/609] desktop:grid-cols-[54.9fr_45.1fr]`}>
+      {/* From 1200px: the reference's 1099:609 shape, at most 1160px wide and never taller than the
+          screen less 150px (the 82px navigation bar and some air above and below). */}
+      <div className="grid grid-cols-1 desktop:mx-auto desktop:aspect-[1099/609] desktop:w-[min(100%,1160px,calc((100svh-150px)*1.8046))] desktop:grid-cols-[54.9fr_45.1fr]">
         {/* The art. Stacked: in flow, centred on the figure. From 1200px: fills the left column. */}
         <div className="pointer-events-none relative w-full overflow-hidden desktop:overflow-visible">
-          <div className="relative left-1/2 aspect-[603/609] w-[min(100%,600px)] -translate-x-[41.8%] desktop:absolute desktop:left-0 desktop:top-0 desktop:w-full desktop:translate-x-0">
+          <div className="relative left-1/2 aspect-[603/609] w-[min(100%,440px)] -translate-x-[41.8%] desktop:absolute desktop:left-0 desktop:top-0 desktop:w-full desktop:translate-x-0">
             <motion.div
               aria-hidden="true"
               className="absolute inset-0"
+              style={{ WebkitMaskImage: STRIPE_FADE, maskImage: STRIPE_FADE }}
               initial={reduced ? false : { clipPath: "inset(0% 0% 100% 0%)" }}
               animate={show ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 1.1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span data-stripe="band" className="absolute top-0 block h-full origin-top" style={{ left: "46.33%", width: "13.6%", background: STRIPE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
-              <span data-stripe="line" className="absolute top-0 block h-full origin-top" style={{ left: "65.27%", width: "max(3px, 0.66%)", background: STRIPE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
+              <span data-stripe="band" className="absolute bottom-0 block origin-top" style={{ top: STRIPE_TOP, left: "38.14%", width: "13.27%", background: STRIPE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
+              <span data-stripe="line" className="absolute bottom-0 block origin-top" style={{ top: STRIPE_TOP, left: "34%", width: "max(3px, 0.66%)", background: STRIPE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
             </motion.div>
 
             {statement.image && (
-              <motion.div className="absolute" style={{ left: "-15.26%", top: "-0.49%", width: "117.93%", aspectRatio: "747 / 1024" }} {...rise(0.2, 24)}>
+              <motion.div
+                className="absolute"
+                style={{ left: "-15.26%", top: "-0.49%", width: "117.93%", aspectRatio: "747 / 1024" }}
+                initial={reduced ? false : { opacity: 0, y: 24 }}
+                animate={show ? { opacity: 1, y: 0 } : undefined}
+                transition={{ y: { ...SPRING, delay: 0.05 }, opacity: { duration: 0.45, delay: 0.05, ease: "easeOut" } }}
+              >
                 <Image
                   src={statement.image}
                   alt={statement.word || "Our founder"}
                   fill
-                  sizes="(min-width: 1200px) min(65vw, 1036px), min(118vw, 708px)"
+                  sizes="(min-width: 1200px) min(65vw, 760px), min(118vw, 520px)"
                   quality={90}
                   className="object-contain object-top"
                 />
@@ -107,9 +130,8 @@ export function StatementSection() {
         </div>
 
         {/* The writing */}
-        {/* Stacked: a centred block under the centred figure. From 1200px: the right column, its first
-            line clear of the fixed 82px navigation bar when the section's top meets the screen's. */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[720px] flex-col px-5 pb-20 pt-6 tablet:px-10 tablet:pt-8 desktop:mx-0 desktop:max-w-none desktop:justify-center desktop:py-24 desktop:pl-6 desktop:pr-10">
+        {/* Stacked: a centred block under the centred figure. From 1200px: the right column. */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[600px] flex-col px-5 pb-16 pt-4 tablet:px-10 tablet:pb-20 tablet:pt-6 desktop:mx-0 desktop:max-w-none desktop:justify-center desktop:py-12 desktop:pl-6 desktop:pr-10">
           {statement.eyebrow && (
             <motion.p className={LABEL} style={{ color: "var(--color-gold)" }} {...rise(0.25)}>
               {statement.eyebrow}
@@ -117,7 +139,7 @@ export function StatementSection() {
           )}
 
           <motion.h2
-            className="mt-4 max-w-[640px] text-balance font-display text-[34px] font-normal leading-[1.08] tracking-[-0.04em] text-white tablet:mt-5 tablet:text-[48px] desktop:text-[clamp(40px,3.5vw,56px)]"
+            className="mt-3 max-w-[520px] text-balance font-display text-[30px] font-normal leading-[1.1] tracking-[-0.035em] text-white tablet:mt-4 tablet:text-[38px] desktop:text-[clamp(32px,2.5vw,38px)]"
             {...rise(0.3)}
           >
             {goldRuns(statement.title).map((run, i) =>
@@ -130,17 +152,17 @@ export function StatementSection() {
           </motion.h2>
 
           {statement.paragraph && (
-            <motion.p className="mt-6 max-w-[540px] text-pretty font-inter text-[15px] leading-[1.65] text-white/60 tablet:text-[16px]" {...rise(0.38)}>
+            <motion.p className="mt-5 max-w-[460px] text-pretty font-inter text-[15px] leading-[1.65] text-white/60" {...rise(0.38)}>
               {statement.paragraph}
             </motion.p>
           )}
 
           {(statement.cta.label || statement.secondary.label) && (
-            <motion.div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-6" {...rise(0.46)}>
+            <motion.div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-6" {...rise(0.46)}>
               {statement.cta.label && (
                 <a
                   href={statement.cta.href}
-                  className={`${LABEL} group inline-flex h-12 items-center gap-3 bg-[var(--color-gold)] px-7 text-black outline-none transition-colors duration-300 hover:bg-[var(--color-gold-light)] focus-visible:bg-[var(--color-gold-light)]`}
+                  className={`${LABEL} group inline-flex h-11 items-center gap-3 bg-[var(--color-gold)] px-6 text-black outline-none transition-colors duration-300 hover:bg-[var(--color-gold-light)] focus-visible:bg-[var(--color-gold-light)]`}
                 >
                   {statement.cta.label}
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
@@ -160,16 +182,16 @@ export function StatementSection() {
 
           {statement.stats.length > 0 && (
             <motion.dl
-              className="mt-10 grid w-full border tablet:mt-12 desktop:max-w-[560px]"
+              className="mt-8 grid w-full border tablet:mt-9 desktop:max-w-[460px]"
               style={{ gridTemplateColumns: `repeat(${statement.stats.length}, minmax(0, 1fr))`, borderColor: CARD_BORDER, background: CARD_BG }}
               {...rise(0.54)}
             >
               {statement.stats.map((stat, i) => {
                 const [figure, sign] = splitFigure(stat.value);
                 return (
-                  <div key={i} className="flex min-w-0 flex-col-reverse justify-end gap-2.5 px-3.5 py-5 tablet:px-6 tablet:py-6" style={i > 0 ? { borderLeft: DIVIDER } : undefined}>
+                  <div key={i} className="flex min-w-0 flex-col-reverse justify-end gap-2 px-3.5 py-4 tablet:px-5 tablet:py-5" style={i > 0 ? { borderLeft: DIVIDER } : undefined}>
                     <dt className={LABEL} style={{ color: "var(--color-gold)" }}>{stat.label}</dt>
-                    <dd className="font-display text-[28px] font-normal leading-none tracking-[-0.04em] text-white tablet:text-[36px] desktop:text-[clamp(32px,2.6vw,44px)]">
+                    <dd className="font-display text-[26px] font-normal leading-none tracking-[-0.04em] text-white tablet:text-[30px] desktop:text-[32px]">
                       {figure}
                       {sign && <span style={{ color: "var(--color-gold)" }}>{sign}</span>}
                     </dd>
