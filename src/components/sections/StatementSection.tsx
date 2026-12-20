@@ -25,11 +25,11 @@ import { LABEL } from "@/lib/design";
  * ribbon above, and are a light, see-through gold that fades as it goes down rather than the
  * reference's solid gold. Placed against the portrait's own outline, measured from its alpha in the
  * same box units, leaning 22 degrees:
- * - wide band: 13.27% wide, 46.05%-59.32% along the top edge; it runs down to the head, passes
- *   behind it (at 19% of the height it is entirely inside the hair), leaves it at the temple, is
- *   full width beside the jaw and neck, and goes behind the left shoulder at about 62%;
- * - thin line: 0.66% (4px at a 609px box), 41.9% along the top edge, 21px outside the band, beside
- *   the head down to the shoulder, behind which it goes.
+ * - wide band: 13.27% wide, 52.68%-65.95% along the top edge (moved 40px right on 2026-12-20 so
+ *   more of it sits behind the head); it runs down into the hair, passes behind the head and shows
+ *   again only as a sliver beside the jaw before the left shoulder covers it at about 62%;
+ * - thin line: 0.66% (4px at a 609px box), 48.53% along the top edge, 21px outside the band; it
+ *   passes behind the top of the head and comes out beside the face down to the shoulder.
  *
  * Size: the reference is a zoomed screenshot, so the section is not scaled up to the screen. From
  * 1200px the composition is at most 1160 x 643 px (the reference's shape, just above its own pixel
@@ -97,8 +97,8 @@ export function StatementSection() {
               animate={show ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
               transition={{ duration: 1.1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span data-stripe="band" className="absolute inset-y-0 block origin-top" style={{ left: "46.05%", width: "13.27%", background: BAND_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
-              <span data-stripe="line" className="absolute inset-y-0 block origin-top" style={{ left: "41.9%", width: "max(3px, 0.66%)", background: LINE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
+              <span data-stripe="band" className="absolute inset-y-0 block origin-top" style={{ left: "52.68%", width: "13.27%", background: BAND_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
+              <span data-stripe="line" className="absolute inset-y-0 block origin-top" style={{ left: "48.53%", width: "max(3px, 0.66%)", background: LINE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
             </motion.div>
 
             {statement.image && (
