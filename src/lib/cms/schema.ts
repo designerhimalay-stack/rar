@@ -229,8 +229,10 @@ export interface SiteContent {
   /** The profile after the partners ribbon: portrait left, heading, paragraph, button and figures right. */
   statement: {
     enabled: boolean;
-    /** Kept for older documents; no longer shown. */
+    /** The portrait's name, read out by screen readers as its description. */
     word: string;
+    /** The small gold label above the heading; empty hides it. */
+    eyebrow: string;
     /** Words between *asterisks* are set in gold. */
     title: string;
     paragraph: string;

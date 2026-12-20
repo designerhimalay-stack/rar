@@ -212,6 +212,7 @@ export function seedContent(): SiteContent {
     statement: {
       enabled: true,
       word: "Riyaz",
+      eyebrow: "Our Story",
       title: "Real Estate Is More Than Property. It\u2019s About *People*, *Trust* and *Opportunity*.",
       paragraph:
         "Our team at RAR Properties brings together expertise, market insight and a fresh perspective to make every property move count. Together, we\u2019re committed to creating opportunities, building relationships and delivering results that matter.",

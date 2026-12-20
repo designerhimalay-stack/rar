@@ -10,7 +10,8 @@
  * changing it would change the thing it was built to:
  * - HeroSection's label (14px, -0.03em tracking) and the scattering CTA that closes the page, both
  *   from their own references.
- * - StatementSection, built to a project reference down to its own 768/1024 breakpoints.
+ * - StatementSection's portrait and gold stripes, placed to the client's profile reference by
+ *   measurement (its writing does use LABEL and the shared type).
  * ---------------------------------------------------------------------------------------------- */
 
 /** Small uppercase label: eyebrows, link labels, card meta. The most repeated type on the site. */

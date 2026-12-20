@@ -2,97 +2,124 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { Playfair_Display } from "next/font/google";
-import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type Transition } from "framer-motion";
+import { motion, useInView, useReducedMotion, type Transition } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/context";
 import { goldRuns } from "@/lib/cms/schema";
-import { CONTENT_MAX } from "@/lib/design";
+import { CONTENT_MAX, LABEL } from "@/lib/design";
 
 /* ------------------------------------------------------------------------------------------------
- * StatementSection: the profile.
+ * StatementSection: the profile ("Our Story" in the menu, #about).
  *
- * Rebuilt on 2026-12-19 to the client's reference (docs/client-feedback/2026-12-19-plan.md, §7):
- * the portrait on the left, smaller and zoomed out so the whole figure shows, in front of two gold
- * diagonal stripes; on the right a serif heading with its key words in gold, a paragraph, a gold
- * "Speak with Riyaz" button and a box of figures (RERA certified, years, customers).
+ * Rebuilt on 2026-12-20 to the client's profile reference. The portrait and the gold stripes behind
+ * it follow the reference to the pixel; the writing is set in the site's own type (Inter Display and
+ * Inter, gold eyebrow and labels, the square gold button), not the reference's serif.
  *
- * Every word, the portrait and the figures come from the content document (statement.*); words of
- * the title between *asterisks* are set in gold.
+ * The art (portrait + stripes) is laid out in a box with the reference's own proportions: the left
+ * 603 x 609 px of its 1099 x 609 px section. Every number below was measured from the reference by
+ * template-matching /project/riyaz.png into it (mean error 12/765) and fitting lines to the stripes:
+ * - portrait: 117.93% of the box's width, its top-left at (-15.26%, -0.49%), so the head sits at
+ *   14.8% of the height and the box's bottom edge cuts the figure across the forearms;
+ * - wide band: 13.6% wide, its left edge at 46.33% along the top, leaning 16 degrees (top to the
+ *   right), solid gold #e2bf59 darkening to #b5953e halfway down; it passes behind the head and
+ *   shows again beside the neck before the shoulder covers it;
+ * - thin line: 4px at a 609px box (0.66%), its left edge at 65.27%, the same lean and gold.
+ * From 1200px the box is the left 54.9% of the section, which keeps the reference's 1099:609 shape
+ * unless the writing needs more height (the portrait then shows a little more of the suit below the
+ * cut, the head and stripes stay put). Below 1200px the art stacks above the writing, centred on the
+ * figure, at most 600px wide, and fades into the black where the writing begins.
  *
- * Motion: the stripes draw down from the top, the portrait rises in, the right column follows; while
- * the section is passed the stripes and the portrait drift apart a little. Reduced motion keeps the
- * layout and drops the movement.
+ * The portrait file itself was cleaned the same day: the cut-out kept a thin white rim from its
+ * original white background (edge pixels coloured 255,255,255 at partial opacity), which showed as
+ * a pale outline round the hair, shoulders and hands on the black. The edge pixels now carry the
+ * colour of the figure next to them; the outline's shape (alpha) is unchanged.
+ *
+ * Motion: the stripes wipe down from the top, the portrait rises in, the writing follows. Nothing
+ * drifts while scrolling, so the stripes never slide off their marks behind the head. Reduced motion
+ * shows everything in place.
  * ---------------------------------------------------------------------------------------------- */
 
-const serif = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-profile-serif", display: "swap" });
-const SERIF = `var(--font-profile-serif), Georgia, serif`;
-
 const SPRING: Transition = { type: "spring", stiffness: 75, damping: 21, mass: 1 };
-const DRIFT_SPRING = { stiffness: 70, damping: 22, mass: 0.6 } as const;
-const GOLD_BAND = "linear-gradient(180deg, #e6cf8f 0%, #d4af4f 45%, rgba(201,169,98,0) 100%)";
+
+/** The stripes' gold, measured down the reference's band: #e1be58 at the top, #b5953e at 54%. */
+const STRIPE_GOLD = "linear-gradient(180deg, #e2bf59 0%, #d9b755 12%, #b5953e 54%, #8f7228 100%)";
+const STRIPE_SKEW = -16;
+
+/** The feedback cards' surface, so the figures box reads as part of the same site. */
+const CARD_BORDER = "rgba(201,169,98,0.28)";
+const CARD_BG = "linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.015) 55%, rgba(201,169,98,0.06) 100%)";
+const DIVIDER = "1px dashed rgba(255,255,255,0.18)";
+
+/** "20+" -> ["20", "+"]: the trailing sign is set in gold, like the 100+ in the feedback band. */
+function splitFigure(value: string): [string, string] {
+  const m = value.match(/^(.*?)([^\p{L}\p{N}\s]+)$/u);
+  return m && m[1] ? [m[1], m[2]] : [value, ""];
+}
 
 export function StatementSection() {
   const { statement } = useSiteContent();
   const reduced = useReducedMotion() ?? false;
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { once: true, amount: 0.3 });
+  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
   const show = reduced || inView;
-
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const stripeDrift = useSpring(useTransform(scrollYProgress, [0, 1], [-50, 50]), DRIFT_SPRING);
-  const portraitDrift = useSpring(useTransform(scrollYProgress, [0, 1], [24, -24]), DRIFT_SPRING);
 
   if (!statement.enabled) return null;
 
-  const rise = (delay: number) => ({
-    initial: { opacity: 0, y: 18 } as const,
+  const rise = (delay: number, distance = 18) => ({
+    initial: reduced ? false : ({ opacity: 0, y: distance } as const),
     animate: show ? ({ opacity: 1, y: 0 } as const) : undefined,
     transition: { ...SPRING, delay },
   });
 
   return (
-    <section ref={sectionRef} id="about" aria-label={statement.word || "About us"} className={`${serif.variable} relative w-full overflow-hidden bg-black text-[#f5f5f5]`}>
-      <div className={`${CONTENT_MAX} grid grid-cols-1 items-center gap-6 px-5 pt-20 tablet:px-10 desktop:min-h-svh desktop:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] desktop:gap-14 desktop:pt-0`}>
-        {/* portrait, in front of the gold stripes */}
-        <div className="relative h-[58svh] min-h-[380px] tablet:h-[70svh] desktop:h-svh">
-          <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0" style={reduced ? undefined : { y: stripeDrift }}>
-            {/* skew through framer-motion: a skew class would be overwritten by the scaleY transform */}
-            <motion.span
-              className="absolute left-[46%] top-[-8%] block h-[74%] w-[13%] min-w-[48px] origin-top"
-              style={{ background: GOLD_BAND, skewX: -22 }}
-              initial={{ scaleY: reduced ? 1 : 0 }}
-              animate={show ? { scaleY: 1 } : undefined}
-              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            />
-            <motion.span
-              className="absolute left-[64%] top-[-8%] block h-[62%] w-[3px] origin-top"
-              style={{ background: GOLD_BAND, skewX: -22 }}
-              initial={{ scaleY: reduced ? 1 : 0 }}
-              animate={show ? { scaleY: 1 } : undefined}
-              transition={{ duration: 1.1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            />
-          </motion.div>
-          {statement.image && (
-            <motion.div className="absolute inset-x-0 bottom-0 flex h-[90%] justify-center desktop:h-[84%]" {...rise(0.15)}>
-              <motion.div
-                className="relative h-full"
-                style={{
-                  aspectRatio: "747 / 1024",
-                  WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%)",
-                  maskImage: "linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%)",
-                  ...(reduced ? {} : { y: portraitDrift }),
-                }}
-              >
-                <Image src={statement.image} alt={statement.word || "Our founder"} fill sizes="(min-width: 1200px) 560px, 80vw" quality={90} className="object-contain object-bottom" />
-              </motion.div>
+    <section ref={sectionRef} id="about" aria-label={statement.eyebrow || "Our story"} className="relative w-full overflow-clip bg-black text-white">
+      <div className={`${CONTENT_MAX} grid grid-cols-1 desktop:aspect-[1099/609] desktop:grid-cols-[54.9fr_45.1fr]`}>
+        {/* The art. Stacked: in flow, centred on the figure. From 1200px: fills the left column. */}
+        <div className="pointer-events-none relative w-full overflow-hidden desktop:overflow-visible">
+          <div className="relative left-1/2 aspect-[603/609] w-[min(100%,600px)] -translate-x-[41.8%] desktop:absolute desktop:left-0 desktop:top-0 desktop:w-full desktop:translate-x-0">
+            <motion.div
+              aria-hidden="true"
+              className="absolute inset-0"
+              initial={reduced ? false : { clipPath: "inset(0% 0% 100% 0%)" }}
+              animate={show ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span data-stripe="band" className="absolute top-0 block h-full origin-top" style={{ left: "46.33%", width: "13.6%", background: STRIPE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
+              <span data-stripe="line" className="absolute top-0 block h-full origin-top" style={{ left: "65.27%", width: "max(3px, 0.66%)", background: STRIPE_GOLD, transform: `skewX(${STRIPE_SKEW}deg)` }} />
             </motion.div>
-          )}
+
+            {statement.image && (
+              <motion.div className="absolute" style={{ left: "-15.26%", top: "-0.49%", width: "117.93%", aspectRatio: "747 / 1024" }} {...rise(0.2, 24)}>
+                <Image
+                  src={statement.image}
+                  alt={statement.word || "Our founder"}
+                  fill
+                  sizes="(min-width: 1200px) min(65vw, 1036px), min(118vw, 708px)"
+                  quality={90}
+                  className="object-contain object-top"
+                />
+              </motion.div>
+            )}
+
+            {/* Stacked only: the cut across the forearms melts into the black above the writing. */}
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-b from-transparent to-black desktop:hidden" />
+          </div>
         </div>
 
-        {/* the writing */}
-        <div className="relative z-10 flex flex-col gap-7 pb-20 tablet:gap-8 desktop:py-24">
-          <motion.h2 className="max-w-[640px] text-balance text-[38px] font-bold leading-[1.04] tracking-[-0.01em] tablet:text-[52px] desktop:text-[clamp(52px,4.4vw,68px)]" style={{ fontFamily: SERIF }} {...rise(0.25)}>
+        {/* The writing */}
+        {/* Stacked: a centred block under the centred figure. From 1200px: the right column, its first
+            line clear of the fixed 82px navigation bar when the section's top meets the screen's. */}
+        <div className="relative z-10 mx-auto flex w-full max-w-[720px] flex-col px-5 pb-20 pt-6 tablet:px-10 tablet:pt-8 desktop:mx-0 desktop:max-w-none desktop:justify-center desktop:py-24 desktop:pl-6 desktop:pr-10">
+          {statement.eyebrow && (
+            <motion.p className={LABEL} style={{ color: "var(--color-gold)" }} {...rise(0.25)}>
+              {statement.eyebrow}
+            </motion.p>
+          )}
+
+          <motion.h2
+            className="mt-4 max-w-[640px] text-balance font-display text-[34px] font-normal leading-[1.08] tracking-[-0.04em] text-white tablet:mt-5 tablet:text-[48px] desktop:text-[clamp(40px,3.5vw,56px)]"
+            {...rise(0.3)}
+          >
             {goldRuns(statement.title).map((run, i) =>
               run.gold ? (
                 <span key={i} style={{ color: "var(--color-gold)" }}>{run.text}</span>
@@ -103,41 +130,52 @@ export function StatementSection() {
           </motion.h2>
 
           {statement.paragraph && (
-            <motion.p className="max-w-[580px] text-pretty font-inter text-[15px] leading-[24px] text-white/75 tablet:text-[16px] tablet:leading-[26px]" {...rise(0.35)}>
+            <motion.p className="mt-6 max-w-[540px] text-pretty font-inter text-[15px] leading-[1.65] text-white/60 tablet:text-[16px]" {...rise(0.38)}>
               {statement.paragraph}
             </motion.p>
           )}
 
-          <motion.div className="flex flex-wrap items-center gap-x-7 gap-y-4" {...rise(0.45)}>
-            {statement.cta.label && (
-              <a
-                href={statement.cta.href}
-                className="group inline-flex items-center gap-2.5 rounded-[12px] px-8 py-4 font-inter text-[15px] font-semibold text-black outline-none transition-[filter,box-shadow] duration-300 hover:brightness-110 hover:shadow-[0_0_28px_rgba(230,207,143,0.4)] focus-visible:shadow-[0_0_0_2px_#000,0_0_0_4px_var(--color-gold-light)]"
-                style={{ background: "linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 100%)" }}
-              >
-                {statement.cta.label}
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} aria-hidden="true" />
-              </a>
-            )}
-            {statement.secondary.label && (
-              <a href={statement.secondary.href} className="font-inter text-[14px] text-white/60 outline-none transition-colors duration-300 hover:text-[color:var(--color-gold-light)] focus-visible:text-[color:var(--color-gold-light)]">
-                {statement.secondary.label} →
-              </a>
-            )}
-          </motion.div>
+          {(statement.cta.label || statement.secondary.label) && (
+            <motion.div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-6" {...rise(0.46)}>
+              {statement.cta.label && (
+                <a
+                  href={statement.cta.href}
+                  className={`${LABEL} group inline-flex h-12 items-center gap-3 bg-[var(--color-gold)] px-7 text-black outline-none transition-colors duration-300 hover:bg-[var(--color-gold-light)] focus-visible:bg-[var(--color-gold-light)]`}
+                >
+                  {statement.cta.label}
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
+              {statement.secondary.label && (
+                <a
+                  href={statement.secondary.href}
+                  className={`${LABEL} hit-slop group inline-flex items-center gap-2 text-white/70 outline-none transition-colors duration-300 hover:text-[var(--color-gold-light)] focus-visible:text-[var(--color-gold-light)]`}
+                >
+                  {statement.secondary.label}
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              )}
+            </motion.div>
+          )}
 
           {statement.stats.length > 0 && (
             <motion.dl
-              className="grid max-w-[580px] grid-cols-3 gap-4 rounded-[18px] border bg-white/[0.02] px-5 py-5 tablet:gap-6 tablet:px-7 tablet:py-6"
-              style={{ borderColor: "rgba(201,169,98,0.35)" }}
-              {...rise(0.55)}
+              className="mt-10 grid w-full border tablet:mt-12 desktop:max-w-[560px]"
+              style={{ gridTemplateColumns: `repeat(${statement.stats.length}, minmax(0, 1fr))`, borderColor: CARD_BORDER, background: CARD_BG }}
+              {...rise(0.54)}
             >
-              {statement.stats.map((stat, i) => (
-                <div key={i} className="flex flex-col-reverse gap-1">
-                  <dt className="font-inter text-[12px] leading-[16px] text-white/60 tablet:text-[13px]">{stat.label}</dt>
-                  <dd className="text-[24px] font-bold leading-none tablet:text-[30px]" style={{ fontFamily: SERIF, color: "var(--color-gold)" }}>{stat.value}</dd>
-                </div>
-              ))}
+              {statement.stats.map((stat, i) => {
+                const [figure, sign] = splitFigure(stat.value);
+                return (
+                  <div key={i} className="flex min-w-0 flex-col-reverse justify-end gap-2.5 px-3.5 py-5 tablet:px-6 tablet:py-6" style={i > 0 ? { borderLeft: DIVIDER } : undefined}>
+                    <dt className={LABEL} style={{ color: "var(--color-gold)" }}>{stat.label}</dt>
+                    <dd className="font-display text-[28px] font-normal leading-none tracking-[-0.04em] text-white tablet:text-[36px] desktop:text-[clamp(32px,2.6vw,44px)]">
+                      {figure}
+                      {sign && <span style={{ color: "var(--color-gold)" }}>{sign}</span>}
+                    </dd>
+                  </div>
+                );
+              })}
             </motion.dl>
           )}
         </div>
