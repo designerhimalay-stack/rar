@@ -82,8 +82,9 @@ export function BrandSymbol({ mark, className }: { mark?: string | null; classNa
  *   3. RAR PROPERTIES: a soft-edged wipe from left to right.
  * Then a pale sheen passes over the gold (house and monogram) now and then, and on hover.
  *
- * Played once per visit: on a later mount (moving between pages) the logo is already drawn and only
- * the sheen runs. With reduced motion the finished logo is shown and nothing moves. The drawing waits
+ * Drawn from blank on the first page of a visit; on a later page the logo starts drawn. Then, each
+ * time the visitor scrolls into another section, the drawing plays again at REPLAY_SPEED (once the
+ * new section has settled, and never over a drawing still under way). With reduced motion the finished logo is shown and nothing moves. The drawing waits
  * for the three layers to load (at most LOAD_WAIT_MS), so it is never played to an empty box.
  * ---------------------------------------------------------------------------------------------- */
 
@@ -115,6 +116,26 @@ const WIPE = { at: 1.15, duration: 1.05, ease: [0.22, 1, 0.36, 1] } as const;
 const FIRST_SHINE_MS = 2600;
 const SHINE_EVERY_MS = 7000;
 const LOAD_WAIT_MS = 1500;
+/** When the whole drawing has finished, in seconds at full speed. */
+const DRAWN_BY = Math.max(DRAW.at + DRAW.duration, RISE.at + RISE.duration, WIPE.at + WIPE.duration);
+
+/** On a change of section the drawing plays again, quicker (this fraction of the first timeline). */
+const REPLAY_SPEED = 0.6;
+/** The section under this point (a fraction of the viewport's height, below the menu bar) is "current". */
+const PROBE_AT = 0.4;
+/** A new section must stay current this long before the logo replays, so a fast scroll past several
+ * sections plays it once, where the visitor stops. */
+const SETTLE_MS = 160;
+
+/** The outermost section (or footer) of the page at a point on screen, i.e. the one on top there. */
+function sectionAt(x: number, y: number): Element | null {
+  let found: Element | null = null;
+  for (let el = document.elementFromPoint(x, y); el && el !== document.body; el = el.parentElement) {
+    if (el.closest("nav")) return null; // the open menu covers the page
+    if (el.matches("section, footer")) found = el;
+  }
+  return found;
+}
 
 /** False until the logo has been drawn once in this visit (module state, so it survives page changes). */
 let introPlayed = false;
@@ -134,16 +155,67 @@ function AnimatedLogo({ className }: { className?: string }) {
   const [intro] = useState(() => !introPlayed);
   const [loaded, setLoaded] = useState(!intro);
   const [sheens, setSheens] = useState(0);
+  /** How many times the drawing has been replayed (on section changes); it keys the SVG, so each
+   * replay remounts it from blank. */
+  const [replays, setReplays] = useState(0);
   const sheenRunning = useRef(false);
+  /** Until this time (performance.now) the logo is being drawn and the sheen holds off, since it is
+   * masked by the whole gold and would light parts not yet drawn. */
+  const drawingUntil = useRef(intro ? Infinity : 0);
   const uid = useId().replace(/[^\w-]/g, "");
   const ref = (name: string) => `logo-${uid}-${name}`;
   const url = (name: string) => `url(#${ref(name)})`;
 
   const shine = useCallback(() => {
-    if (reduced || sheenRunning.current) return;
+    if (reduced || sheenRunning.current || performance.now() < drawingUntil.current) return;
     sheenRunning.current = true;
     setSheens((n) => n + 1);
   }, [reduced]);
+
+  useEffect(() => {
+    if (loaded && intro) drawingUntil.current = performance.now() + DRAWN_BY * 1000;
+  }, [loaded, intro]);
+
+  // Replay the drawing when the section on screen changes.
+  useEffect(() => {
+    if (!loaded || reduced) return;
+    let current = sectionAt(window.innerWidth / 2, window.innerHeight * PROBE_AT);
+    /** The section the logo was last drawn for; a section the visitor scrolls past and back to is new. */
+    let drawnFor = current;
+    let frame = 0;
+    let settle = 0;
+    const replay = () => {
+      if (document.hidden || current === drawnFor) return;
+      // A drawing under way finishes first; then the logo is drawn for wherever the visitor is.
+      const busy = drawingUntil.current - performance.now();
+      if (busy > 0) {
+        settle = window.setTimeout(replay, busy + SETTLE_MS);
+        return;
+      }
+      drawnFor = current;
+      drawingUntil.current = performance.now() + DRAWN_BY * REPLAY_SPEED * 1000;
+      sheenRunning.current = false; // a sheen under way is dropped with the old SVG
+      setSheens(0);
+      setReplays((n) => n + 1);
+    };
+    const check = () => {
+      frame = 0;
+      const now = sectionAt(window.innerWidth / 2, window.innerHeight * PROBE_AT);
+      if (!now || now === current) return;
+      current = now;
+      window.clearTimeout(settle);
+      settle = window.setTimeout(replay, SETTLE_MS);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(check);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
+    };
+  }, [loaded, reduced]);
 
   useEffect(() => {
     introPlayed = true;
@@ -186,12 +258,15 @@ function AnimatedLogo({ className }: { className?: string }) {
 
   // Drawn once the layers are in, or at once with reduced motion.
   const on = loaded || reduced === true;
+  // The first visit draws from blank, and so does every replay; a later page shows the logo drawn.
+  const fromBlank = intro || replays > 0;
+  const speed = replays > 0 ? REPLAY_SPEED : 1;
   const step = (s: { at: number; duration: number; ease: readonly number[] }): Transition =>
-    reduced ? { duration: 0 } : { delay: s.at, duration: s.duration, ease: s.ease as Transition["ease"] };
+    reduced ? { duration: 0 } : { delay: s.at * speed, duration: s.duration * speed, ease: s.ease as Transition["ease"] };
 
   return (
     <span ref={box} className={cn("relative block", className)}>
-      <svg viewBox="0 0 1320 540" preserveAspectRatio="xMinYMid meet" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" focusable="false">
+      <svg key={replays} viewBox="0 0 1320 540" preserveAspectRatio="xMinYMid meet" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true" focusable="false">
         <defs>
           <mask id={ref("house")} maskUnits="userSpaceOnUse" x="-40" y="-40" width="1400" height="620">
             <motion.path
@@ -200,7 +275,7 @@ function AnimatedLogo({ className }: { className?: string }) {
               stroke="#fff"
               strokeWidth={34}
               strokeLinejoin="miter"
-              initial={intro ? { pathLength: 0 } : false}
+              initial={fromBlank ? { pathLength: 0 } : false}
               animate={{ pathLength: on ? 1 : 0 }}
               transition={step(DRAW)}
             />
@@ -211,7 +286,7 @@ function AnimatedLogo({ className }: { className?: string }) {
             <stop offset="0.16" stopColor="#fff" />
           </linearGradient>
           <mask id={ref("monogram")} maskUnits="userSpaceOnUse" x="0" y="0" width="1320" height="540">
-            <motion.rect x="0" width="1320" height="760" fill={url("rise-edge")} initial={intro ? { attrY: 540 } : false} animate={{ attrY: on ? -10 : 540 }} transition={step(RISE)} />
+            <motion.rect x="0" width="1320" height="760" fill={url("rise-edge")} initial={fromBlank ? { attrY: 540 } : false} animate={{ attrY: on ? -10 : 540 }} transition={step(RISE)} />
           </mask>
 
           <linearGradient id={ref("wipe-edge")} x1="0" y1="0" x2="1" y2="0">
@@ -220,7 +295,7 @@ function AnimatedLogo({ className }: { className?: string }) {
             <stop offset="1" stopColor="#000" />
           </linearGradient>
           <mask id={ref("wordmark")} maskUnits="userSpaceOnUse" x="0" y="0" width="1320" height="540">
-            <motion.rect y="0" width="1000" height="540" fill={url("wipe-edge")} initial={intro ? { attrX: -492 } : false} animate={{ attrX: on ? 520 : -492 }} transition={step(WIPE)} />
+            <motion.rect y="0" width="1000" height="540" fill={url("wipe-edge")} initial={fromBlank ? { attrX: -492 } : false} animate={{ attrX: on ? 520 : -492 }} transition={step(WIPE)} />
           </mask>
 
           {/* The gold of the logo (house and monogram), as an alpha mask for the sheen. */}
@@ -264,11 +339,11 @@ function AnimatedLogo({ className }: { className?: string }) {
 
         {/* Rendered the same on the server and in the browser (reduced motion is only known in the
             browser); with reduced motion it simply never opens. */}
-        {intro && (
+        {fromBlank && (
           <motion.g
             initial={{ opacity: 0, scale: 0, rotate: -60 }}
             animate={on && !reduced ? { opacity: [0, 1, 0], scale: [0, 1, 0.2], rotate: [-60, 0, 30] } : undefined}
-            transition={{ delay: GLINT_AT, duration: GLINT.duration, times: [0, GLINT.bright, 1], ease: "easeInOut" }}
+            transition={{ delay: GLINT_AT * speed, duration: GLINT.duration * speed, times: [0, GLINT.bright, 1], ease: "easeInOut" }}
           >
             <circle cx={PEAK.x} cy={PEAK.y} r="96" fill={url("glint-glow")} />
             <path d={GLINT_SHAPE} fill="#fff7e2" />
