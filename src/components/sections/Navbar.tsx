@@ -86,9 +86,10 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
       <motion.div className="flex w-full max-w-[1600px] flex-col items-center gap-[10px] px-5 desktop:px-10" initial={false} animate={{ paddingTop: scrolled && !open ? 12 : 20, paddingBottom: scrolled && !open ? 12 : 20 }} transition={{ duration: 0.3 }}>
         {/* Navbar row: brand | Enquire, MENU + */}
         <div className="flex w-full items-center justify-between">
-          <FadeUp onMount delay={INTRO_DELAY}>
+          {/* No rise here: the logo draws itself in (BrandMark `animated`), and a moving box would blur the pen. */}
+          <FadeUp onMount delay={INTRO_DELAY} y={0}>
             <Link href="/" aria-label={SITE_NAME} onClick={close} className="hit-slop block outline-none">
-              <BrandMark logo={brand?.logo} />
+              <BrandMark logo={brand?.logo} animated />
             </Link>
           </FadeUp>
 
