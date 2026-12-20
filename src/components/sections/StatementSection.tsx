@@ -18,8 +18,9 @@ import { LABEL } from "@/lib/design";
  * The art (portrait + stripes) is laid out in a box with the reference's own proportions: the left
  * 603 x 609 px of its 1099 x 609 px section. The portrait was measured from the reference by
  * template-matching /project/riyaz.png into it (mean error 12/765): 117.93% of the box's width, its
- * top-left at (-15.26%, -0.49%), so the head sits at 14.8% of the height and the box's bottom edge
- * cuts the figure across the forearms.
+ * top-left at (-15.26%, -0.49%), so the head sat at 14.8% of the height and the box's bottom edge cut
+ * the figure across the forearms. Raised by 4% of the height on 2026-12-20 (client: "move the image
+ * a bit up"): top-left now (-15.26%, -4.49%), head at about 10.8%.
  *
  * The stripes (client, 2026-12-20) start at the section's top edge, the bottom of the developers
  * ribbon above, and are a light, see-through gold that fades as it goes down rather than the
@@ -83,7 +84,10 @@ export function StatementSection() {
   });
 
   return (
-    <section ref={sectionRef} id="about" aria-label={statement.eyebrow || "Our story"} className="relative w-full overflow-clip bg-black text-white">
+    // Straight after the developers ribbon it rises into the ribbon's empty bottom padding (40px, 56px
+    // from 810px), leaving 8px under the names' row, so the stripes start right below the ribbon
+    // rather than after a dark gap. Only when the ribbon is there, so it never overlaps anything else.
+    <section ref={sectionRef} id="about" aria-label={statement.eyebrow || "Our story"} className="relative w-full overflow-clip bg-black text-white [[data-partners-ribbon]+&]:-mt-8 tablet:[[data-partners-ribbon]+&]:-mt-12">
       {/* From 1200px: the reference's 1099:609 shape, at most 1160px wide and never taller than the
           screen less 150px (the 82px navigation bar and some air above and below). */}
       <div className="grid grid-cols-1 desktop:mx-auto desktop:aspect-[1099/609] desktop:w-[min(100%,1160px,calc((100svh-150px)*1.8046))] desktop:grid-cols-[54.9fr_45.1fr]">
@@ -104,7 +108,7 @@ export function StatementSection() {
             {statement.image && (
               <motion.div
                 className="absolute"
-                style={{ left: "-15.26%", top: "-0.49%", width: "117.93%", aspectRatio: "747 / 1024" }}
+                style={{ left: "-15.26%", top: "-4.49%", width: "117.93%", aspectRatio: "747 / 1024" }}
                 initial={reduced ? false : { opacity: 0, y: 24 }}
                 animate={show ? { opacity: 1, y: 0 } : undefined}
                 transition={{ y: { ...SPRING, delay: 0.05 }, opacity: { duration: 0.45, delay: 0.05, ease: "easeOut" } }}

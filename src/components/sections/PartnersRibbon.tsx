@@ -59,7 +59,7 @@ export function PartnersRibbon() {
   if (!partners.enabled || !items.length) return null;
 
   return (
-    <section aria-label="Partners" className="w-full overflow-hidden border-t border-dashed bg-black py-10 tablet:py-14" style={{ borderColor: "rgba(255, 255, 255, 0.18)" }} onMouseEnter={() => (hovered.current = true)} onMouseLeave={() => (hovered.current = false)}>
+    <section data-partners-ribbon="" aria-label="Partners" className="w-full overflow-hidden border-t border-dashed bg-black py-10 tablet:py-14" style={{ borderColor: "rgba(255, 255, 255, 0.18)" }} onMouseEnter={() => (hovered.current = true)} onMouseLeave={() => (hovered.current = false)}>
       <p className={`${LABEL} ${CONTENT} mb-6`} style={{ color: "var(--color-gold)" }}>{partners.eyebrow}</p>
       <div className="relative h-10 w-full">
         <motion.ul ref={trackRef} className="absolute left-0 top-0 flex items-center whitespace-nowrap" style={{ x, gap: GAP }}>
