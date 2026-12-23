@@ -1,5 +1,6 @@
-import { AGENCY_SERVICES, AGENCY_SERVICES_SECTION, CONTACT, DEALS, DEALS_SECTION, DEALS_SIZES, DEALS_VISIT, HERO, PROJECT_MARQUEE, PROJECT_MARQUEE_SECTION, PROJECT_TABS_SECTION, SCATTER_SECTION, SITE_FOOTER, STATS_TICKER } from "@/lib/content";
-import type { Area, MediaItem, Property, Review, SiteContent, TrustItem } from "@/lib/cms/schema";
+import { AGENCY_SERVICES_SECTION, CONTACT, DEALS, DEALS_SECTION, DEALS_SIZES, DEALS_VISIT, HERO, PROJECT_MARQUEE, PROJECT_MARQUEE_SECTION, PROJECT_TABS_SECTION, SCATTER_SECTION, SITE_FOOTER, STATS_TICKER } from "@/lib/content";
+import type { MediaItem, Property, Review, SiteContent, TrustItem } from "@/lib/cms/schema";
+import { AREAS, CONTACT_DETAILS, FOOTER_MARQUEE, HERO_COPY, REMOVED_PARTNERS, SERVICES, SPACE_TILES, STORY_PARAGRAPH } from "@/lib/cms/client-content";
 
 /* ------------------------------------------------------------------------------------------------
  * The first content document: today's hard-coded copy and photos, plus a set of Dubai property
@@ -10,9 +11,19 @@ import type { Area, MediaItem, Property, Review, SiteContent, TrustItem } from "
 const NOW = "2026-09-20T00:00:00.000Z";
 
 const SEED_IMAGES: { src: string; alt: string }[] = [
-  // the client's own logo and mark, taken from rarproperties.ae and trimmed of their empty margins
-  { src: "/brand/rar-properties-logo.png", alt: "RAR Properties logo" },
-  { src: "/brand/rar-properties-mark.png", alt: "RAR Properties mark" },
+  // the client's logo masters (email of 2026-12-21): white lettering for dark grounds, the master
+  // with dark lettering for light ones, the house-and-monogram mark, and the monogram alone
+  { src: "/brand/rar-properties-logo.png", alt: "R A R Properties logo" },
+  { src: "/brand/rar-properties-logo-dark.png", alt: "R A R Properties logo, dark lettering" },
+  { src: "/brand/rar-properties-mark.png", alt: "R A R Properties mark" },
+  { src: "/brand/rar-monogram.png", alt: "R A R Properties monogram" },
+  // the hero background the client supplied
+  { src: "/images/hero-penthouse-terrace.jpg", alt: "Penthouse terrace with an infinity pool over Dubai Marina and the Burj Khalifa at dusk" },
+  // stand-ins on the service pages
+  { src: "/images/service-construction-consultation.jpg", alt: "Signing over a set of floor plans" },
+  { src: "/images/service-3d-visualization.jpg", alt: "Masterplan of a development seen from above" },
+  { src: "/images/service-interior-design.png", alt: "Dining room with a long timber table and garden views" },
+  { src: "/images/cta-quote-bg.png", alt: "Modern villa terrace overlooking the city" },
   // area photos (docs/image-credits.md)
   { src: "/images/areas/dubai-marina.jpg", alt: "Dubai Marina at sunset, boats on the water between the towers" },
   { src: "/images/areas/downtown-dubai.jpg", alt: "The Dubai Fountain at night with an abra on the Burj Khalifa Lake" },
@@ -98,32 +109,12 @@ const REVIEWS: Review[] = [
   { quote: "Patient, knowledgeable and always on the phone when we needed them. We will buy with them again.", name: "Daniel & Aisha Okafor", detail: "Bought an apartment · Downtown Dubai", rating: 5 },
 ];
 
-/**
- * Areas and Communities (feedback §7). Only Dubai Marina has a photograph of the area itself; the
- * others use interiors until the agency supplies area photographs (admin → Areas).
- */
-const AREAS: Area[] = [
-  // Area photos from Wikimedia Commons (sources and licences: docs/image-credits.md). JVC and Dubai
-  // Hills Estate have no free photo yet and use property photos as stand-ins.
-  { name: "Dubai Marina", image: "/images/areas/dubai-marina.jpg", match: "Dubai Marina" },
-  { name: "Downtown Dubai", image: "/images/areas/downtown-dubai.jpg", match: "Downtown Dubai" },
-  {
-    name: "Business Bay",
-    image: "/images/areas/business-bay.jpg",
-    match: "Business Bay",
-    credit: { text: "Business Bay photo: Iwona Rege, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Dubai_Water_Canal_Business_Bay.jpg" },
-  },
-  { name: "JVC", image: "/images/gallery-studio-six.png", match: "Jumeirah Village Circle" },
-  { name: "Palm Jumeirah", image: "/images/areas/palm-jumeirah.jpg", match: "Palm Jumeirah" },
-  { name: "Dubai Hills Estate", image: "/images/deals-feature.jpg", match: "Dubai Hills Estate" },
-];
-
 /** Dubai proxies (AED, sq ft). Residential ~AED 1,300–2,800/sq ft, offices ~1,750, warehouses ~600–800, villas ~1,800–4,600. */
 const properties: Property[] = [
   prop({ slug: "marina-residence-2br", name: "Marina Residence", category: "Residential", community: "Dubai Marina", type: "Apartment", status: "Ready", priceAed: 2_950_000, areaSqft: 1_450, bedrooms: 2, bathrooms: 3, unitsAvailable: 4, handover: "Ready", developer: "Emaar", images: ["/images/deals-bedroom.jpg", "/images/hero-side-living.jpg", "/images/hero-dubai-balcony.jpg"], highlights: ["Full marina view", "Wraparound terrace", "Two parking bays", "Chiller-free"], description: "A corner two-bedroom on a high floor with the marina on two sides, a wraparound terrace and a fitted kitchen open to the living room.", featured: true, order: 1 }),
   prop({ slug: "downtown-loft-1br", name: "Creek Loft", category: "Residential", community: "Downtown Dubai", type: "Apartment", status: "Ready", priceAed: 1_950_000, areaSqft: 780, bedrooms: 1, bathrooms: 2, unitsAvailable: 2, handover: "Ready", developer: "Emaar", images: ["/images/gallery-croft-end.png", "/images/gallery-birch-lane.png"], highlights: ["Double-height glazing", "Burj view from the bedroom", "Furnished"], description: "A double-height one-bedroom loft with floor-to-ceiling glazing towards the Burj, furnished and ready to move into.", featured: true, order: 2 }),
   prop({ slug: "hills-penthouse", name: "Hills Penthouse", category: "Residential", community: "Dubai Hills Estate", type: "Penthouse", status: "Off-plan", priceAed: 9_800_000, areaSqft: 3_900, bedrooms: 4, bathrooms: 5, unitsAvailable: 1, handover: "Q4 2027", developer: "Emaar", images: ["/images/deals-piano-lounge.jpg", "/images/deals-dining.jpg"], highlights: ["Rooftop garden", "Golf course view", "Private lift lobby", "60/40 payment plan"], description: "A top-floor penthouse over the golf course with a rooftop garden and a private lift lobby, on a 60/40 plan to handover.", featured: true, order: 3 }),
-  prop({ slug: "jvc-studio", name: "Studio One", category: "Residential", community: "Jumeirah Village Circle", type: "Apartment", status: "Ready", priceAed: 620_000, areaSqft: 420, bedrooms: 0, bathrooms: 1, unitsAvailable: 6, handover: "Ready", developer: "Binghatti", images: ["/images/gallery-studio-six.png", "/images/gallery-vale-house.png"], highlights: ["Smart storage", "Park view", "8% gross yield"], description: "A compact studio with built-in storage over the park, let at an 8% gross yield.", featured: true, order: 4 }),
+  prop({ slug: "jvc-studio", name: "Studio One", category: "Residential", community: "Jumeirah Village Circle", type: "Studio", status: "Ready", priceAed: 620_000, areaSqft: 420, bedrooms: 0, bathrooms: 1, unitsAvailable: 6, handover: "Ready", developer: "Binghatti", images: ["/images/gallery-studio-six.png", "/images/gallery-vale-house.png"], highlights: ["Smart storage", "Park view", "8% gross yield"], description: "A compact studio with built-in storage over the park, let at an 8% gross yield.", featured: true, order: 4 }),
   prop({ slug: "business-bay-office", name: "Bay Office Floor", category: "Commercial", community: "Business Bay", type: "Office", status: "Ready", priceAed: 3_150_000, areaSqft: 1_800, bedrooms: null, bathrooms: 2, unitsAvailable: 3, handover: "Ready", developer: "DAMAC", images: ["/images/project-corporate-office.png", "/images/expertise-commercial.jpg"], highlights: ["Fitted and partitioned", "Canal view", "Four parking bays", "Grade A tower"], description: "A fitted office floor in a Grade A tower on the canal, partitioned into a boardroom, six offices and an open plan.", featured: true, order: 1 }),
   prop({ slug: "difc-office", name: "Gate Avenue Suite", category: "Commercial", community: "DIFC", type: "Office", status: "Ready", priceAed: 6_400_000, areaSqft: 2_450, bedrooms: null, bathrooms: 2, unitsAvailable: 1, handover: "Ready", developer: "DIFC", images: ["/images/expertise-commercial.jpg", "/images/gallery-meridian.png"], highlights: ["DIFC licence eligible", "Shell and core", "Direct Gate Avenue access"], description: "A shell-and-core suite within the DIFC free zone with direct access to Gate Avenue.", featured: true, order: 2 }),
   prop({ slug: "jbr-retail", name: "The Walk Retail Unit", category: "Commercial", community: "Jumeirah Beach Residence", type: "Retail", status: "Ready", priceAed: 4_200_000, areaSqft: 1_200, bedrooms: null, bathrooms: 1, unitsAvailable: 1, handover: "Ready", developer: "Dubai Properties", images: ["/images/gallery-vale-house.png", "/images/project-minimalist-apartment.png"], highlights: ["Beachfront footfall", "Outdoor seating licence", "Corner unit"], description: "A corner retail unit on The Walk with an outdoor seating licence and beachfront footfall.", featured: false, order: 3 }),
@@ -145,12 +136,15 @@ export function seedContent(): SiteContent {
     brand: { logo: "/brand/rar-properties-logo.png", mark: "/brand/rar-properties-mark.png" },
     hero: {
       trust: TRUST.map((t) => ({ ...t })),
-      headline: [HERO.headline[0], HERO.headline[1]],
-      labels: [HERO.labels[0], HERO.labels[1]],
-      paragraph: HERO.paragraph,
+      eyebrow: HERO_COPY.eyebrow,
+      headline: [...HERO_COPY.headline],
+      subtitle: HERO_COPY.subtitle,
+      labels: ["", ""],
+      paragraph: HERO_COPY.paragraph,
+      search: { ...HERO_COPY.search },
       link: { ...HERO.link },
       cta: { ...(HERO.cta ?? { label: "Book a visit", href: "#hot-deals" }) },
-      mainImage: HERO.mainImage,
+      mainImage: HERO_COPY.mainImage,
       leftImage: HERO.leftImage,
       rightImage: HERO.rightImage,
     },
@@ -173,6 +167,7 @@ export function seedContent(): SiteContent {
         cta: "",
       },
       viewAll: "See all {count} {category}",
+      tiles: SPACE_TILES.map((t) => ({ ...t })),
     },
     listings: {
       eyebrow: "Explore our property collection",
@@ -202,22 +197,24 @@ export function seedContent(): SiteContent {
       eyebrow: AGENCY_SERVICES_SECTION.eyebrow,
       heading: AGENCY_SERVICES_SECTION.heading,
       cta: AGENCY_SERVICES_SECTION.cta,
-      items: AGENCY_SERVICES.map((s) => ({ category: s.category, title: s.title, description: s.description, image: s.image, detail: { ...s.detail, bullets: [...s.detail.bullets] } })),
+      items: SERVICES.map((s) => ({ ...s, detail: { ...s.detail, bullets: [...s.detail.bullets] } })),
     },
     partners: {
       enabled: true,
       eyebrow: "Developers we work with",
-      items: ["Emaar", "Meraas", "DAMAC", "Nakheel", "Sobha", "Dubai Properties", "Ellington", "Binghatti", "Azizi", "Danube"].map((name) => ({ id: `partner_${name.toLowerCase().replace(/\s+/g, "-")}`, name, logo: null, enabled: true, archived: false })),
+      items: ["Emaar", "Meraas", "DAMAC", "Nakheel", "Sobha", "Dubai Properties", "Ellington", "Binghatti", "Azizi", "Danube"]
+        .filter((name) => !REMOVED_PARTNERS.includes(name))
+        .map((name) => ({ id: `partner_${name.toLowerCase().replace(/\s+/g, "-")}`, name, logo: null, enabled: true, archived: false })),
     },
     statement: {
       enabled: true,
       word: "Riyaz",
-      eyebrow: "Our Story",
+      // the client struck out the eyebrow and the second link (email of 2026-12-21, §4)
+      eyebrow: "",
       title: "Real Estate Is More Than Property. It\u2019s About *People*, *Trust* and *Opportunity*.",
-      paragraph:
-        "Our team at RAR Properties brings together expertise, market insight and a fresh perspective to make every property move count. Together, we\u2019re committed to creating opportunities, building relationships and delivering results that matter.",
+      paragraph: STORY_PARAGRAPH,
       cta: { label: "Speak with Riyaz", href: "#contact" },
-      secondary: { label: "Explore properties", href: "/properties" },
+      secondary: { label: "", href: "/properties" },
       image: "/project/riyaz.png",
       stats: [
         { value: "RERA", label: "Certified" },
@@ -231,7 +228,7 @@ export function seedContent(): SiteContent {
       heading: "Areas and Communities",
       subtitle: "Dubai area guides covering",
       cta: { label: "Explore all properties", href: "/properties" },
-      items: AREAS.map((a) => ({ ...a })),
+      items: AREAS.map((a) => ({ ...a, guide: a.guide ? { ...a.guide } : undefined })),
     },
     visit: {
       heading: SCATTER_SECTION.heading,
@@ -241,20 +238,20 @@ export function seedContent(): SiteContent {
     },
     footer: {
       collab: { ...SITE_FOOTER.collab },
-      marquee: SITE_FOOTER.marquee.text,
+      marquee: FOOTER_MARQUEE,
       outline: SITE_FOOTER.outline,
       copyright: SITE_FOOTER.copyright,
       labels: { visit: SITE_FOOTER.contact.visit, call: SITE_FOOTER.contact.call, email: SITE_FOOTER.contact.email },
     },
     contact: {
-      phone: CONTACT.phone,
-      whatsapp: CONTACT.whatsapp,
-      rera: CONTACT.rera,
+      phone: CONTACT_DETAILS.phone,
+      whatsapp: CONTACT_DETAILS.whatsapp,
+      rera: CONTACT_DETAILS.rera,
       email: CONTACT.email,
       address: CONTACT.address,
       mapUrl: CONTACT.mapUrl,
       hours: CONTACT.hours,
-      socials: CONTACT.socials.map((s) => ({ ...s })),
+      socials: CONTACT_DETAILS.socials.map((s) => ({ ...s })),
     },
     media,
     properties,

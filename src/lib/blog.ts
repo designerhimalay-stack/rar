@@ -37,7 +37,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Most flats look their best at ten in the morning. What we check on every viewing that the listing never mentions, and why we nearly always suggest a second visit.",
     topic: "Viewings",
     date: "2026-10-08",
-    author: "RAR sales team",
+    author: "R A R sales team",
     cover: { src: "/images/hero-side-living.jpg", alt: "A living room with afternoon light across the floor" },
     body: `
 A couple came to us last spring with a shortlist of three apartments in JLT. They had seen all three on a Saturday morning and had more or less decided on the second one. It was bright, the kitchen had been redone, and the view went straight across the lake.
@@ -80,7 +80,7 @@ We know it takes more time. We would rather you spend one extra evening on a sec
       "Payment plans look very good on a brochure. What we talk through with clients before they reserve a unit in a building that doesn't exist yet.",
     topic: "Buying",
     date: "2026-10-08",
-    author: "RAR off-plan desk",
+    author: "R A R off-plan desk",
     cover: { src: "/images/hero-dubai-balcony.jpg", alt: "Towers seen from a high balcony" },
     body: `
 Off-plan launches in Dubai are quite something. There is usually a model of the tower under glass, a video with a lot of drone footage, good coffee, and a payment plan on a big screen that makes it look as if you are buying a flat for the price of a deposit.
@@ -121,7 +121,7 @@ We get paid when you buy either way. We would still rather you buy the right thi
       "Cheques, Ejari, deposits and the 90-day rule. The things new arrivals ask us about most, in the order they tend to run into them.",
     topic: "Renting",
     date: "2026-10-08",
-    author: "RAR leasing team",
+    author: "R A R leasing team",
     cover: { src: "/images/project-home-window-mug.jpg", alt: "A woman with a warm drink on the couch beside a window" },
     body: `
 Most people who move to Dubai rent first, and most of them have never rented here before. The process isn't complicated, but it works differently from London or Mumbai or Toronto, and the differences tend to show up at the worst moment, usually while you are standing in an empty flat waiting for the water to come on.

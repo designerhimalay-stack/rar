@@ -8,12 +8,12 @@ import type {
   Project,
   Review,
   Service,
- AgencyService,
   EnquiryInterest,
   EnquiryOpen,
 } from "@/types/content";
 
-export const SITE_NAME = "RAR Properties";
+/** Written with spaces between the letters, as the client asked (email of 2026-12-21, §1). */
+export const SITE_NAME = "R A R Properties";
 
 /** Nav wordmark: lowercase brand with a trailing period, as on the reference nav. */
 export const NAV_BRAND = "rar.";
@@ -46,13 +46,13 @@ export const MENU_LINKS: NavLink[] = [
 export const NAV_CTA = "Enquire";
 
 export const HERO: HeroContent = {
-  headline: ["RAR PROPERTIES", ""],
-  labels: ["Based in Dubai", "RAR Properties"],
+  headline: ["R A R PROPERTIES", ""],
+  labels: ["", ""],
   paragraph:
-    "RAR Properties helps buyers, investors, and families discover and secure the right residential and commercial properties in and around Dubai.",
+    "Buying, investing or settling down? R A R Properties helps you find the right place and make it yours, with homes and commercial spaces in and around Dubai.",
   link: { label: "Explore properties", href: "/properties" },
   cta: { label: "Book a visit", href: "#hot-deals" },
-  mainImage: "/images/hero-dubai-balcony.jpg",
+  mainImage: "/images/hero-penthouse-terrace.jpg",
   leftImage: "/images/hero-side-bedroom.jpg",
   rightImage: "/images/hero-side-living.jpg",
 };
@@ -105,7 +105,7 @@ export const DEALS_VISIT = {
   /** Visits happen in Dubai, which has no daylight saving, so the offset is fixed. */
   timezone: { label: "GST", utcOffsetMinutes: 240 },
   durationMinutes: 45,
-  place: "At the property, with an RAR property specialist",
+  place: "At the property, with an R A R property specialist",
   back: "Back",
   timeLabel: "Visit time",
   noTimesToday: "No times left today",
@@ -489,22 +489,22 @@ export const CONTACT = {
   paragraph:
     "Every collaboration begins with a conversation. We’d love to hear about your project, idea, or partnership.",
   phoneLabel: "Phone Number",
-  /** From rarproperties.ae ("Contact # 0545544560"); used for WhatsApp too until the client says otherwise. */
-  phone: "+971 54 554 4560",
-  whatsapp: "+971 54 554 4560",
+  /** Confirmed by the client for calls and WhatsApp (email of 2026-12-21, §3). */
+  phone: "+971 54 554 4530",
+  whatsapp: "+971 54 554 4530",
   /** The agency's RERA registration number, from the footer of rarproperties.ae. */
   rera: "29627",
   emailLabel: "Email",
   email: "admin@rarproperties.ae",
   emailHref: "mailto:admin@rarproperties.ae",
   socialLabel: "Social Media",
-  /** Profile addresses are placeholders until the agency supplies its own. */
+  /** The agency's profiles (email of 2026-12-21, §3). */
   socials: [
-    { name: "FacebookLogo", label: "Facebook", href: "https://www.facebook.com/" },
-    { name: "InstagramLogo", label: "Instagram", href: "https://www.instagram.com/" },
-    { name: "TiktokLogo", label: "TikTok", href: "https://www.tiktok.com/" },
-    { name: "WhatsappLogo", label: "WhatsApp", href: "https://wa.me/971545544560" },
-    { name: "LinkedinLogo", label: "LinkedIn", href: "https://www.linkedin.com/" },
+    { name: "FacebookLogo", label: "Facebook", href: "https://www.facebook.com/rarproperties" },
+    { name: "InstagramLogo", label: "Instagram", href: "https://www.instagram.com/rar.properties" },
+    { name: "TiktokLogo", label: "TikTok", href: "https://www.tiktok.com/@rar.properties" },
+    { name: "WhatsappLogo", label: "WhatsApp", href: "https://wa.me/971545544530" },
+    { name: "LinkedinLogo", label: "LinkedIn", href: "https://www.linkedin.com/company/rarproperties/" },
   ],
   addressLabel: "Address",
   address: "Office #1008, Al Moosa Tower 1, Sheikh Zayed Road, Dubai",
@@ -592,49 +592,6 @@ export const AGENCY_SERVICES_SECTION = {
   cta: "View details",
 };
 
-export const AGENCY_SERVICES: AgencyService[] = [
-  {
-    category: "Buy", title: "Property sales", image: "/images/deals-feature.jpg",
-    description: "Ready and off-plan homes across Dubai, shortlisted to your brief and negotiated on your behalf.",
-    detail: { title: "Property sales", hours: SERVICE_HOURS, location: SERVICE_LOCATION, description: "We shortlist to your brief, arrange the viewings, check the paperwork and negotiate the price and terms for you.", bullets: ["A shortlist within 48 hours of your brief", "Viewings arranged around your diary", "Title, service charge and developer checks", "Negotiation and offer handling", "Trustee and transfer appointments booked for you"], summary: "Ready and off-plan, apartments to villas.", price: "Buyer pays no fee on off-plan" },
-  },
-  {
-    category: "Rent", title: "Leasing", image: "/images/deals-bedroom.jpg",
-    description: "Long and short lets, listed, shown and signed for you, with tenants vetted before they view.",
-    detail: { title: "Leasing", hours: SERVICE_HOURS, location: SERVICE_LOCATION, description: "For landlords we list, show and sign; for tenants we find, negotiate and register the contract.", bullets: ["Professional photography and listing on the major portals", "Tenant vetting before the first viewing", "Ejari registration handled", "Cheque schedule negotiated", "Renewal reminders and rent reviews"], summary: "Annual and short lets across Dubai.", price: "5% of annual rent" },
-  },
-  {
-    category: "Own", title: "Property management", image: "/images/deals-dining.jpg",
-    description: "Tenants, maintenance and statements handled end to end, so the asset works while you do not.",
-    detail: { title: "Property management", hours: SERVICE_HOURS, location: SERVICE_LOCATION, description: "Everything between the key handover and your monthly statement, for owners in Dubai or abroad.", bullets: ["Rent collection and arrears follow-up", "24/7 maintenance line with vetted contractors", "Move-in and move-out inspections", "Service charge and DEWA handling", "Monthly statements and annual returns"], summary: "For single units and portfolios.", price: "From 5% of rent" },
-  },
-  {
-    category: "Finance", title: "Mortgage advice", image: "/images/deals-piano-lounge.jpg",
-    description: "Pre-approval to keys with lenders across the UAE, for residents and overseas buyers alike.",
-    detail: { title: "Mortgage advice", hours: SERVICE_HOURS, location: SERVICE_LOCATION, description: "Independent advice across UAE lenders, from pre-approval to final offer, for residents and non-residents.", bullets: ["Pre-approval within days", "Rates compared across the major banks", "Non-resident and self-employed cases", "Valuation and offer letter coordination", "Refinancing of existing loans"], summary: "Up to 80% loan-to-value for residents.", price: "Free consultation" },
-  },
-  {
-    category: "Invest", title: "Off-plan investment", image: "/images/hero-dubai-balcony.jpg",
-    description: "Launches and payment plans from Dubai's leading developers, with the yields laid out plainly.",
-    detail: { title: "Off-plan investment", hours: SERVICE_HOURS, location: SERVICE_LOCATION, description: "Access to launches before they are public, with payment plans, expected yields and exit options laid out plainly.", bullets: ["Priority allocation at launches", "Developer track record and escrow checks", "Payment plan and handover timeline comparison", "Projected rental yield and resale analysis", "Assignment and resale support"], summary: "Emaar, Sobha, Damac, Nakheel and more.", price: "No buyer fee" },
-  },
-  {
-    category: "Value", title: "Valuation", image: "/images/deals-pool-terrace.jpg",
-    description: "Market appraisals for sale, rent or refinancing, backed by transactions from the last quarter.",
-    detail: { title: "Valuation", hours: SERVICE_HOURS, location: SERVICE_LOCATION, description: "A written appraisal built on comparable transactions from the last quarter, for a sale, a let or a bank.", bullets: ["Comparable sales and rents from DLD data", "Inspection and condition notes", "Written report within three working days", "Rental yield estimate", "Advice on presenting the property"], summary: "Sale, rental and refinancing valuations.", price: "Free for clients" },
-  },
-  {
-    category: "Reside", title: "Golden Visa support", image: "/images/hero-side-bedroom.jpg",
-    description: "Property-backed residency for you and your family, with the paperwork done alongside the purchase.",
-    detail: { title: "Golden Visa support", hours: SERVICE_HOURS, location: SERVICE_LOCATION, description: "The ten-year visa on a qualifying property, handled alongside the purchase so nothing is done twice.", bullets: ["Eligibility check on the property and the buyer", "Title deed and valuation certificate", "Medical, Emirates ID and biometrics appointments", "Family and dependant applications", "Renewal tracking"], summary: "Qualifying properties from AED 2m.", price: "From AED 5,000 per applicant" },
-  },
-  {
-    category: "Finish", title: "Interior fit-out", image: "/images/hero-side-living.jpg",
-    description: "Furnishing and finishing by RAR's own studio, ready for you or your first tenant.",
-    detail: { title: "Interior fit-out", hours: SERVICE_HOURS, location: SERVICE_LOCATION, description: "From a furniture package to a full refit by the studio RAR grew out of, ready for you or your first tenant.", bullets: ["Furniture packages for rental-ready units", "Kitchen, bathroom and flooring upgrades", "Developer snagging and defect follow-up", "Fixed-price quotes and timelines", "Handover clean and styling"], summary: "Studios to villas.", price: "From AED 25,000" },
-  },
-];
-
 /**
  * Sixth section: the stacked photos that scatter as you scroll, then the invitation to visit. Built
  * to the project reference's scroll-animation section (measured 2026-09-19, see
@@ -669,7 +626,8 @@ export const SITE_FOOTER = {
   enquire: "Send us an enquiry",
   social: CONTACT.socials.map((s) => ({ label: s.label, href: s.href })),
   backToTop: "Back to top",
-  copyright: "\u00a9 2026 ArcSphere Real Estate LLC. All rights reserved.",
+  /** The legal entity, so it keeps its registered spelling (the spaced name is for the brand). */
+  copyright: "\u00a9 2026 RAR Real Estate LLC. All rights reserved.",
 };
 
 
@@ -714,6 +672,11 @@ const SERVICE_INTEREST: Record<string, EnquiryInterest> = { Buy: "Buy", Rent: "R
 export function enquiryForService(service: { title: string; category?: string }): EnquiryOpen {
   const name = service.title.replace(/(^|[\s-])(\p{L})/gu, (_, gap: string, letter: string) => gap + letter.toUpperCase());
   return { subject: service.title, title: `Let\u2019s Talk About ${name}.`, interest: SERVICE_INTEREST[service.category ?? ""] ?? null };
+}
+
+/** The "Enquire" button in an area's guide. */
+export function enquiryForArea(area: { name: string }): EnquiryOpen {
+  return { subject: area.name, title: `Let\u2019s Talk About ${area.name}.`, interest: null };
 }
 
 /** The listings page's enquiry card: the client's heading, starting on what the filters show. */

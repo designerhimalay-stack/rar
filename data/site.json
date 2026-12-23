@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-24T06:14:02.611Z",
+  "updatedAt": "2026-12-23T15:05:56.615Z",
   "hero": {
     "headline": [
-      "RAR PROPERTIES",
+      "R A R PROPERTIES",
       ""
     ],
     "labels": [
-      "Based in Dubai",
-      "RAR Properties"
+      "",
+      ""
     ],
-    "paragraph": "RAR Properties helps buyers, investors, and families discover and secure the right residential and commercial properties in and around Dubai.",
+    "paragraph": "Buying, investing or settling down? R A R Properties helps you find the right place and make it yours, with homes and commercial spaces in and around Dubai.",
     "link": {
       "label": "Explore properties",
       "href": "/properties"
@@ -19,7 +19,7 @@
       "label": "Book a visit",
       "href": "#hot-deals"
     },
-    "mainImage": "/images/hero-dubai-balcony.jpg",
+    "mainImage": "/images/hero-penthouse-terrace.jpg",
     "leftImage": "/images/hero-side-bedroom.jpg",
     "rightImage": "/images/hero-side-living.jpg",
     "trust": [
@@ -43,7 +43,13 @@
         "icon": "award",
         "label": "20+ years expert knowledge"
       }
-    ]
+    ],
+    "eyebrow": "Dubai Luxury Real Estate",
+    "subtitle": "Curating Dubai’s Finest Living & Investments",
+    "search": {
+      "enabled": true,
+      "button": "Search"
+    }
   },
   "work": {
     "eyebrow": "Testimonials",
@@ -138,7 +144,75 @@
       "text": "Tell us what you have in mind. Our team will help you discover properties that match your requirements.",
       "cta": ""
     },
-    "viewAll": "See all {count} {category}"
+    "viewAll": "See all {count} {category}",
+    "tiles": [
+      {
+        "group": "Residential",
+        "label": "Studios",
+        "type": "Studio",
+        "image": "/images/gallery-studio-six.png"
+      },
+      {
+        "group": "Residential",
+        "label": "Apartments / Flats",
+        "type": "Apartment",
+        "image": "/images/hero-side-living.jpg"
+      },
+      {
+        "group": "Residential",
+        "label": "Penthouses",
+        "type": "Penthouse",
+        "image": "/images/hero-dubai-balcony.jpg"
+      },
+      {
+        "group": "Residential",
+        "label": "Townhouses",
+        "type": "Townhouse",
+        "image": "/images/project-serenity-villa.jpg"
+      },
+      {
+        "group": "Residential",
+        "label": "Villas",
+        "type": "Villa",
+        "image": "/images/deals-feature.jpg"
+      },
+      {
+        "group": "Residential",
+        "label": "Holiday Homes / Short-Term Rentals",
+        "type": "Holiday Home",
+        "image": "/images/deals-pool-terrace.jpg"
+      },
+      {
+        "group": "Commercial & Industrial",
+        "label": "Offices (Shell & Core, Fitted, Serviced)",
+        "type": "Office",
+        "image": "/images/project-corporate-office.png"
+      },
+      {
+        "group": "Commercial & Industrial",
+        "label": "Retail Spaces / Shops",
+        "type": "Retail",
+        "image": "/images/project-minimalist-apartment.png"
+      },
+      {
+        "group": "Commercial & Industrial",
+        "label": "Showrooms",
+        "type": "Showroom",
+        "image": "/images/gallery-the-granary.png"
+      },
+      {
+        "group": "Commercial & Industrial",
+        "label": "Warehouses",
+        "type": "Warehouse",
+        "image": "/images/expertise-commercial.jpg"
+      },
+      {
+        "group": "Commercial & Industrial",
+        "label": "Labour Camps / Staff Accommodation",
+        "type": "Staff Accommodation",
+        "image": "/images/deals-bedroom.jpg"
+      }
+    ]
   },
   "listings": {
     "eyebrow": "Explore our property collection",
@@ -178,7 +252,7 @@
       "leadMinutes": 60,
       "monthsAhead": 6,
       "durationMinutes": 45,
-      "place": "At the property, with an RAR property specialist",
+      "place": "At the property, with an R A R property specialist",
       "timezoneLabel": "GST",
       "utcOffsetMinutes": 240
     }
@@ -189,171 +263,194 @@
     "cta": "View details",
     "items": [
       {
+        "slug": "property-sales",
         "category": "Buy",
-        "title": "Property sales",
-        "description": "Ready and off-plan homes across Dubai, shortlisted to your brief and negotiated on your behalf.",
+        "title": "Property Sales",
+        "description": "We guide you through every stage of buying or selling property in Dubai, from identifying the right opportunity to negotiating terms and completing the transaction.",
         "image": "/images/deals-feature.jpg",
         "detail": {
-          "title": "Property sales",
+          "title": "Property Sales",
           "hours": "Sun - Sat, 9:00 - 19:00",
           "location": "Dubai, UAE",
-          "description": "We shortlist to your brief, arrange the viewings, check the paperwork and negotiate the price and terms for you.",
+          "description": "We guide you through every stage of buying or selling property in Dubai, from identifying the right opportunity to negotiating terms and completing the transaction.",
           "bullets": [
-            "A shortlist within 48 hours of your brief",
-            "Viewings arranged around your diary",
-            "Title, service charge and developer checks",
-            "Negotiation and offer handling",
-            "Trustee and transfer appointments booked for you"
+            "Personalised property selection",
+            "Viewing arrangements",
+            "Property documentation and ownership checks",
+            "Market research and pricing guidance",
+            "Negotiations and offer handling",
+            "Trustee appointments and ownership transfer assistance"
           ],
-          "summary": "Ready and off-plan, apartments to villas.",
-          "price": "Buyer pays no fee on off-plan"
+          "summary": "",
+          "price": ""
         }
       },
       {
+        "slug": "leasing",
         "category": "Rent",
         "title": "Leasing",
-        "description": "Long and short lets, listed, shown and signed for you, with tenants vetted before they view.",
-        "image": "/images/deals-bedroom.jpg",
+        "description": "Whether you are a landlord seeking reliable tenants or a tenant searching for the right property, we simplify the rental process from initial enquiries to contract completion.",
+        "image": "/images/hero-side-bedroom.jpg",
         "detail": {
           "title": "Leasing",
           "hours": "Sun - Sat, 9:00 - 19:00",
           "location": "Dubai, UAE",
-          "description": "For landlords we list, show and sign; for tenants we find, negotiate and register the contract.",
+          "description": "Whether you are a landlord seeking reliable tenants or a tenant searching for the right property, we simplify the rental process from initial enquiries to contract completion.",
           "bullets": [
-            "Professional photography and listing on the major portals",
-            "Tenant vetting before the first viewing",
-            "Ejari registration handled",
-            "Cheque schedule negotiated",
-            "Renewal reminders and rent reviews"
+            "Property selection and recommendations",
+            "Professional property marketing",
+            "Viewing arrangements",
+            "Tenant screening and application coordination",
+            "Rental negotiations",
+            "Tenancy contract and Ejari guidance",
+            "Move-in coordination"
           ],
-          "summary": "Annual and short lets across Dubai.",
-          "price": "5% of annual rent"
+          "summary": "",
+          "price": ""
         }
       },
       {
+        "slug": "property-management",
         "category": "Own",
-        "title": "Property management",
-        "description": "Tenants, maintenance and statements handled end to end, so the asset works while you do not.",
-        "image": "/images/deals-dining.jpg",
+        "title": "Property Management",
+        "description": "Protect your property investment with professional management designed to maintain your asset, support tenants and simplify day-to-day operations.",
+        "image": "/images/gallery-birch-lane.png",
         "detail": {
-          "title": "Property management",
+          "title": "Property Management",
           "hours": "Sun - Sat, 9:00 - 19:00",
           "location": "Dubai, UAE",
-          "description": "Everything between the key handover and your monthly statement, for owners in Dubai or abroad.",
+          "description": "Protect your property investment with professional management designed to maintain your asset, support tenants and simplify day-to-day operations.",
           "bullets": [
-            "Rent collection and arrears follow-up",
-            "24/7 maintenance line with vetted contractors",
-            "Move-in and move-out inspections",
-            "Service charge and DEWA handling",
-            "Monthly statements and annual returns"
+            "Property onboarding and assessment",
+            "Tenant communication and management",
+            "Rent collection and monitoring",
+            "Maintenance coordination",
+            "Lease renewals and administration",
+            "Property inspections",
+            "Financial statements and management updates"
           ],
-          "summary": "For single units and portfolios.",
-          "price": "From 5% of rent"
+          "summary": "",
+          "price": ""
         }
       },
       {
+        "slug": "mortgage-advice",
         "category": "Finance",
-        "title": "Mortgage advice",
-        "description": "Pre-approval to keys with lenders across the UAE, for residents and overseas buyers alike.",
-        "image": "/images/deals-piano-lounge.jpg",
+        "title": "Mortgage Advice",
+        "description": "Navigate the UAE property financing process with guidance on mortgage options, lender requirements and the steps involved in securing your property purchase.",
+        "image": "/images/service-construction-consultation.jpg",
         "detail": {
-          "title": "Mortgage advice",
+          "title": "Mortgage Advice",
           "hours": "Sun - Sat, 9:00 - 19:00",
           "location": "Dubai, UAE",
-          "description": "Independent advice across UAE lenders, from pre-approval to final offer, for residents and non-residents.",
+          "description": "Navigate the UAE property financing process with guidance on mortgage options, lender requirements and the steps involved in securing your property purchase.",
           "bullets": [
-            "Pre-approval within days",
-            "Rates compared across the major banks",
-            "Non-resident and self-employed cases",
-            "Valuation and offer letter coordination",
-            "Refinancing of existing loans"
+            "Financial requirements assessment",
+            "Mortgage eligibility guidance",
+            "Suitable lender introductions",
+            "Pre-approval assistance",
+            "Documentation guidance",
+            "Application coordination",
+            "Final approval and completion support"
           ],
-          "summary": "Up to 80% loan-to-value for residents.",
-          "price": "Free consultation"
+          "summary": "",
+          "price": ""
         }
       },
       {
+        "slug": "off-plan-investment",
         "category": "Invest",
-        "title": "Off-plan investment",
-        "description": "Launches and payment plans from Dubai's leading developers, with the yields laid out plainly.",
-        "image": "/images/hero-dubai-balcony.jpg",
+        "title": "Off-Plan Investment",
+        "description": "Discover opportunities in Dubai’s property market through carefully selected off-plan developments, informed project comparisons and investment-focused guidance.",
+        "image": "/images/service-3d-visualization.jpg",
         "detail": {
-          "title": "Off-plan investment",
+          "title": "Off-Plan Investment",
           "hours": "Sun - Sat, 9:00 - 19:00",
           "location": "Dubai, UAE",
-          "description": "Access to launches before they are public, with payment plans, expected yields and exit options laid out plainly.",
+          "description": "Discover opportunities in Dubai’s property market through carefully selected off-plan developments, informed project comparisons and investment-focused guidance.",
           "bullets": [
-            "Priority allocation at launches",
-            "Developer track record and escrow checks",
-            "Payment plan and handover timeline comparison",
-            "Projected rental yield and resale analysis",
-            "Assignment and resale support"
+            "Project selection based on investment goals",
+            "Developer and project assessment",
+            "Unit and layout comparisons",
+            "Payment plan guidance",
+            "Project specifications and contractual review guidance",
+            "Booking and reservation assistance",
+            "Handover process guidance"
           ],
-          "summary": "Emaar, Sobha, Damac, Nakheel and more.",
-          "price": "No buyer fee"
+          "summary": "",
+          "price": ""
         }
       },
       {
+        "slug": "property-valuation",
         "category": "Value",
-        "title": "Valuation",
-        "description": "Market appraisals for sale, rent or refinancing, backed by transactions from the last quarter.",
-        "image": "/images/deals-pool-terrace.jpg",
+        "title": "Property Valuation",
+        "description": "Make informed property decisions with market-based assessments supported by comparable transactions, location insights and current market conditions.",
+        "image": "/images/cta-quote-bg.png",
         "detail": {
-          "title": "Valuation",
+          "title": "Property Valuation",
           "hours": "Sun - Sat, 9:00 - 19:00",
           "location": "Dubai, UAE",
-          "description": "A written appraisal built on comparable transactions from the last quarter, for a sale, a let or a bank.",
+          "description": "Make informed property decisions with market-based assessments supported by comparable transactions, location insights and current market conditions.",
           "bullets": [
-            "Comparable sales and rents from DLD data",
-            "Inspection and condition notes",
-            "Written report within three working days",
-            "Rental yield estimate",
-            "Advice on presenting the property"
+            "Property information assessment",
+            "Property specifications and condition review",
+            "Comparable transaction analysis",
+            "Location and community assessment",
+            "Sale and rental market research",
+            "Recommended asking or rental price",
+            "Valuation summary and pricing guidance"
           ],
-          "summary": "Sale, rental and refinancing valuations.",
-          "price": "Free for clients"
+          "summary": "",
+          "price": ""
         }
       },
       {
+        "slug": "golden-visa-support",
         "category": "Reside",
-        "title": "Golden Visa support",
-        "description": "Property-backed residency for you and your family, with the paperwork done alongside the purchase.",
-        "image": "/images/hero-side-bedroom.jpg",
+        "title": "Golden Visa Support",
+        "description": "Explore UAE Golden Visa opportunities through property investment with guidance on eligibility requirements, supporting documentation and the application process.",
+        "image": "/images/areas/downtown-dubai.jpg",
         "detail": {
-          "title": "Golden Visa support",
+          "title": "Golden Visa Support",
           "hours": "Sun - Sat, 9:00 - 19:00",
           "location": "Dubai, UAE",
-          "description": "The ten-year visa on a qualifying property, handled alongside the purchase so nothing is done twice.",
+          "description": "Explore UAE Golden Visa opportunities through property investment with guidance on eligibility requirements, supporting documentation and the application process.",
           "bullets": [
-            "Eligibility check on the property and the buyer",
-            "Title deed and valuation certificate",
-            "Medical, Emirates ID and biometrics appointments",
-            "Family and dependant applications",
-            "Renewal tracking"
+            "Initial eligibility assessment",
+            "Investment requirement guidance",
+            "Property ownership document review",
+            "Supporting documentation assistance",
+            "Coordination with authorised service providers",
+            "Application process guidance",
+            "Application follow-up assistance"
           ],
-          "summary": "Qualifying properties from AED 2m.",
-          "price": "From AED 5,000 per applicant"
+          "summary": "",
+          "price": ""
         }
       },
       {
+        "slug": "interior-design-fit-out",
         "category": "Finish",
-        "title": "Interior fit-out",
-        "description": "Furnishing and finishing by RAR's own studio, ready for you or your first tenant.",
-        "image": "/images/hero-side-living.jpg",
+        "title": "Interior Design & Fit-Out",
+        "description": "Enhance the functionality, appearance and appeal of your property with tailored interior solutions designed around your preferences, space and intended use.",
+        "image": "/images/service-interior-design.png",
         "detail": {
-          "title": "Interior fit-out",
+          "title": "Interior Design & Fit-Out",
           "hours": "Sun - Sat, 9:00 - 19:00",
           "location": "Dubai, UAE",
-          "description": "From a furniture package to a full refit by the studio RAR grew out of, ready for you or your first tenant.",
+          "description": "Enhance the functionality, appearance and appeal of your property with tailored interior solutions designed around your preferences, space and intended use.",
           "bullets": [
-            "Furniture packages for rental-ready units",
-            "Kitchen, bathroom and flooring upgrades",
-            "Developer snagging and defect follow-up",
-            "Fixed-price quotes and timelines",
-            "Handover clean and styling"
+            "Initial consultation and property assessment",
+            "Design concepts and space planning",
+            "Material and colour selection",
+            "Furniture and interior recommendations",
+            "Fit-out planning and coordination",
+            "Finishing and installation",
+            "Final inspection and handover"
           ],
-          "summary": "Studios to villas.",
-          "price": "From AED 25,000"
+          "summary": "",
+          "price": ""
         }
       }
     ]
@@ -372,13 +469,6 @@
       {
         "id": "partner_meraas",
         "name": "Meraas",
-        "logo": null,
-        "enabled": true,
-        "archived": false
-      },
-      {
-        "id": "partner_damac",
-        "name": "DAMAC",
         "logo": null,
         "enabled": true,
         "archived": false
@@ -419,13 +509,6 @@
         "archived": false
       },
       {
-        "id": "partner_azizi",
-        "name": "Azizi",
-        "logo": null,
-        "enabled": true,
-        "archived": false
-      },
-      {
         "id": "partner_danube",
         "name": "Danube",
         "logo": null,
@@ -437,15 +520,15 @@
   "statement": {
     "enabled": true,
     "word": "Riyaz",
-    "eyebrow": "Our Story",
+    "eyebrow": "",
     "title": "Real Estate Is More Than Property. It’s About *People*, *Trust* and *Opportunity*.",
-    "paragraph": "Our team at RAR Properties brings together expertise, market insight and a fresh perspective to make every property move count. Together, we’re committed to creating opportunities, building relationships and delivering results that matter.",
+    "paragraph": "Our team at R A R Properties brings together expertise, market insight and a fresh perspective to make every property move count. Together, we’re committed to creating opportunities, building relationships and delivering results that matter.",
     "cta": {
       "label": "Speak with Riyaz",
       "href": "#contact"
     },
     "secondary": {
-      "label": "Explore properties",
+      "label": "",
       "href": "/properties"
     },
     "image": "/project/riyaz.png",
@@ -521,8 +604,8 @@
     }
   },
   "contact": {
-    "phone": "+971 54 554 4560",
-    "whatsapp": "+971 54 554 4560",
+    "phone": "+971 54 554 4530",
+    "whatsapp": "+971 54 554 4530",
     "rera": "29627",
     "email": "admin@rarproperties.ae",
     "address": "Office #1008, Al Moosa Tower 1, Sheikh Zayed Road, Dubai",
@@ -531,27 +614,27 @@
       {
         "name": "FacebookLogo",
         "label": "Facebook",
-        "href": "https://www.facebook.com/"
+        "href": "https://www.facebook.com/rarproperties"
       },
       {
         "name": "InstagramLogo",
         "label": "Instagram",
-        "href": "https://www.instagram.com/"
+        "href": "https://www.instagram.com/rar.properties"
       },
       {
         "name": "TiktokLogo",
         "label": "TikTok",
-        "href": "https://www.tiktok.com/"
+        "href": "https://www.tiktok.com/@rar.properties"
       },
       {
         "name": "WhatsappLogo",
         "label": "WhatsApp",
-        "href": "https://wa.me/971545544560"
+        "href": "https://wa.me/971545544530"
       },
       {
         "name": "LinkedinLogo",
         "label": "LinkedIn",
-        "href": "https://www.linkedin.com/"
+        "href": "https://www.linkedin.com/company/rarproperties/"
       }
     ],
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Al+Moosa+Tower+1%2C+Sheikh+Zayed+Road%2C+Dubai"
@@ -560,13 +643,13 @@
     {
       "id": "brand-rar-properties-logo",
       "src": "/brand/rar-properties-logo.png",
-      "alt": "RAR Properties logo",
+      "alt": "R A R Properties logo",
       "archived": false
     },
     {
       "id": "brand-rar-properties-mark",
       "src": "/brand/rar-properties-mark.png",
-      "alt": "RAR Properties mark",
+      "alt": "R A R Properties mark",
       "archived": false
     },
     {
@@ -789,6 +872,55 @@
       "archived": false,
       "addedAt": "2026-09-20T00:00:00.000Z",
       "source": "seed"
+    },
+    {
+      "src": "/images/hero-penthouse-terrace.jpg",
+      "alt": "Penthouse terrace with an infinity pool over Dubai Marina and the Burj Khalifa at dusk",
+      "archived": false,
+      "addedAt": "2026-12-23T15:05:56.615Z",
+      "source": "seed"
+    },
+    {
+      "src": "/brand/rar-properties-logo-dark.png",
+      "alt": "R A R Properties logo, dark lettering",
+      "archived": false,
+      "addedAt": "2026-12-23T15:05:56.615Z",
+      "source": "seed"
+    },
+    {
+      "src": "/brand/rar-monogram.png",
+      "alt": "R A R Properties monogram",
+      "archived": false,
+      "addedAt": "2026-12-23T15:05:56.615Z",
+      "source": "seed"
+    },
+    {
+      "src": "/images/service-construction-consultation.jpg",
+      "alt": "Signing over a set of floor plans",
+      "archived": false,
+      "addedAt": "2026-12-23T15:05:56.615Z",
+      "source": "seed"
+    },
+    {
+      "src": "/images/service-3d-visualization.jpg",
+      "alt": "Masterplan of a development seen from above",
+      "archived": false,
+      "addedAt": "2026-12-23T15:05:56.615Z",
+      "source": "seed"
+    },
+    {
+      "src": "/images/service-interior-design.png",
+      "alt": "Dining room with a long timber table and garden views",
+      "archived": false,
+      "addedAt": "2026-12-23T15:05:56.615Z",
+      "source": "seed"
+    },
+    {
+      "src": "/images/cta-quote-bg.png",
+      "alt": "Modern villa terrace overlooking the city",
+      "archived": false,
+      "addedAt": "2026-12-23T15:05:56.615Z",
+      "source": "seed"
     }
   ],
   "properties": [
@@ -944,7 +1076,7 @@
       "name": "Studio One",
       "category": "Residential",
       "community": "Jumeirah Village Circle",
-      "type": "Apartment",
+      "type": "Studio",
       "status": "Ready",
       "priceAed": 620000,
       "areaSqft": 420,
@@ -1441,12 +1573,30 @@
       {
         "name": "Dubai Marina",
         "image": "/images/areas/dubai-marina.jpg",
-        "match": "Dubai Marina"
+        "match": "Dubai Marina",
+        "guide": {
+          "lifestyle": "Dubai Marina offers a lively, walkable waterfront lifestyle with cafés, restaurants, fitness facilities and yachting.",
+          "community": "Residents are largely expatriate professionals and couples, alongside some families and a steady flow of short-stay visitors.",
+          "closeBy": "Marina Mall, JBR Beach, The Walk and Bluewaters Island are nearby, as are JLT, Media City and Internet City.",
+          "gettingAround": "The area is served by the Metro and tram, with road access via Sheikh Zayed Road.",
+          "leisure": "Residents enjoy the Marina promenade, the beach, water sports and dining cruises.",
+          "bestFor": "It is well suited to professionals and couples who value waterfront living and an active social scene.",
+          "worthKnowing": "Buyers should allow for traffic, busy weekends and periodic construction or event noise."
+        }
       },
       {
         "name": "Downtown Dubai",
         "image": "/images/areas/downtown-dubai.jpg",
-        "match": "Downtown Dubai"
+        "match": "Downtown Dubai",
+        "guide": {
+          "lifestyle": "Downtown Dubai offers a refined city lifestyle centred on fine dining, retail, culture and major events.",
+          "community": "The area attracts executives, affluent expatriates, international second-home owners and visitors.",
+          "closeBy": "Dubai Mall, Burj Khalifa, Dubai Fountain, Dubai Opera, Souk Al Bahar and DIFC are all close at hand.",
+          "gettingAround": "Residents can use the Metro or travel by car, with convenient access to Sheikh Zayed Road.",
+          "leisure": "Popular options include the fountain shows, performances at Dubai Opera, Burj Park and a wide choice of restaurants.",
+          "bestFor": "It is well suited to executives and second-home buyers seeking a prestigious central address.",
+          "worthKnowing": "Crowds and road closures are common around New Year and other large events."
+        }
       },
       {
         "name": "Business Bay",
@@ -1455,22 +1605,58 @@
         "credit": {
           "text": "Business Bay photo: Iwona Rege, CC BY-SA 4.0",
           "href": "https://commons.wikimedia.org/wiki/File:Dubai_Water_Canal_Business_Bay.jpg"
+        },
+        "guide": {
+          "lifestyle": "Business Bay combines work and city living, with canal walks, hotel dining, cafés and fitness facilities.",
+          "community": "The community consists mainly of young professionals, couples and business owners.",
+          "closeBy": "The Dubai Water Canal, Bay Avenue, Downtown Dubai, Dubai Mall and DIFC are within easy reach.",
+          "gettingAround": "The area has Metro access and road links via Al Khail Road and Sheikh Zayed Road.",
+          "leisure": "Residents can enjoy the canal promenade, jogging routes and hotel pools and restaurants.",
+          "bestFor": "It is well suited to professionals who want to live close to central business districts.",
+          "worthKnowing": "Walkability and green space vary by location, and construction continues in parts of the district."
         }
       },
       {
-        "name": "JVC",
+        "name": "Jumeirah Village Circle (JVC)",
         "image": "/images/gallery-studio-six.png",
-        "match": "Jumeirah Village Circle"
+        "match": "Jumeirah Village Circle",
+        "guide": {
+          "lifestyle": "JVC offers a quieter, practical and value-focused lifestyle with local parks and neighbourhood shops.",
+          "community": "Residents include young professionals, small families and many pet owners.",
+          "closeBy": "Circle Mall, Dubai Sports City and Motor City are nearby, with Mall of the Emirates reachable by car.",
+          "gettingAround": "Travel is mainly by car, using Al Khail Road and Sheikh Mohammed bin Zayed Road.",
+          "leisure": "Everyday options include community parks, residential pools and gyms, and casual cafés.",
+          "bestFor": "It is well suited to budget-conscious residents and first-time buyers.",
+          "worthKnowing": "There is no Metro station within the community, and some streets are still being developed."
+        }
       },
       {
         "name": "Palm Jumeirah",
         "image": "/images/areas/palm-jumeirah.jpg",
-        "match": "Palm Jumeirah"
+        "match": "Palm Jumeirah",
+        "guide": {
+          "lifestyle": "Palm Jumeirah provides resort-style living with beaches, pools, beach clubs and hotel dining.",
+          "community": "The area attracts affluent families, couples, second-home owners and holidaymakers.",
+          "closeBy": "Nakheel Mall, West Beach, Atlantis and Dubai Marina are among the nearby destinations.",
+          "gettingAround": "Residents travel mainly by car or taxi, and the Palm Monorail serves the central trunk.",
+          "leisure": "Popular activities include beach clubs, boardwalk strolls, water park visits and spa treatments.",
+          "bestFor": "It is well suited to high-net-worth buyers seeking a premium beachfront lifestyle.",
+          "worthKnowing": "Access points to the island are limited, so peak-hour traffic should be considered."
+        }
       },
       {
         "name": "Dubai Hills Estate",
         "image": "/images/deals-feature.jpg",
-        "match": "Dubai Hills Estate"
+        "match": "Dubai Hills Estate",
+        "guide": {
+          "lifestyle": "Dubai Hills Estate offers a calm, green and family-oriented lifestyle built around parks and golf.",
+          "community": "Residents are largely families and professionals who intend to stay for the longer term.",
+          "closeBy": "Dubai Hills Mall, Dubai Hills Park, the golf club and King’s College Hospital are within the community.",
+          "gettingAround": "Travel is mainly by car, with access via Al Khail Road and Umm Suqeim Street.",
+          "leisure": "Residents can enjoy golf, parks, children’s play areas and cycling and jogging tracks.",
+          "bestFor": "It is well suited to families and long-term residents who value space and greenery.",
+          "worthKnowing": "A car is usually needed, and families should confirm school places early."
+        }
       }
     ]
   }

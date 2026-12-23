@@ -31,6 +31,17 @@ import { layoutTop } from "@/lib/motion";
  * is not where it lives in the document, so the target is resolved with `layoutTop()` (sticky-safe)
  * and scrolled to over ANCHOR_DURATION. `pauseScroll()` lets overlays (the enquiry drawer) hold the
  * page still while they are open.
+ *
+ * Transition snap (added on 2026-12-22; client's email of 2026-12-21, §1: "the page transition stops
+ * halfway instead of scrolling fully to the next section"). Sections register the scroll ranges in
+ * which they are part-way through a transition (`registerSnapZone`): the hero's shrink, each stepped
+ * panel's rise over the one before, the areas' spread. When the visitor stops scrolling inside one,
+ * the page carries on to the end of that range in the direction they were going (back to its start
+ * when they were scrolling up), so a transition never rests half done. The check runs SNAP_IDLE ms
+ * after the last wheel or key input, against where Lenis is heading (its target), so the glide simply
+ * bends to the range's end; for other input (scrollbar drag) it runs once the scroll comes to rest.
+ * Desktop only (phones keep their native momentum), off for reduced motion and while an overlay
+ * holds the page; new input during a snap takes over at once.
  * ---------------------------------------------------------------------------------------------- */
 
 /** Per-frame interpolation toward the target (source: 0.06). */
@@ -44,6 +55,27 @@ const ANCHOR_DURATION = 1.4;
 const anchorEase = (t: number) => 1 - Math.pow(1 - t, 4);
 
 type LegacyWheelEvent = WheelEvent & { wheelDeltaX?: number; wheelDeltaY?: number };
+
+/** Wait after the last wheel or key input before checking for a half-done transition (ms). */
+const SNAP_IDLE = 140;
+/** Same, after the scroll comes to rest from any other input (ms). */
+const SNAP_REST = 220;
+/** Inside a zone means more than this far from both of its ends (px). */
+const SNAP_EDGE = 4;
+const SNAP_QUERY = "(min-width: 1200px)";
+const snapEase = (t: number) => 1 - Math.pow(1 - t, 3);
+
+/** A transition's scroll range in document px, read when needed (layouts move), or null when off. */
+export type SnapZone = () => { start: number; end: number } | null;
+const zones = new Set<SnapZone>();
+
+/** Register a transition range the page should never rest inside; returns the unregister function. */
+export function registerSnapZone(zone: SnapZone): () => void {
+  zones.add(zone);
+  return () => {
+    zones.delete(zone);
+  };
+}
 
 let instance: Lenis | null = null;
 
@@ -100,8 +132,66 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     };
     document.addEventListener("click", onClick);
 
+    // Transition snap (see the header).
+    const desktop = window.matchMedia(SNAP_QUERY);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let snapping = false;
+    let direction: 1 | -1 = 1;
+    let timer = 0;
+    const check = (position: number) => {
+      if (snapping || !desktop.matches || reduced.matches || lenis.isStopped) return;
+      for (const zone of zones) {
+        const range = zone();
+        if (!range || range.end - range.start < SNAP_EDGE * 4) continue;
+        if (position <= range.start + SNAP_EDGE || position >= range.end - SNAP_EDGE) continue;
+        const to = direction > 0 ? range.end : range.start;
+        const distance = Math.abs(to - position);
+        snapping = true;
+        lenis.scrollTo(to, {
+          duration: Math.min(1.2, Math.max(0.5, (distance / window.innerHeight) * 1.1)),
+          easing: snapEase,
+          onComplete: () => {
+            snapping = false;
+          },
+        });
+        return;
+      }
+    };
+    const schedule = (delay: number, read: () => number) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => check(read()), delay);
+    };
+    // Wheel and keys: decide early, against where the glide is heading.
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaY) < 1) return;
+      snapping = false; // new input takes over a snap in progress
+      direction = event.deltaY > 0 ? 1 : -1;
+      schedule(SNAP_IDLE, () => lenis.targetScroll);
+    };
+    const KEYS: Record<string, 1 | -1> = { ArrowDown: 1, PageDown: 1, " ": 1, ArrowUp: -1, PageUp: -1 };
+    const onKey = (event: KeyboardEvent) => {
+      const dir = KEYS[event.key];
+      if (!dir || (event.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
+      snapping = false;
+      direction = event.key === " " && event.shiftKey ? -1 : dir;
+      schedule(SNAP_IDLE + 200, () => lenis.targetScroll);
+    };
+    // Anything else (scrollbar, programmatic scrolls end in place): once the scroll is at rest.
+    const onScroll = () => {
+      if (snapping || lenis.isScrolling === "smooth") return;
+      if (lenis.direction) direction = lenis.direction > 0 ? 1 : -1;
+      schedule(SNAP_REST, () => lenis.actualScroll);
+    };
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("keydown", onKey);
+    const offScroll = lenis.on("scroll", onScroll);
+
     return () => {
       document.removeEventListener("click", onClick);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKey);
+      offScroll();
+      window.clearTimeout(timer);
       lenis.destroy();
       instance = null;
     };

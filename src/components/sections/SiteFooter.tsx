@@ -1,12 +1,10 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { SITE_FOOTER } from "@/lib/content";
 import { useSiteContent } from "@/lib/cms/context";
-import { isRemoteImage, type Partner } from "@/lib/cms/schema";
 import { RollLabel } from "@/components/ui/RollLabel";
 import { SocialIcon } from "@/components/icons";
 import { useEnquiry } from "@/components/enquiry/EnquiryContext";
@@ -20,10 +18,8 @@ import { CONTENT, LABEL } from "@/lib/design";
  *
  * - Dark block, 72px top padding (32 on phone). Centred line ("Let's make your next move count."),
  *   an optional italic part in the display face.
- * - A marquee link: [BUY • SELL • RENT • INVEST • DISCOVER][circle][every developer's logo or name]
- *   [circle] repeated, 16px apart, drifting left at 69.7px/s and easing down to 55.8px/s while
- *   hovered. The words are 64/64 on desktop (16/24 on phone), the circle 48px (20). The developers
- *   are the partners list from the admin (enabled, not archived).
+ * - A marquee link: [BUY • SELL • RENT • INVEST • DISCOVER][circle] repeated, 16px apart, drifting left at 69.7px/s and easing down to 55.8px/s while
+ *   hovered. The words are 64/64 on desktop (16/24 on phone), the circle 48px (20).
  * - Contact columns: the office address linking to Google Maps with the opening hours, the phone and
  *   WhatsApp numbers, the email; their headings come from footer.labels.
  * - A bottom row above a 1px line: the social icons left, "Back to top" right.
@@ -61,29 +57,13 @@ function ArrowUp({ className }: { className?: string }) {
 
 /* ----------------------------------- marquee ------------------------------------------------- */
 
-/** A developer in the marquee: the logo when one is set in the admin, else the name. */
-function PartnerMark({ partner }: { partner: Partner }) {
-  if (partner.logo) {
-    return (
-      <span className="relative block h-6 w-[90px] tablet:h-11 tablet:w-[170px]">
-        <Image src={partner.logo} alt={partner.name} fill sizes="170px" unoptimized={isRemoteImage(partner.logo)} className="object-contain opacity-80" />
-      </span>
-    );
-  }
-  return <span className="font-display text-[14px] font-normal uppercase leading-[24px] text-white/45 tablet:text-[40px] tablet:leading-[48px] tablet:tracking-[-1px]">{partner.name}</span>;
-}
-
 /**
- * One period of the marquee: the words ("Buy • Sell • ...", bullets in gold), a gold circle, then
- * every developer we work with, gold dots between them, and the circle again before the loop.
+ * One period of the marquee: the words ("Buy • Sell • ...", bullets in gold), then a gold circle.
+ * Until 2026-12-22 every developer followed the circle; the client asked for the words alone (email
+ * of 2026-12-21, §1).
  */
-function MarqueeSet({ text, partners }: { text: string; partners: Partner[] }) {
+function MarqueeSet({ text }: { text: string }) {
   const words = text.split("•").map((w) => w.trim()).filter(Boolean);
-  const circle = (key: string) => (
-    <li key={key} className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-black tablet:h-12 tablet:w-12" style={{ backgroundColor: GOLD }}>
-      <ArrowNE className="h-2 w-2 tablet:h-3 tablet:w-[13px]" />
-    </li>
-  );
   return (
     <>
       <li key="words" className="font-display text-[16px] font-normal uppercase leading-[24px] text-white tablet:text-[64px] tablet:leading-[64px] tablet:tracking-[-1.92px]">
@@ -94,17 +74,14 @@ function MarqueeSet({ text, partners }: { text: string; partners: Partner[] }) {
           </span>
         ))}
       </li>
-      {circle("c1")}
-      {partners.flatMap((p, i) => [
-        <li key={`p${p.id}`} className="flex items-center"><PartnerMark partner={p} /></li>,
-        i < partners.length - 1 ? <li key={`d${p.id}`} className="block h-1.5 w-1.5 shrink-0 rounded-full tablet:h-2 tablet:w-2" style={{ backgroundColor: GOLD }} /> : null,
-      ])}
-      {partners.length > 0 && circle("c2")}
+      <li key="circle" className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-black tablet:h-12 tablet:w-12" style={{ backgroundColor: GOLD }}>
+        <ArrowNE className="h-2 w-2 tablet:h-3 tablet:w-[13px]" />
+      </li>
     </>
   );
 }
 
-function Marquee({ text, partners, onClick }: { text: string; partners: Partner[]; onClick: () => void }) {
+function Marquee({ text, onClick }: { text: string; onClick: () => void }) {
   const reduceMotion = useReducedMotion();
   const trackRef = useRef<HTMLUListElement>(null);
   const [period, setPeriod] = useState(0);
@@ -112,8 +89,8 @@ function Marquee({ text, partners, onClick }: { text: string; partners: Partner[
   const hovered = useRef(false);
   const speed = useRef(SPEED);
   const x = useMotionValue(0);
-  // words + circle, then per developer its mark and a dot (the last one's dot is the closing circle)
-  const perSet = 2 + partners.length * 2;
+  // the words and the circle
+  const perSet = 2;
 
   // One period = every item of the first set plus its gap; enough copies to cover the width twice over.
   useEffect(() => {
@@ -154,7 +131,7 @@ function Marquee({ text, partners, onClick }: { text: string; partners: Partner[
       <motion.ul ref={trackRef} className="absolute left-0 top-1/2 flex -translate-y-1/2 items-center whitespace-nowrap" style={{ x, gap: GAP }} aria-hidden="true">
         {Array.from({ length: copies }, (_, c) => (
           <Fragment key={c}>
-            <MarqueeSet text={text} partners={partners} />
+            <MarqueeSet text={text} />
           </Fragment>
         ))}
       </motion.ul>
@@ -174,8 +151,7 @@ const CONTACT_LINK = "group inline-flex w-fit items-center gap-2 py-2.5 font-int
 
 export function SiteFooter() {
   const enquiry = useEnquiry();
-  const { footer, contact: CONTACT, partners } = useSiteContent();
-  const developers = partners.enabled ? partners.items.filter((p) => p.enabled && !p.archived) : [];
+  const { footer, contact: CONTACT } = useSiteContent();
   const labels = { ...SITE_FOOTER.contact, ...footer.labels };
   const whatsappHref = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`;
   const telHref = `tel:${CONTACT.phone.replace(/[^\d+]/g, "")}`;
@@ -186,7 +162,7 @@ export function SiteFooter() {
           {footer.collab.text}
           {footer.collab.italic && <> <span className="font-display normal-case italic">{footer.collab.italic}</span></>}
         </p>
-        <Marquee text={footer.marquee} partners={developers} onClick={() => enquiry.open()} />
+        <Marquee text={footer.marquee} onClick={() => enquiry.open()} />
       </div>
 
       {/* how to reach us: the details behind every call to action on the page */}

@@ -34,9 +34,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "RAR Properties — Dubai real estate: homes, offices, villas and hot deals",
+  title: "R A R Properties — Dubai real estate: homes, offices, villas and hot deals",
   description:
-    "RAR Properties is a Dubai real estate agency. Explore residential, commercial, warehouse and villa listings, current hot deals, book a visit and talk to a consultant.",
+    "R A R Properties is a Dubai real estate agency. Explore residential, commercial, warehouse and villa listings, current hot deals, book a visit and talk to a consultant.",
   /* The RAR mark (house and RR monogram, from rarproperties.ae). app/favicon.ico carries the same
      mark at 16/32/48 for browsers that ask for /favicon.ico. */
   icons: {
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "RAR Properties — Dubai real estate",
+    title: "R A R Properties — Dubai real estate",
     description:
       "Homes, offices, warehouses and villas across Dubai, current hot deals, and a consultant to walk you through them.",
     images: [{ url: "/seo/og-image.png", width: 3600, height: 2013 }],

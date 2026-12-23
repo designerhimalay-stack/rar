@@ -1,14 +1,16 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useSiteContent } from "@/lib/cms/context";
-import { areaHref, isRemoteImage, type Area } from "@/lib/cms/schema";
+import { isRemoteImage, type Area } from "@/lib/cms/schema";
 import { LABEL } from "@/lib/design";
 import { RollButton } from "@/components/sections/ScatterCtaSection";
+import { AreaGuideModal } from "@/components/sections/AreaGuideModal";
+import { registerSnapZone } from "@/components/LenisProvider";
+import { layoutTop } from "@/lib/motion";
 
 /* ------------------------------------------------------------------------------------------------
  * AreasSection: "Areas and Communities".
@@ -17,7 +19,8 @@ import { RollButton } from "@/components/sections/ScatterCtaSection";
  * client's layout reference is the page's own scatter section (ScatterCtaSection), so this keeps
  * its mechanics: a stage pins for TRAVEL px while the area photos, stacked in the centre, spread out
  * to three on each side and the heading appears between them. Each photo carries its area's name
- * and opens the listings page filtered to that area (/properties?area=...).
+ * and opens its guide (AreaGuideModal, added on 2026-12-22 from the client's email of 2026-12-21,
+ * §7), which links on to the listings filtered to that area (/properties?area=...).
  *
  * The spread is over by SPREAD_END of the travel, so the finished layout (photos, names, heading)
  * holds on screen for the rest of it rather than only at its last pixel. The whole layout is scaled
@@ -87,7 +90,7 @@ function covering(lead: string, areas: Area[]) {
   return lead ? `${lead} ${list}.` : `${list}.`;
 }
 
-function ScatterArea({ index, area, progress, fit, reveal, events }: { index: number; area: Area; progress: MotionValue<number>; fit: number; reveal: MotionValue<number>; events: MotionValue<"auto" | "none"> }) {
+function ScatterArea({ index, area, progress, fit, reveal, events, onOpen }: { index: number; area: Area; progress: MotionValue<number>; fit: number; reveal: MotionValue<number>; events: MotionValue<"auto" | "none">; onOpen: (area: Area) => void }) {
   const spot = SPOTS[index % SPOTS.length];
   const x = useTransform(progress, HOLD, [0, spot.x * fit, spot.x * fit]);
   const y = useTransform(progress, HOLD, [0, spot.y * fit, spot.y * fit]);
@@ -96,15 +99,17 @@ function ScatterArea({ index, area, progress, fit, reveal, events }: { index: nu
   const left = index % SPOTS.length < 3;
   return (
     <motion.div className="pointer-events-none absolute inset-0" style={{ x, y }}>
-      {/* scaled as a whole, so the link's hit area is the photo as drawn */}
+      {/* scaled as a whole, so the button's hit area is the photo as drawn */}
       <motion.div className="absolute inset-0" style={{ scale, pointerEvents: events }}>
-        <Link
-          href={areaHref(area)}
-          aria-label={`${area.name}: see properties`}
-          className="group absolute inset-0 block overflow-hidden outline-none focus-visible:outline focus-visible:outline-[6px] focus-visible:outline-offset-[10px] focus-visible:outline-[color:var(--color-gold-ink)]"
+        <button
+          type="button"
+          onClick={() => onOpen(area)}
+          aria-label={`${area.name}: area guide`}
+          aria-haspopup="dialog"
+          className="group absolute inset-0 block cursor-pointer overflow-hidden outline-none focus-visible:outline focus-visible:outline-[6px] focus-visible:outline-offset-[10px] focus-visible:outline-[color:var(--color-gold-ink)]"
         >
           <Image src={area.image} alt="" fill sizes={`${BOX}px`} unoptimized={isRemoteImage(area.image)} className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" draggable={false} />
-        </Link>
+        </button>
       </motion.div>
       {/* the name, beside the photo on the side facing the heading */}
       <motion.span
@@ -162,6 +167,20 @@ export function AreasSection() {
   const textOpacity = useTransform(scrollYProgress, TEXT_HOLD, [0, 0, 1, 1]);
   const textScale = useTransform(scrollYProgress, TEXT_HOLD, [0.92, 0.92, 1, 1]);
   const textEvents = useTransform(scrollYProgress, (p) => (p > (TEXT_FROM + SPREAD_END) / 2 ? "auto" : "none"));
+  // The spread is a transition the page should never rest halfway through (client, 2026-12-21).
+  useEffect(
+    () =>
+      registerSnapZone(() => {
+        const el = ref.current;
+        if (!el) return null; // the compact grid has no stage
+        const top = layoutTop(el);
+        return { start: top, end: top + TRAVEL * SPREAD_END };
+      }),
+    [],
+  );
+  const [open, setOpen] = useState<Area | null>(null);
+  const close = useCallback(() => setOpen(null), []);
+  const guide = <AnimatePresence>{open ? <AreaGuideModal key={open.name} area={open} onClose={close} /> : null}</AnimatePresence>;
 
   if (!areas.enabled || !areas.items.length) return null;
   const items = areas.items.slice(0, SPOTS.length);
@@ -173,7 +192,7 @@ export function AreasSection() {
         <ul className="grid grid-cols-2 gap-3 tablet:grid-cols-3 tablet:gap-5">
           {areas.items.map((area, i) => (
             <li key={`${area.name}-${i}`}>
-              <Link href={areaHref(area)} className="group block outline-none">
+              <button type="button" onClick={() => setOpen(area)} aria-haspopup="dialog" className="group block w-full cursor-pointer text-left outline-none">
                 <span className="relative block aspect-square overflow-hidden">
                   <Image src={area.image} alt="" fill sizes="(min-width: 810px) 33vw, 50vw" unoptimized={isRemoteImage(area.image)} className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
                 </span>
@@ -181,7 +200,7 @@ export function AreasSection() {
                   <span className={`${LABEL} tracking-[0.12em] text-ink group-focus-visible:underline`}>{area.name}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" style={{ color: "var(--color-gold-ink)" }} aria-hidden="true" />
                 </span>
-              </Link>
+              </button>
             </li>
           ))}
         </ul>
@@ -191,6 +210,7 @@ export function AreasSection() {
           </div>
         )}
         <Credits areas={areas.items} className="mt-8 text-center" />
+        {guide}
       </section>
     );
   }
@@ -215,10 +235,11 @@ export function AreasSection() {
             The square itself takes no clicks, so it never covers the button once the photos have gone. */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 z-[1]" style={{ width: BOX, height: BOX, marginLeft: -BOX / 2, marginTop: -BOX / 2 }}>
           {items.map((area, i) => (
-            <ScatterArea key={`${area.name}-${i}`} index={i} area={area} progress={scrollYProgress} fit={fit} reveal={textOpacity} events={textEvents} />
+            <ScatterArea key={`${area.name}-${i}`} index={i} area={area} progress={scrollYProgress} fit={fit} reveal={textOpacity} events={textEvents} onOpen={setOpen} />
           ))}
         </div>
       </div>
+      {guide}
     </section>
   );
 }

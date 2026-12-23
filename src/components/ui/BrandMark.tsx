@@ -30,7 +30,7 @@ export function BrandMark({ logo, size = "md", animated = false, className }: { 
   if (logo) {
     return (
       <span className={cn("relative block", BOX[size], className)}>
-        <Image src={logo} alt="RAR Properties" fill sizes="200px" unoptimized={isRemoteImage(logo)} className="object-contain object-left" priority />
+        <Image src={logo} alt="R A R Properties" fill sizes="200px" unoptimized={isRemoteImage(logo)} className="object-contain object-left" priority />
       </span>
     );
   }

@@ -23,12 +23,12 @@ async function resolve(params: Params["params"]) {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = await resolve(params);
-  if (r.bad) return { title: "Properties — RAR" };
+  if (r.bad) return { title: "Properties — R A R Properties" };
   const content = await readContent();
   const count = r.category ? propertiesFor(content, r.category).length : CATEGORIES.reduce((n, c) => n + propertiesFor(content, c).length, 0);
   const what = r.category ? r.category.toLowerCase() : "properties";
   return {
-    title: r.category ? `${r.category} in Dubai — RAR` : "Properties in Dubai — RAR",
+    title: r.category ? `${r.category} in Dubai — R A R Properties` : "Properties in Dubai — R A R Properties",
     description: `${count} ${what} on our books: apartments, villas, offices and warehouses across Dubai, with prices, sizes and handover dates.`,
   };
 }

@@ -100,17 +100,34 @@ async function run() {
       await page.waitForTimeout(600);
     }
 
-    // A service card, opened
-    const serviceCard = page.locator("button[aria-label*=': ']:not([aria-hidden])").first();
-    if (await serviceCard.count()) {
-      await serviceCard.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(600);
-      await serviceCard.click({ force: true }).catch(() => {});
+    // An area's guide, opened (the scatter's photos only take clicks once spread, so scroll there)
+    const areas = await page.evaluate(() => {
+      const el = document.getElementById("areas");
+      if (!el) return null;
+      let top = 0;
+      for (let n = el; n; n = n.offsetParent) top += n.offsetTop;
+      return top;
+    });
+    if (areas !== null) {
+      await page.evaluate((top) => window.scrollTo({ top: top + 750, behavior: "instant" }), areas);
       await page.waitForTimeout(900);
-      await page.screenshot({ path: path.join(dir, "service-open.png") });
-      await page.keyboard.press("Escape");
-      await page.waitForTimeout(500);
+      const area = page.locator("#areas button[aria-haspopup='dialog']").first();
+      if (await area.count()) {
+        await area.click({ force: true }).catch(() => {});
+        await page.waitForTimeout(900);
+        await page.screenshot({ path: path.join(dir, "area-guide.png") });
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(500);
+      }
     }
+
+    // A service's page, from the first card
+    const service = await firstHref(page, "a[href^='/services/']");
+    if (service) {
+      await page.goto(`${BASE}${service}`, { waitUntil: "load" });
+      await settle(page, 1200);
+      await scrollShots(page, dir, "service");
+    } else note("  no service link found on /");
 
     // Listings, a filtered view, and the first property
     await page.goto(`${BASE}/properties`, { waitUntil: "load" });

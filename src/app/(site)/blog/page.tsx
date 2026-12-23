@@ -11,8 +11,8 @@ import { CONTENT, HEADING_PAGE, LABEL } from "@/lib/design";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Journal — RAR Properties",
-  description: "Practical notes on viewing, buying off-plan and renting in Dubai, from the RAR Properties team.",
+  title: "Journal — R A R Properties",
+  description: "Practical notes on viewing, buying off-plan and renting in Dubai, from the R A R Properties team.",
   alternates: { canonical: "/blog" },
 };
 

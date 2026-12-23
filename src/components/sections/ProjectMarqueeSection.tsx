@@ -132,7 +132,12 @@ function FeedbackRail({ reviews }: { reviews: Review[] }) {
 
 /* ----------------------------------- section ------------------------------------------------- */
 
-export function ProjectMarqueeSection({ className }: { className?: string }) {
+/**
+ * `standalone`: an ordinary section in the flow, with no arrival over the hero and no pin or takeover.
+ * Used since 2026-12-22, when the client's new page order (email of 2026-12-21, §10) moved the
+ * testimonials from straight after the hero to after the areas.
+ */
+export function ProjectMarqueeSection({ className, standalone = false }: { className?: string; standalone?: boolean }) {
   const { work } = useSiteContent();
 
   // ---- Pin + takeover by the next section ------------------------------------------------------
@@ -189,10 +194,10 @@ export function ProjectMarqueeSection({ className }: { className?: string }) {
       ref={sectionRef}
       id="work"
       aria-label={work.heading}
-      className={`sticky flex w-full items-center justify-center overflow-hidden bg-black py-20 tablet:py-24 desktop:min-h-dvh ${className ?? ""}`}
-      style={{ top: pinTop, y: riseY, clipPath: sideClip }}
+      className={`${standalone ? "relative" : "sticky"} flex w-full items-center justify-center overflow-hidden bg-black py-20 tablet:py-24 desktop:min-h-dvh ${className ?? ""}`}
+      style={standalone ? undefined : { top: pinTop, y: riseY, clipPath: sideClip }}
     >
-      <motion.div className="flex w-full flex-col items-center justify-center" style={{ opacity: contentOpacity, scale: contentScale }}>
+      <motion.div className="flex w-full flex-col items-center justify-center" style={standalone ? undefined : { opacity: contentOpacity, scale: contentScale }}>
         {/* Header: eyebrow and heading on the left, the counting figure at the far end from 1200px. */}
         <div className="mb-12 flex w-full max-w-[1600px] flex-col items-start gap-4 px-5 text-left tablet:px-10 desktop:mb-20 desktop:gap-2">
           <p className={LABEL} style={{ color: "var(--color-gold)" }}>

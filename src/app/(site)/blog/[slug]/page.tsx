@@ -14,9 +14,9 @@ type Params = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const post = findPost(slug);
-  if (!post) return { title: "Journal — RAR" };
+  if (!post) return { title: "Journal — R A R Properties" };
   return {
-    title: `${post.title} — RAR Properties`,
+    title: `${post.title} — R A R Properties`,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {

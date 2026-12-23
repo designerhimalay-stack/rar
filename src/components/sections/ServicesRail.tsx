@@ -2,17 +2,16 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
+import Link from "next/link";
+import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SECTION_FIVE_VIDEO } from "@/lib/content";
 import { useSiteContent } from "@/lib/cms/context";
-import type { ServiceItem as AgencyService } from "@/lib/cms/schema";
-import { CONTENT, HEADING_SECTION, LABEL, railInset } from "@/lib/design";
+import { serviceHref, type ServiceItem as AgencyService } from "@/lib/cms/schema";
+import { CONTENT, LABEL, railInset } from "@/lib/design";
 import { SectionVideo } from "@/components/sections/SectionVideo";
-import { ServiceModal } from "@/components/sections/ServiceModal";
 import { TextReveal } from "@/components/motion/TextReveal";
-import { BrandSymbol } from "@/components/ui/BrandMark";
 
 /* ------------------------------------------------------------------------------------------------
  * ServicesRail: the fifth section's content.
@@ -29,9 +28,11 @@ import { BrandSymbol } from "@/components/ui/BrandMark";
  *   while a card has focus or is open, and when the section is off screen; it eases back in after.
  * - Arrows: the large arrow on the right (and a quieter one on the left) moves exactly one card,
  *   pausing the drift for a few seconds so the card can be read.
- * - Cards follow the client's reference: translucent black, the logo top-left, the title as a white
- *   word over gold ones, a gold rule, the description, "View details →", and the service photo
- *   blurred into the lower right. No index number, no category label.
+ * - Cards follow the client's reference: translucent black, the title as a white word over gold
+ *   ones, a gold rule, the description, "View details →", and the service photo blurred into the
+ *   lower right. No index number, no category label. Since the email of 2026-12-21 (§5): no logo,
+ *   the titles and descriptions considerably larger, and a card opens the service's own page
+ *   (/services/<slug>) with its introduction and steps, rather than a pop-up.
  *
  * Below 810px the row is a native swipe that also advances by itself every PHONE_STEP ms (pausing
  * after a touch), with the same arrow on the right.
@@ -53,8 +54,8 @@ const PHONE_HOLD = 9000;
 /** The site's card deal (CategoryShowcase). */
 const ENTER = { duration: 1.4, ease: [0.16, 1, 0.3, 1] as const, stagger: 0.14, holdEdgeOnUntil: 0.45, headerLead: 0.3 };
 const PERSPECTIVE = 1200;
-const CARD_W = 320;
-const CARD_H = 440;
+const CARD_W = 340;
+const CARD_H = 460;
 const GAP = 16;
 const STEP = CARD_W + GAP;
 /** The arrows' centre: 150px below the top of a card (the cards are centred in the row). */
@@ -103,12 +104,13 @@ interface CardProps {
   /** Where the flight starts, px to the right of the slot. */
   fromX: number;
   phone: boolean;
-  onOpen: (service: AgencyService) => void;
   onFocus?: () => void;
 }
 
-function ServiceCard({ service, index, clone, dealt, fromX, phone, onOpen, onFocus }: CardProps) {
-  const { services, brand } = useSiteContent();
+const MotionLink = motion.create(Link);
+
+function ServiceCard({ service, index, clone, dealt, fromX, phone, onFocus }: CardProps) {
+  const { services } = useSiteContent();
   const reduceMotion = useReducedMotion();
   const [white, gold] = splitTitle(service.title);
   const delay = phone ? 0.05 : ENTER.headerLead + Math.min(index, 10) * ENTER.stagger;
@@ -127,15 +129,14 @@ function ServiceCard({ service, index, clone, dealt, fromX, phone, onOpen, onFoc
   };
 
   return (
-    <motion.button
-      type="button"
-      onClick={() => onOpen(service)}
+    <MotionLink
+      href={serviceHref(service)}
       onFocus={onFocus}
       aria-hidden={clone || undefined}
       tabIndex={clone ? -1 : undefined}
       aria-label={clone ? undefined : `${service.title}: ${services.cta}`}
-      className="group relative flex shrink-0 cursor-pointer flex-col overflow-hidden border border-white/10 bg-black/60 p-7 text-left text-white outline-none backdrop-blur-md transition-colors duration-300 hover:border-[color:var(--color-gold)] focus-visible:border-[color:var(--color-gold)]"
-      style={{ width: phone ? "100%" : CARD_W, height: phone ? 440 : CARD_H, transformStyle: "preserve-3d", transformOrigin: "center", willChange: "transform" }}
+      className="group relative flex shrink-0 cursor-pointer flex-col overflow-hidden border border-white/10 bg-black/60 p-7 text-left text-white outline-none backdrop-blur-md transition-colors duration-300 hover:border-[color:var(--color-gold)] focus-visible:border-[color:var(--color-gold)] tablet:p-8"
+      style={{ width: phone ? "100%" : CARD_W, height: phone ? 460 : CARD_H, transformStyle: "preserve-3d", transformOrigin: "center", willChange: "transform" }}
       initial={from}
       animate={phone ? undefined : dealt ? to : from}
       whileInView={phone ? to : undefined}
@@ -151,35 +152,36 @@ function ServiceCard({ service, index, clone, dealt, fromX, phone, onOpen, onFoc
         <Image src={service.image} alt="" fill sizes="280px" className="scale-110 object-cover opacity-55 blur-[3px] transition-[opacity,filter] duration-700 group-hover:opacity-75 group-hover:blur-[1.5px]" />
       </span>
 
-      <BrandSymbol mark={brand.mark} className="relative" />
-
-      <span className="relative mt-auto flex flex-col">
-        <h3 className="font-display text-[27px] font-normal uppercase leading-[1.08] tracking-[0.1em] tablet:text-[29px]">
+      <span className="relative flex flex-1 flex-col">
+        <h3 className="font-display text-[32px] font-normal uppercase leading-[1.04] tracking-[0.04em] tablet:text-[36px]">
           {white && <span className="block text-white">{white}</span>}
           <span className="block bg-clip-text text-transparent" style={{ backgroundImage: GOLD_TEXT }}>{gold}</span>
         </h3>
         <span className="mt-5 block h-px w-24" style={{ background: "linear-gradient(90deg, var(--color-gold) 0%, rgba(201,169,98,0) 100%)" }} />
-        <span className="mt-5 line-clamp-4 font-inter text-[14px] font-normal leading-[21px] text-white/75">{service.description}</span>
-        <span className={cn(LABEL, "mt-7 flex items-center gap-3 tracking-[0.16em]")} style={{ color: GOLD }}>
+        <span className="mt-5 line-clamp-6 font-inter text-[16px] font-normal leading-[25px] text-white/85">{service.description}</span>
+        <span className={cn(LABEL, "mt-auto flex items-center gap-3 pt-6 text-[12px] tracking-[0.16em]")} style={{ color: GOLD }}>
           {services.cta}
           <span className="transition-transform duration-300 group-hover:translate-x-1.5"><Arrow /></span>
         </span>
       </span>
-    </motion.button>
+    </MotionLink>
   );
 }
 
 /* ----------------------------------- header + chrome ----------------------------------------- */
 
+const SERVICES_HEADING = "font-display text-[38px] font-normal uppercase leading-[1.04] tracking-[-0.02em] tablet:text-[56px] desktop:text-[length:clamp(52px,4.6vw,72px)]";
+
 function Header({ show, className }: { show: boolean; className?: string }) {
   const { services } = useSiteContent();
   return (
-    <div className={cn("flex max-w-[620px] flex-col gap-4", className)}>
-      <motion.p className={LABEL} style={{ color: GOLD }} initial={{ opacity: 0 }} animate={show ? { opacity: 1 } : undefined} transition={{ duration: 0.8, ease: EASE }}>
+    <div className={cn("flex max-w-[1000px] flex-col gap-4", className)}>
+      <motion.p className={cn(LABEL, "text-[13px] leading-[16px] tracking-[0.14em]")} style={{ color: GOLD }} initial={{ opacity: 0 }} animate={show ? { opacity: 1 } : undefined} transition={{ duration: 0.8, ease: EASE }}>
         {services.eyebrow}
       </motion.p>
-      {/* The invisible copy holds the heading's exact space, so the reveal mounting never moves the rail. */}
-      <div className={`relative text-white ${HEADING_SECTION}`}>
+      {/* The invisible copy holds the heading's exact space, so the reveal mounting never moves the rail.
+          Considerably larger than the other panels' headings since the email of 2026-12-21 (§5). */}
+      <div className={`relative text-white ${SERVICES_HEADING}`}>
         <h2 className="invisible" aria-hidden="true">{services.heading}</h2>
         {show && <TextReveal as="h2" className="absolute inset-0" text={services.heading} preset="hero-heading" startOnMount />}
       </div>
@@ -222,8 +224,6 @@ export function ServicesRail() {
 
   const [dealt, setDealt] = useState(false);
   const [released, setReleased] = useState(false);
-  const [active, setActive] = useState<AgencyService | null>(null);
-  const closeModal = () => setActive(null);
   useEffect(() => {
     if (!ready) return;
     const solo = isPhone ? 0 : VIDEO_SOLO;
@@ -261,16 +261,16 @@ export function ServicesRail() {
   const hovering = useRef(false);
   const focused = useRef(false);
   const x = useMotionValue(0);
-  const live = useRef({ released, onScreen, active: !!active, reduceMotion: !!reduceMotion, setWidth });
+  const live = useRef({ released, onScreen, reduceMotion: !!reduceMotion, setWidth });
   useEffect(() => {
-    live.current = { released, onScreen, active: !!active, reduceMotion: !!reduceMotion, setWidth };
+    live.current = { released, onScreen, reduceMotion: !!reduceMotion, setWidth };
   });
   useAnimationFrame((_, delta) => {
     const s = live.current;
     if (!s.setWidth) return;
     const dt = Math.min(delta, 64) / 1000;
     if (holdLeft.current > 0) holdLeft.current -= dt;
-    const drifting = s.released && s.onScreen && !s.active && !s.reduceMotion && !hovering.current && !focused.current && holdLeft.current <= 0;
+    const drifting = s.released && s.onScreen && !s.reduceMotion && !hovering.current && !focused.current && holdLeft.current <= 0;
     speed.current += ((drifting ? DRIFT : 0) - speed.current) * (1 - Math.exp(-dt * 2.5));
     if (speed.current < 0.01 && !drifting) speed.current = 0;
     pos.current += speed.current * dt;
@@ -324,19 +324,17 @@ export function ServicesRail() {
     el.scrollTo({ left: to, behavior: reduceMotion ? "auto" : "smooth" });
   };
   useEffect(() => {
-    if (!isPhone || !ready || reduceMotion || active || !onScreen) return;
+    if (!isPhone || !ready || reduceMotion || !onScreen) return;
     const id = window.setInterval(() => {
       if (Date.now() >= phoneHold.current) advancePhone(1);
     }, PHONE_STEP);
     return () => window.clearInterval(id);
     // advancePhone only reads refs
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPhone, ready, reduceMotion, active, onScreen]);
+  }, [isPhone, ready, reduceMotion, onScreen]);
   const holdPhone = () => {
     phoneHold.current = Date.now() + PHONE_HOLD;
   };
-
-  const modal = <AnimatePresence>{active && <ServiceModal key={active.title} service={active} onClose={closeModal} />}</AnimatePresence>;
 
   if (isPhone) {
     return (
@@ -357,7 +355,7 @@ export function ServicesRail() {
           >
             {items.map((service, i) => (
               <div key={i} className="shrink-0 snap-start" style={{ width: "76vw" }}>
-                <ServiceCard service={service} index={i} dealt fromX={Math.min(160, stageWidth * 0.4)} phone onOpen={setActive} />
+                <ServiceCard service={service} index={i} dealt fromX={Math.min(160, stageWidth * 0.4)} phone />
               </div>
             ))}
           </div>
@@ -377,7 +375,6 @@ export function ServicesRail() {
           </div>
           <motion.p className={cn(LABEL, "shrink-0 text-white/70")}><motion.span>{phoneCounter}</motion.span></motion.p>
         </div>
-        {modal}
       </div>
     );
   }
@@ -423,7 +420,6 @@ export function ServicesRail() {
                   dealt={dealt}
                   fromX={stageWidth}
                   phone={false}
-                  onOpen={setActive}
                   onFocus={copy === 0 ? () => revealCard(i) : undefined}
                 />
               )),
@@ -450,7 +446,6 @@ export function ServicesRail() {
           </p>
         </motion.div>
       </div>
-      {modal}
     </div>
   );
 }

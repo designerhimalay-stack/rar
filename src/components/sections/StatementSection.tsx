@@ -32,11 +32,14 @@ import { LABEL } from "@/lib/design";
  * - thin line: 0.66% (4px at a 609px box), 48.53% along the top edge, 21px outside the band; it
  *   passes behind the top of the head and comes out beside the face down to the shoulder.
  *
- * Size: the reference is a zoomed screenshot, so the section is not scaled up to the screen. From
- * 1200px the composition is at most 1160 x 643 px (the reference's shape, just above its own pixel
- * size) and never taller than the screen less the navigation bar and some air; the portrait fills
- * its left 54.9%. If the writing needs more height the box grows and the portrait shows a little
- * more of the suit below the cut; head and stripes stay put. Below 1200px the art stacks above the
+ * Size: the reference is a zoomed screenshot, so the art is not scaled up to the screen. From 1200px
+ * the art box is at most 637 x 643 px and never taller than the screen less the navigation bar and
+ * some air. Until 2026-12-22 the whole composition was capped at 1160px and centred, which left an
+ * empty band on the right of a wide screen; the client asked for the writing to move into it (email
+ * of 2026-12-21, §4), so the writing now takes all the width after the art, set larger, and the
+ * eyebrow and the second link are gone from the content. If the writing needs more height the box
+ * grows and the portrait shows a little more of the suit below the cut; head and stripes stay put.
+ * Below 1200px the art stacks above the
  * writing, centred on the figure, at most 440px wide, and fades into the black where the writing
  * begins.
  *
@@ -88,12 +91,18 @@ export function StatementSection() {
     // from 810px), leaving 8px under the names' row, so the stripes start right below the ribbon
     // rather than after a dark gap. Only when the ribbon is there, so it never overlaps anything else.
     <section ref={sectionRef} id="about" aria-label={statement.eyebrow || "Our story"} className="relative w-full overflow-clip bg-black text-white [[data-partners-ribbon]+&]:-mt-8 tablet:[[data-partners-ribbon]+&]:-mt-12">
-      {/* From 1200px: the reference's 1099:609 shape, at most 1160px wide and never taller than the
-          screen less 150px (the 82px navigation bar and some air above and below). */}
-      <div className="grid grid-cols-1 desktop:mx-auto desktop:aspect-[1099/609] desktop:w-[min(100%,1160px,calc((100svh-150px)*1.8046))] desktop:grid-cols-[54.9fr_45.1fr]">
-        {/* The art. Stacked: in flow, centred on the figure. From 1200px: fills the left column. */}
+      {/* From 1200px (reworked on 2026-12-22, client's email of 2026-12-21, §4: "move the green-marked
+          elements to the corner so there is no empty space"): the section spans the page (up to
+          1600px). The art keeps its size, at most 643px tall and never taller than the screen less
+          150px, after a margin (--lead) that leaves room for the shoulder the portrait reaches past
+          its box; the writing takes the whole rest of the width, out to the right margin. */}
+      <div
+        className="grid grid-cols-1 desktop:mx-auto desktop:min-h-[var(--art-h)] desktop:w-full desktop:max-w-[1600px] desktop:grid-cols-[calc(var(--lead)+var(--art-w))_minmax(0,1fr)]"
+        style={{ "--art-h": "min(643px, calc(100svh - 150px))", "--art-w": "calc(var(--art-h) * 603 / 609)", "--lead": "clamp(48px, 8vw, 150px)" } as React.CSSProperties}
+      >
+        {/* The art. Stacked: in flow, centred on the figure. From 1200px: the left column, after --lead. */}
         <div className="pointer-events-none relative w-full overflow-hidden desktop:overflow-visible">
-          <div className="relative left-1/2 aspect-[603/609] w-[min(100%,440px)] -translate-x-[41.8%] desktop:absolute desktop:left-0 desktop:top-0 desktop:w-full desktop:translate-x-0">
+          <div className="relative left-1/2 aspect-[603/609] w-[min(100%,440px)] -translate-x-[41.8%] desktop:absolute desktop:left-[var(--lead)] desktop:top-0 desktop:w-[var(--art-w)] desktop:translate-x-0">
             <motion.div
               aria-hidden="true"
               className="absolute inset-0"
@@ -131,7 +140,7 @@ export function StatementSection() {
 
         {/* The writing */}
         {/* Stacked: a centred block under the centred figure. From 1200px: the right column. */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[600px] flex-col px-5 pb-16 pt-4 tablet:px-10 tablet:pb-20 tablet:pt-6 desktop:mx-0 desktop:max-w-none desktop:justify-center desktop:py-12 desktop:pl-6 desktop:pr-10">
+        <div className="relative z-10 mx-auto flex w-full max-w-[600px] flex-col px-5 pb-16 pt-4 tablet:px-10 tablet:pb-20 tablet:pt-6 desktop:mx-0 desktop:max-w-none desktop:justify-center desktop:py-14 desktop:pl-[clamp(24px,3vw,56px)] desktop:pr-[clamp(40px,5vw,96px)]">
           {statement.eyebrow && (
             <motion.p className={LABEL} style={{ color: "var(--color-gold)" }} {...rise(0.25)}>
               {statement.eyebrow}
@@ -139,7 +148,7 @@ export function StatementSection() {
           )}
 
           <motion.h2
-            className="mt-3 max-w-[520px] text-balance font-display text-[30px] font-normal leading-[1.1] tracking-[-0.035em] text-white tablet:mt-4 tablet:text-[38px] desktop:text-[clamp(32px,2.5vw,38px)]"
+            className={`max-w-[520px] text-balance font-display text-[30px] font-normal leading-[1.08] tracking-[-0.035em] text-white tablet:text-[38px] desktop:max-w-[760px] desktop:text-[clamp(40px,3.4vw,56px)] ${statement.eyebrow ? "mt-3 tablet:mt-4" : ""}`}
             {...rise(0.3)}
           >
             {goldRuns(statement.title).map((run, i) =>
@@ -152,7 +161,7 @@ export function StatementSection() {
           </motion.h2>
 
           {statement.paragraph && (
-            <motion.p className="mt-5 max-w-[460px] text-pretty font-inter text-[15px] leading-[1.65] text-white/60" {...rise(0.38)}>
+            <motion.p className="mt-5 max-w-[460px] text-pretty font-inter text-[15px] leading-[1.65] text-white/60 desktop:mt-6 desktop:max-w-[680px] desktop:text-[17px] desktop:text-white/65" {...rise(0.38)}>
               {statement.paragraph}
             </motion.p>
           )}
@@ -182,7 +191,7 @@ export function StatementSection() {
 
           {statement.stats.length > 0 && (
             <motion.dl
-              className="mt-8 grid w-full border tablet:mt-9 desktop:max-w-[460px]"
+              className="mt-8 grid w-full border tablet:mt-9 desktop:max-w-[680px]"
               style={{ gridTemplateColumns: `repeat(${statement.stats.length}, minmax(0, 1fr))`, borderColor: CARD_BORDER, background: CARD_BG }}
               {...rise(0.54)}
             >

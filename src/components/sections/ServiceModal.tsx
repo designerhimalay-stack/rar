@@ -24,8 +24,8 @@ const GOLD_LINE = "border-[color:rgba(201,169,98,0.28)]";
 /**
  * Service detail pop-up, restyled on 2026-12-19 to the client's "opened card" reference: a dark,
  * slightly see-through panel with the photo on top in a rounded frame, the title in gold, the
- * description, "What's included" as numbered rounded rows with gold ticks, the summary, and a fees
- * row with a gold Enquire button.
+ * description, "What's included" as numbered rounded rows with gold ticks, the summary, and a gold
+ * Enquire button (the fees row was removed on 2026-12-22 at the client's request).
  *
  * Rendered through a portal to <body> at z-50. Closes on the X, a backdrop click or Escape; focus
  * moves into the panel on open and back to the card on close. The panel scrolls on its own when it
@@ -128,11 +128,8 @@ export function ServiceModal({ service, onClose }: ServiceModalProps) {
 
         {detail.summary && <p className="px-2 font-inter text-[13px] leading-[19px] text-white/55">{detail.summary}</p>}
 
-        <div className={cn("flex items-center gap-4 rounded-[16px] border bg-white/[0.04] p-4 tablet:p-5", GOLD_LINE)}>
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <p className={cn(LABEL, "tracking-[0.18em] text-white/55")}>Fees</p>
-            <p className="font-inter text-[15px] font-semibold leading-[20px] text-white">{detail.price || "On request"}</p>
-          </div>
+        {/* no fees row: the client asked for nothing after "Enquire" (email of 2026-12-21, §5) */}
+        <div className="flex justify-end px-2 pb-1">
           <button
             type="button"
             onClick={() => {

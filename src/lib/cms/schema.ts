@@ -6,10 +6,13 @@
 export const CATEGORIES = ["Residential", "Commercial", "Warehouse", "Villas"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-/** The client's list (feedback 1.8), then the commercial types the categories need. */
+/**
+ * The client's list (feedback 1.8), then the commercial types the categories need, then the types
+ * the "Spaces for every purpose" tiles name (email of 2026-12-21, §8).
+ */
 export const PROPERTY_TYPES = [
-  "Apartment", "Villa", "Townhouse", "Penthouse", "Duplex", "Hotel Apartment", "Residential Building", "Residential Floor", "Residential Land", "Bungalow", "Compound",
-  "Office", "Retail", "Warehouse", "Plot", "Other",
+  "Studio", "Apartment", "Villa", "Townhouse", "Penthouse", "Duplex", "Hotel Apartment", "Holiday Home", "Residential Building", "Residential Floor", "Residential Land", "Bungalow", "Compound",
+  "Office", "Retail", "Showroom", "Warehouse", "Staff Accommodation", "Plot", "Other",
 ] as const;
 export type PropertyType = (typeof PROPERTY_TYPES)[number];
 
@@ -98,7 +101,31 @@ export interface Review {
   rating: number;
 }
 
-/** One community in the Areas and Communities section; a click lists its properties. */
+/** The short area guide in an area's pop-up (email of 2026-12-21, §7). An empty line is left out. */
+export interface AreaGuide {
+  lifestyle: string;
+  community: string;
+  closeBy: string;
+  gettingAround: string;
+  leisure: string;
+  bestFor: string;
+  worthKnowing: string;
+}
+
+/** The guide's lines in order, with the heading each is shown under. */
+export const AREA_GUIDE_FIELDS: { key: keyof AreaGuide; label: string }[] = [
+  { key: "lifestyle", label: "Lifestyle" },
+  { key: "community", label: "Community" },
+  { key: "closeBy", label: "Close by" },
+  { key: "gettingAround", label: "Getting around" },
+  { key: "leisure", label: "Leisure" },
+  { key: "bestFor", label: "Best suited for" },
+  { key: "worthKnowing", label: "Worth knowing" },
+];
+
+export const emptyAreaGuide = (): AreaGuide => ({ lifestyle: "", community: "", closeBy: "", gettingAround: "", leisure: "", bestFor: "", worthKnowing: "" });
+
+/** One community in the Areas and Communities section; a click opens its guide, which links to its properties. */
 export interface Area {
   name: string;
   image: string;
@@ -106,7 +133,21 @@ export interface Area {
   match: string;
   /** For a photo whose licence asks for a credit (e.g. CC BY): shown, linked, under the section. */
   credit?: { text: string; href: string };
+  guide?: AreaGuide;
 }
+
+/** One tile in "Spaces for every purpose": a kind of property, opening the listings filtered to it. */
+export interface SpaceTile {
+  /** "Residential" or "Commercial & Industrial": tiles are grouped under these, in order of first use. */
+  group: string;
+  label: string;
+  image: string;
+  /** The listings filter the tile applies. */
+  type: PropertyType;
+}
+
+/** The listings page filtered to one kind of property. */
+export const typeHref = (type: string) => `/properties?type=${encodeURIComponent(type)}`;
 
 /** The trust row under the hero's introduction. */
 export interface TrustItem {
@@ -123,6 +164,8 @@ export interface Partner {
 }
 
 export interface ServiceItem {
+  /** Its page is /services/<slug>; made from the title when empty. */
+  slug?: string;
   category: string;
   title: string;
   description: string;
@@ -131,12 +174,19 @@ export interface ServiceItem {
     title: string;
     hours: string;
     location: string;
+    /** The introduction at the top of the service's page. */
     description: string;
+    /** "What's included": the steps within the service, in order. */
     bullets: string[];
     summary: string;
+    /** No longer shown (the client asked for the fees wording to go, 2026-12-21); kept for old documents. */
     price: string;
   };
 }
+
+/** The address of a service's own page. */
+export const serviceSlug = (s: Pick<ServiceItem, "slug" | "title">) => s.slug || slugify(s.title);
+export const serviceHref = (s: Pick<ServiceItem, "slug" | "title">) => `/services/${serviceSlug(s)}`;
 
 export interface BookingSettings {
   /** "HH:MM" in the property's zone. */
@@ -158,11 +208,18 @@ export interface SiteContent {
    */
   brand: { logo: string | null; mark: string | null };
   hero: {
-    /** The row of trust indicators under the introduction. */
+    /** The row of trust indicators along the bottom of the hero. */
     trust: TrustItem[];
+    /** The small line above the headline ("Dubai Luxury Real Estate"); empty hides it. */
+    eyebrow: string;
     headline: [string, string];
+    /** The line under the headline ("Curating Dubai's Finest Living & Investments"); empty hides it. */
+    subtitle: string;
+    /** No longer shown (the client asked for "Based in Dubai // RAR Properties" to go, 2026-12-21). */
     labels: [string, string];
     paragraph: string;
+    /** The property search under the introduction. */
+    search: { enabled: boolean; button: string };
     link: Link;
     cta: Link;
     mainImage: string;
@@ -188,6 +245,8 @@ export interface SiteContent {
     enquiry: { title: string; text: string; cta: string };
     /** The link beside the tabs; "{count}" and "{category}" are replaced. */
     viewAll: string;
+    /** The kinds of property, as tiles under the heading (email of 2026-12-21, §8). */
+    tiles: SpaceTile[];
   };
   /** The page that lists every property, at /properties. */
   listings: {
@@ -349,6 +408,7 @@ export function mediaReferences(c: SiteContent, src: string): string[] {
   hit("Logo mark", c.brand?.mark);
   hit("Profile portrait", c.statement.image);
   c.areas?.items.forEach((a) => hit(`Area: ${a.name}`, a.image));
+  c.categories.tiles?.forEach((t) => hit(`Space tile: ${t.label}`, t.image));
   c.properties.forEach((p) => hit(`Property permit QR: ${p.name}`, p.permitQr));
   c.work.images.forEach((p, i) => hit(`Work band image ${i + 1}`, p.src));
   hit("Hot deals photo", c.deals.photoOverride);

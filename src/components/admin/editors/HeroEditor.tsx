@@ -1,7 +1,7 @@
 "use client";
 
 import type { EditorProps } from "@/components/admin/AdminApp";
-import { Card, Field, ListEditor, Select, TextArea, TextInput } from "@/components/admin/ui";
+import { Card, Field, ListEditor, Select, TextArea, TextInput, Toggle } from "@/components/admin/ui";
 import { ImageSlot } from "@/components/admin/MediaPicker";
 import type { TrustItem } from "@/lib/cms/schema";
 
@@ -18,18 +18,22 @@ export function HeroEditor({ content, update, setMedia }: EditorProps) {
   const set = (patch: Partial<typeof h>) => update((c) => ({ ...c, hero: { ...c.hero, ...patch } }));
   return (
     <>
-      <Card title="Words" hint="The headline is two lines; the labels sit to its right.">
+      <Card title="Words" hint="From the top: the small gold line, the headline (a second line is optional), the line under it, then the introduction. An empty field is left out.">
+        <Field label="Line above the headline"><TextInput value={h.eyebrow} onChange={(v) => set({ eyebrow: v })} placeholder="Dubai Luxury Real Estate" /></Field>
         <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
           <Field label="Headline, line 1"><TextInput value={h.headline[0]} onChange={(v) => set({ headline: [v, h.headline[1]] })} /></Field>
-          <Field label="Headline, line 2"><TextInput value={h.headline[1]} onChange={(v) => set({ headline: [h.headline[0], v] })} /></Field>
-          <Field label="Label 1"><TextInput value={h.labels[0]} onChange={(v) => set({ labels: [v, h.labels[1]] })} /></Field>
-          <Field label="Label 2"><TextInput value={h.labels[1]} onChange={(v) => set({ labels: [h.labels[0], v] })} /></Field>
+          <Field label="Headline, line 2 (optional)"><TextInput value={h.headline[1]} onChange={(v) => set({ headline: [h.headline[0], v] })} /></Field>
         </div>
+        <Field label="Line under the headline"><TextInput value={h.subtitle} onChange={(v) => set({ subtitle: v })} placeholder="Curating Dubai’s Finest Living & Investments" /></Field>
         <Field label="Introduction"><TextArea value={h.paragraph} onChange={(v) => set({ paragraph: v })} /></Field>
         <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2">
-          <Field label="First link" hint="Opens the property listings."><TextInput value={h.link.label} onChange={(v) => set({ link: { ...h.link, label: v } })} /></Field>
-          <Field label="Gold link (to the booking card)"><TextInput value={h.cta.label} onChange={(v) => set({ cta: { ...h.cta, label: v } })} /></Field>
+          <Field label="Gold button" hint="Opens the property listings."><TextInput value={h.link.label} onChange={(v) => set({ link: { ...h.link, label: v } })} /></Field>
+          <Field label="Glass button" hint="Opens the booking card."><TextInput value={h.cta.label} onChange={(v) => set({ cta: { ...h.cta, label: v } })} /></Field>
         </div>
+      </Card>
+      <Card title="Property search" hint="Buy or rent, a property type and an area, under the introduction. The types are the ones in “Spaces for every purpose”, the areas those in “Areas and communities”.">
+        <Toggle checked={h.search.enabled} onChange={(enabled) => set({ search: { ...h.search, enabled } })} label="Show the search" />
+        <Field label="Button"><TextInput value={h.search.button} onChange={(button) => set({ search: { ...h.search, button } })} placeholder="Search" /></Field>
       </Card>
       <Card title="Trust row" hint="The short promises in a row under the introduction, each with a gold icon. Five fit on one line on a wide screen.">
         <ListEditor

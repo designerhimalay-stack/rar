@@ -4,6 +4,7 @@ import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type React
 import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { layoutTop } from "@/lib/motion";
+import { registerSnapZone } from "@/components/LenisProvider";
 import { CONTENT, PAD_TOP } from "@/lib/design";
 
 /* ------------------------------------------------------------------------------------------------
@@ -150,6 +151,16 @@ export function SteppedPanelSection({
       window.removeEventListener("resize", measure);
     };
   }, [measured, pinTop]);
+  // The rise over the section before is a transition the page should never rest halfway through
+  // (client, 2026-12-21): LenisProvider carries a scroll that stops inside it on to its end.
+  useEffect(
+    () =>
+      registerSnapZone(() => {
+        const { top, vh } = layout.current;
+        return top > vh / 2 ? { start: top - vh, end: top } : null;
+      }),
+    [],
+  );
   const { scrollY } = useScroll();
   const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
   // 0 while the section's top is at or below the viewport bottom, 1 once it has reached the top.
