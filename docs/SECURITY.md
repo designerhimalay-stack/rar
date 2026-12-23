@@ -34,7 +34,10 @@ What is in place, what it is worth, and what to do before this site holds anythi
 - `/admin` and `/api` send `X-Robots-Tag: noindex, nofollow`, and `robots.txt` disallows both.
 
 ## Personal data
-- The enquiry drawer and the visit booking collect a name, an email, a phone number and a message. **Nothing is sent anywhere yet**: `sendEnquiry` and `bookVisit` in `src/lib/booking.ts` are stubs. Before wiring them to a backend, decide where that data is stored, for how long, and say so in the privacy line the drawer already shows.
+- The enquiry drawer and the visit booking collect a name, an email, a phone number and a message. They post to `/api/enquiry`, which hands them to a Google Apps Script that adds a row to a Google Sheet and emails the team (`docs/enquiries-setup.md`). Nothing is stored on this server.
+- `/api/enquiry` checks the `Origin`, caps the body at 16 KB, allows 6 submissions per address per 10 minutes (per server instance), drops submissions that fill the hidden honeypot field, and validates every field's type and length. Line breaks are removed from single-line fields before they reach an email header.
+- The script's URL and its shared secret (`ENQUIRY_WEBHOOK_URL`, `ENQUIRY_WEBHOOK_SECRET`) are server-only. The script refuses any request without the secret, and writes every value as text (a leading `=`, `+`, `-` or `@` is escaped) so nothing typed into the form can run as a spreadsheet formula. Emails are plain text.
+- The sheet holds personal data: share it only with the people who answer enquiries, and agree a retention period with the client.
 - The AI import calls OpenAI, Gemini or Claude **from the admin's browser** with a key that the admin pastes; the key is kept in that browser's local storage and never reaches our server. The sheet's contents go to whichever provider is chosen, so do not paste client data into a provider the agency has not approved.
 
 ## Still to do before production
@@ -42,4 +45,5 @@ What is in place, what it is worth, and what to do before this site holds anythi
 2. Put a real login or platform access control in front of `/admin`.
 3. Serve over https (the session cookie only sets `Secure` there).
 4. Back up `data/site.json` and `public/uploads/` together; they are the whole site's content.
-5. Decide the storage and retention for enquiries and bookings before wiring the stubs.
+5. Set `ENQUIRY_WEBHOOK_URL` and `ENQUIRY_WEBHOOK_SECRET`, and agree with the client how long enquiry rows are kept.
+6. Move the enquiry sheet and script from the developer's Google account to the client's (`docs/enquiries-setup.md`).

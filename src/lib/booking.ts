@@ -12,15 +12,32 @@ const DEFAULT_SETTINGS: BookingSettings = {
 };
 
 /**
- * Booking a visit (card 01 of the deals section).
+ * Booking a visit (card 01 of the deals section) and the enquiry drawer's submit.
  *
- * There is no backend yet. `bookVisit` stands in for the request that will go to an API route or a
- * scheduling service; the UI already handles its pending and failure states, so wiring it up is a
- * matter of replacing the body. `visitIcs` builds the calendar file the confirmation offers.
+ * Both post to /api/enquiry, which emails the team and adds a row to the Google Sheet (see
+ * src/lib/enquiries.ts and docs/enquiries-setup.md; wired on 2026-12-23). They resolve once the
+ * server confirms and throw otherwise, which the forms show as their failure line beside the phone
+ * and WhatsApp links. `visitIcs` builds the calendar file the booking confirmation offers.
  *
  * All dates handed in carry the property's wall-clock time in their local fields (see the note on
  * time in BookVisit.tsx); `slot` is "HH:MM" in that same zone.
  */
+
+/** Post a submission; throws with the server's reason when it is not accepted. */
+async function submit(body: Record<string, string>): Promise<void> {
+  const response = await fetch("/api/enquiry", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ ...body, page: location.pathname }),
+  });
+  if (!response.ok) {
+    const reply = (await response.json().catch(() => null)) as { error?: string } | null;
+    throw new Error(reply?.error ?? `HTTP ${response.status}`);
+  }
+}
+
+/** "2026-12-24" from a date's local fields (the property's wall clock, see above). */
+const localDay = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
 export interface VisitRequest {
   date: Date;
@@ -28,11 +45,28 @@ export interface VisitRequest {
   name: string;
   email: string;
   phone: string;
+  /** The property being visited, e.g. "Palm Villa, Palm Jumeirah". */
+  property?: string;
+  /** e.g. "GST (UTC+4)". */
+  timezone?: string;
+  /** The honeypot field's value (empty for people). */
+  website?: string;
 }
 
 export async function bookVisit(request: VisitRequest): Promise<void> {
-  void request;
-  await new Promise((resolve) => setTimeout(resolve, 600));
+  await submit({
+    kind: "visit",
+    name: request.name,
+    email: request.email,
+    phone: request.phone,
+    interest: "",
+    message: "",
+    subject: request.property ?? "",
+    visitDate: localDay(request.date),
+    visitTime: request.slot,
+    timezone: request.timezone ?? "",
+    website: request.website ?? "",
+  });
 }
 
 export interface EnquiryRequest {
@@ -44,12 +78,21 @@ export interface EnquiryRequest {
   message: string;
   /** What the visitor was looking at when they opened the drawer (a category, a service, "Price list"). */
   subject?: string;
+  /** The honeypot field's value (empty for people). */
+  website?: string;
 }
 
-/** The enquiry drawer's submit. Same stub as `bookVisit` until there is a backend. */
 export async function sendEnquiry(request: EnquiryRequest): Promise<void> {
-  void request;
-  await new Promise((resolve) => setTimeout(resolve, 600));
+  await submit({
+    kind: "enquiry",
+    name: request.name,
+    email: request.email,
+    phone: request.phone,
+    interest: request.interest,
+    message: request.message,
+    subject: request.subject ?? "",
+    website: request.website ?? "",
+  });
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");

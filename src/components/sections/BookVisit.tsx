@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DEALS, DEALS_VISIT } from "@/lib/content";
 import type { BookingSettings } from "@/lib/cms/schema";
 import { bookVisit, visitIcs } from "@/lib/booking";
+import { Honeypot } from "@/components/enquiry/Honeypot";
 import { ACCENT, Caption, LINE, MARK, MUTED, SURFACE_ACTIVE } from "@/components/sections/DealsPrimitives";
 
 /* ------------------------------------------------------------------------------------------------
@@ -32,7 +33,8 @@ import { ACCENT, Caption, LINE, MARK, MUTED, SURFACE_ACTIVE } from "@/components
  * zone. Dates are built on the client only (the page is statically prerendered, so the server has
  * no idea what "today" is): before hydration the strip renders seven empty cells of the same size.
  *
- * The booking itself is `bookVisit` in src/lib/booking.ts, a stub until there is a backend.
+ * The booking itself is `bookVisit` in src/lib/booking.ts, which posts to /api/enquiry: the team is
+ * emailed and the request added to the Google Sheet, with the property and the zone of the time.
  * ---------------------------------------------------------------------------------------------- */
 
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -351,14 +353,17 @@ interface DetailsProps {
   onChange: (d: Details) => void;
   onBack: () => void;
   onBooked: () => void;
+  /** The property being visited, sent with the request. */
+  property?: string;
 }
 
-function DetailsForm({ date, slot, details, onChange, onBack, onBooked }: DetailsProps) {
+function DetailsForm({ date, slot, details, onChange, onBack, onBooked, property }: DetailsProps) {
   const b = useBooking();
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const honeypot = useRef<HTMLInputElement>(null);
   const focusField = (key: Field) => formRef.current?.querySelector<HTMLInputElement>(`#visit-${key}`)?.focus({ preventScroll: true });
   useEffect(() => {
     formRef.current?.querySelector<HTMLInputElement>("#visit-name")?.focus({ preventScroll: true });
@@ -376,7 +381,7 @@ function DetailsForm({ date, slot, details, onChange, onBack, onBooked }: Detail
     setPending(true);
     setFailed(false);
     try {
-      await bookVisit({ date, slot, name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim() });
+      await bookVisit({ date, slot, name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim(), property, timezone: `${b.timezoneLabel} (${offsetLabel(b)})`, website: honeypot.current?.value ?? "" });
       onBooked();
     } catch {
       setFailed(true);
@@ -385,7 +390,8 @@ function DetailsForm({ date, slot, details, onChange, onBack, onBooked }: Detail
   };
 
   return (
-    <form ref={formRef} className="flex w-full flex-col gap-5" onSubmit={submit} noValidate>
+    <form ref={formRef} className="relative flex w-full flex-col gap-5" onSubmit={submit} noValidate>
+      <Honeypot inputRef={honeypot} />
       <div className="flex items-center justify-between gap-4">
         <BackButton onClick={onBack} />
         <p className={`${LABEL} text-white`}>{DEALS_VISIT.details.title}</p>
@@ -483,7 +489,7 @@ type View =
 
 const subscribeNoop = () => () => {};
 
-export function BookVisit({ settings = DEFAULT_BOOKING, visit }: { settings?: BookingSettings; visit?: { title: string; description: string } }) {
+export function BookVisit({ settings = DEFAULT_BOOKING, visit, property }: { settings?: BookingSettings; visit?: { title: string; description: string }; property?: string }) {
   // Client-only clock: the server snapshot is false, so the calendar hydrates as a placeholder and fills on mount.
   const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const [view, setView] = useState<View>({ name: "calendar" });
@@ -539,6 +545,7 @@ export function BookVisit({ settings = DEFAULT_BOOKING, visit }: { settings?: Bo
               onChange={setDetails}
               onBack={() => setView({ name: "calendar", date: view.date, slot: view.slot, touched: true })}
               onBooked={() => setView({ name: "booked", date: view.date, slot: view.slot })}
+              property={property}
             />
           </motion.div>
         )}

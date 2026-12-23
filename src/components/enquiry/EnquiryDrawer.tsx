@@ -8,6 +8,7 @@ import { ENQUIRY } from "@/lib/content";
 import type { EnquiryOpen } from "@/types/content";
 import { useSiteContent } from "@/lib/cms/context";
 import { sendEnquiry } from "@/lib/booking";
+import { Honeypot } from "@/components/enquiry/Honeypot";
 import { pauseScroll } from "@/components/LenisProvider";
 import { CloseIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons";
 
@@ -28,7 +29,8 @@ import { CloseIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/icons
  * - Escape, the close button and the backdrop close it; focus goes to the first field on open and
  *   back to the opener on close; page scrolling pauses while it is open.
  *
- * `sendEnquiry` in src/lib/booking.ts is a stub until there is a backend.
+ * `sendEnquiry` in src/lib/booking.ts posts to /api/enquiry, which emails the team and adds a row to
+ * the Google Sheet; a hidden honeypot field turns away form-filling bots.
  * ---------------------------------------------------------------------------------------------- */
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -66,6 +68,7 @@ export function EnquiryDrawer({ request, onClose }: { request: EnquiryOpen; onCl
   const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const honeypot = useRef<HTMLInputElement>(null);
 
   // Escape closes; focus moves in on open and back to the opener on close; the page stops scrolling.
   useEffect(() => {
@@ -93,7 +96,7 @@ export function EnquiryDrawer({ request, onClose }: { request: EnquiryOpen; onCl
     setPending(true);
     setFailed(false);
     try {
-      await sendEnquiry({ ...fields, name: fields.name.trim(), email: fields.email.trim(), phone: fields.phone.trim(), interest, subject });
+      await sendEnquiry({ ...fields, name: fields.name.trim(), email: fields.email.trim(), phone: fields.phone.trim(), interest, subject, website: honeypot.current?.value ?? "" });
       setSent(true);
     } catch {
       setFailed(true);
@@ -182,7 +185,8 @@ export function EnquiryDrawer({ request, onClose }: { request: EnquiryOpen; onCl
             <button type="button" onClick={onClose} className={cn(PRIMARY, "mt-2")}>{ENQUIRY.close}</button>
           </div>
         ) : (
-          <form className="flex flex-col gap-5 px-6 pb-8 tablet:px-8" onSubmit={submit} noValidate>
+          <form className="relative flex flex-col gap-5 px-6 pb-8 tablet:px-8" onSubmit={submit} noValidate>
+            <Honeypot inputRef={honeypot} />
             {field("name", ENQUIRY.fields.name, "text", "name")}
             {field("email", ENQUIRY.fields.email, "email", "email", "email")}
             {field("phone", ENQUIRY.fields.phone, "tel", "tel", "tel")}

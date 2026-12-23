@@ -93,7 +93,7 @@ export function DealsCards({ className }: { className?: string }) {
       </div>
     </Card>,
     <Card key="visit" className={cn(phoneCell)}>
-      <BookVisit settings={deals.booking} visit={deals.visit} />
+      <BookVisit settings={deals.booking} visit={deals.visit} property={property ? `${property.name}, ${property.community}` : undefined} />
     </Card>,
     ...(property
       ? [

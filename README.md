@@ -64,8 +64,12 @@ model whose API key is entered on that screen.
       photograph of a real person taken from a reference site and must not be published.
 - [ ] Replace the placeholder contact details, social handles and the figures in the ticker and the
       work band with real ones.
-- [ ] Connect the enquiry form and the visit booking. Both collect and validate input and then stop:
-      `sendEnquiry` and `bookVisit` do not deliver anywhere yet.
+- [ ] Set up enquiry delivery: the Google Sheet and Apps Script, then `ENQUIRY_WEBHOOK_URL` and
+      `ENQUIRY_WEBHOOK_SECRET` (`docs/enquiries-setup.md`). Without them a production server
+      refuses every enquiry and visit request.
+- [ ] Move the enquiry sheet and script to the **client's** Google account (set up on the
+      developer's account for now; steps in `docs/enquiries-setup.md`).
+- [ ] Run `node scripts/migrate-2026-12-21.ts` on the server's `data/site.json`.
 - [ ] Point the property photographs at real listings.
 - [ ] Confirm with the client that the logo taken from rarproperties.ae (`public/brand/`) is their
       current master; swap in an SVG or higher-resolution file if they have one (Admin → Footer & contact → Logo).
