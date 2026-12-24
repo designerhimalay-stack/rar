@@ -102,6 +102,19 @@ export function scrollToAnchor(target: string | HTMLElement) {
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    const nav = performance.getEntriesByType?.("navigation")?.[0] as PerformanceNavigationTiming | undefined;
+    const isReload = nav?.type === "reload";
+    const startAtTop = isReload || !window.location.hash;
+    if (isReload && window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    if (startAtTop) {
+      window.scrollTo(0, 0);
+    }
+
     const lenis = new Lenis({
       autoRaf: true,
       lerp: LERP,
@@ -116,6 +129,19 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
       },
     });
     instance = lenis;
+
+    let rafTop = 0;
+    if (startAtTop) {
+      lenis.scrollTo(0, { immediate: true, force: true });
+      rafTop = window.requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        lenis.scrollTo(0, { immediate: true, force: true });
+      });
+    }
+    const onBeforeUnload = () => {
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
 
     // Same-page anchors: resolve the target's true document position and glide there.
     const onClick = (event: MouseEvent) => {
@@ -187,6 +213,8 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     const offScroll = lenis.on("scroll", onScroll);
 
     return () => {
+      window.cancelAnimationFrame(rafTop);
+      window.removeEventListener("beforeunload", onBeforeUnload);
       document.removeEventListener("click", onClick);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);

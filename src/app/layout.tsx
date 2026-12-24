@@ -58,6 +58,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${interDisplay.variable} ${inter.variable} antialiased`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if('scrollRestoration' in history){history.scrollRestoration='manual';}var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||!location.hash){if(n&&n.type==='reload'&&location.hash){history.replaceState(null,'',location.pathname+location.search);}window.scrollTo(0,0);}`,
+          }}
+        />
+      </head>
       <body className="min-h-full">
         {children}
       </body>
