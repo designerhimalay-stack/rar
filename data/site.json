@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T15:05:56.615Z",
+  "updatedAt": "2026-12-24T07:28:19.200Z",
   "hero": {
     "headline": [
       "R A R PROPERTIES",
@@ -150,13 +150,13 @@
         "group": "Residential",
         "label": "Studios",
         "type": "Studio",
-        "image": "/images/gallery-studio-six.png"
+        "image": "/images/properties/boulevard-crescent-podium-downtown/01.jpg"
       },
       {
         "group": "Residential",
         "label": "Apartments / Flats",
         "type": "Apartment",
-        "image": "/images/hero-side-living.jpg"
+        "image": "/images/properties/the-sterling-west-business-bay/01.jpg"
       },
       {
         "group": "Residential",
@@ -180,13 +180,13 @@
         "group": "Residential",
         "label": "Holiday Homes / Short-Term Rentals",
         "type": "Holiday Home",
-        "image": "/images/deals-pool-terrace.jpg"
+        "image": "/images/properties/club-drive-emaar/01.jpg"
       },
       {
         "group": "Commercial & Industrial",
         "label": "Offices (Shell & Core, Fitted, Serviced)",
         "type": "Office",
-        "image": "/images/project-corporate-office.png"
+        "image": "/images/properties/10-office-szr-city-view/01.jpg"
       },
       {
         "group": "Commercial & Industrial",
@@ -223,7 +223,7 @@
   "deals": {
     "eyebrow": "Hot deals",
     "heading": "A premium property at an exceptional price.",
-    "propertyId": "p_palm-villa",
+    "propertyId": "p_szr-2br-furnished-2905",
     "photoOverride": null,
     "visit": {
       "title": "Book a private viewing.",
@@ -921,639 +921,3658 @@
       "archived": false,
       "addedAt": "2026-12-23T15:05:56.615Z",
       "source": "seed"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/01.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/02.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/03.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/04.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/05.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/06.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/07.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/08.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/09.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/10.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/11.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/12.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/13.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/14.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/15.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/16.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/17.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/01-office-1803-szr/18.jpg",
+      "alt": "Office 1803 - SZR - 2003 sqft — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/01.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/02.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/03.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/04.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/05.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/06.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/07.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/08.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/09.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/10.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/11.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/12.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/02-office-2104-szr/13.jpg",
+      "alt": "Office 2104 - SZR - 2003 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/01.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/02.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/03.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/04.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/05.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/06.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/07.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/08.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/09.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/10.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/11.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/12.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/13.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/14.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/15.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/03-office-1001-szr/16.jpg",
+      "alt": "Office 1001 - SZR - 2003 sqft — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/01.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/02.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/03.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/04.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/05.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/06.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/07.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/08.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/09.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/10.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/11.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/12.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/13.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/14.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/15.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/16.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/17.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/18.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/19.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 19",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/20.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 20",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/04-office-903-904-szr/21.jpg",
+      "alt": "Office 903-904 - SZR - 3326 sqft — photo 21",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/01.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/02.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/03.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/04.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/05.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/06.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/07.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/08.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/09.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/10.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/11.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/12.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/13.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/14.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/15.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/16.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/17.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/18.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/19.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 19",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/20.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 20",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/21.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 21",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/22.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 22",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/23.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 23",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/24.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 24",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/25.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 25",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/26.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 26",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/27.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 27",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/28.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 28",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/29.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 29",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/05-office-1903-1904-szr/30.jpg",
+      "alt": "Office 1903-1904 - SZR - 3984 sqft — photo 30",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/01.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/02.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/03.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/04.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/05.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/06.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/07.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/08.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/09.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/10.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/11.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/12.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/13.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/14.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/15.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/16.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/17.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/18.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/19.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 19",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/20.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 20",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/21.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 21",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/22.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 22",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/23.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 23",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/24.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 24",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/25.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 25",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/26.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 26",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/27.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 27",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/28.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 28",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/29.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 29",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/30.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 30",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/31.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 31",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/32.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 32",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/33.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 33",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/34.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 34",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/35.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 35",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/36.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 36",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/37.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 37",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/38.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 38",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/06-office-1703-1704-szr/39.jpg",
+      "alt": "Office 1703-1704 - SZR - 4006 sqft — photo 39",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/01.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/02.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/03.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/04.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/05.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/06.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/07.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/08.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/07-office-18th-floor-szr/09.jpg",
+      "alt": "Office 18th Floor - SZR - 1933 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/01.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/02.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/03.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/04.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/05.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/06.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/07.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/08.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/09.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/10.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/11.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/12.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/08-office-4th-floor-al-rigga/13.jpg",
+      "alt": "Office 4th Floor - Al Rigga - 3262 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/01.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/02.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/03.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/04.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/05.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/06.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/07.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/08.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/09.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/10.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/11.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/12.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/13.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/14.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/15.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/16.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/09-office-5th-floor-al-rigga/17.jpg",
+      "alt": "Office 5th Floor - Al Rigga - 5308 sqft — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/01.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/02.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/03.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/04.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/05.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/06.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/07.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/08.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/09.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/10.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/11.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/12.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/13.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/10-office-szr-city-view/14.jpg",
+      "alt": "Office - SZR City View - 3880 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/01.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/02.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/03.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/04.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/05.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/06.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/07.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/08.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/09.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/10.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/11.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/12.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/13.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/14.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/15.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/16.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/17.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/18.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/19.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 19",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/20.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 20",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/11-office-szr-satwa-view/21.jpg",
+      "alt": "Office - SZR Satwa View - 6840 sqft — photo 21",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/01.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/02.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/03.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/04.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/05.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/06.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/07.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/08.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/09.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/10.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/11.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/12.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/13.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/12-2br-unfurnished-4103-szr/14.jpg",
+      "alt": "2BR Unfurnished 4103 - SZR - 969 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/01.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/02.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/03.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/04.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/05.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/06.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/07.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/08.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/09.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/10.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/11.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/12.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/13.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/14.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/15.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/16.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/17.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/18.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/19.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 19",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/13-3br-unfurnished-4105-szr/20.jpg",
+      "alt": "3BR Unfurnished 4105 - SZR - 2336 sqft — photo 20",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/01.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/02.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/03.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/04.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/05.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/06.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/07.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/08.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/14-2br-furnished-2905-szr/09.jpg",
+      "alt": "2BR Furnished 2905 - SZR - 1141 sqft — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/01.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/02.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/03.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/04.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/05.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/06.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/07.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/08.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/09.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/10.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/11.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/12.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/13.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/14.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/15.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/16.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/17.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/18.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/19.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 19",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/20.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 20",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/21.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 21",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/22.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 22",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/23.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 23",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/24.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 24",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/25.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 25",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/26.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 26",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/27.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 27",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/28.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 28",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/29.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 29",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/30.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 30",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/31.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 31",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/32.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 32",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/33.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 33",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/34.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 34",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/35.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 35",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/36.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 36",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/37.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 37",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/38.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 38",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/39.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 39",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/40.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 40",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/41.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 41",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/aykon-city-tower-c-business-bay/42.jpg",
+      "alt": "Aykon City Tower C, Business Bay — photo 42",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/01.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/02.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/03.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/04.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/05.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/06.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/07.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/08.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/09.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/azizi-riviera-48-602/10.jpg",
+      "alt": "Azizi Riviera 48 602 Photos — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/01.jpg",
+      "alt": "Binghatti Heights — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/02.jpg",
+      "alt": "Binghatti Heights — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/03.jpg",
+      "alt": "Binghatti Heights — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/04.jpg",
+      "alt": "Binghatti Heights — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/05.jpg",
+      "alt": "Binghatti Heights — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/06.jpg",
+      "alt": "Binghatti Heights — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/07.jpg",
+      "alt": "Binghatti Heights — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/08.jpg",
+      "alt": "Binghatti Heights — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/binghatti-heights/09.jpg",
+      "alt": "Binghatti Heights — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/01.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/02.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/03.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/04.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/05.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/06.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/07.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/08.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/09.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/10.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/11.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/12.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/13.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/14.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/15.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/16.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/17.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/18.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/19.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 19",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/20.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 20",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/21.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 21",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/22.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 22",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/23.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 23",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/boulevard-crescent-podium-downtown/24.jpg",
+      "alt": "Boulevard Crescent Podium, Downtown — photo 24",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/01.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/02.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/03.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/04.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/05.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/06.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/07.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/08.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/club-drive-emaar/09.jpg",
+      "alt": "Club-Drive-Emaar-images — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/01.jpg",
+      "alt": "Elite Business Bay Residence — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/02.jpg",
+      "alt": "Elite Business Bay Residence — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/03.jpg",
+      "alt": "Elite Business Bay Residence — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/04.jpg",
+      "alt": "Elite Business Bay Residence — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/05.jpg",
+      "alt": "Elite Business Bay Residence — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/06.jpg",
+      "alt": "Elite Business Bay Residence — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/07.jpg",
+      "alt": "Elite Business Bay Residence — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/08.jpg",
+      "alt": "Elite Business Bay Residence — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/09.jpg",
+      "alt": "Elite Business Bay Residence — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/10.jpg",
+      "alt": "Elite Business Bay Residence — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/11.jpg",
+      "alt": "Elite Business Bay Residence — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/12.jpg",
+      "alt": "Elite Business Bay Residence — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/13.jpg",
+      "alt": "Elite Business Bay Residence — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/14.jpg",
+      "alt": "Elite Business Bay Residence — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/15.jpg",
+      "alt": "Elite Business Bay Residence — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/16.jpg",
+      "alt": "Elite Business Bay Residence — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/17.jpg",
+      "alt": "Elite Business Bay Residence — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/18.jpg",
+      "alt": "Elite Business Bay Residence — photo 18",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/19.jpg",
+      "alt": "Elite Business Bay Residence — photo 19",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/20.jpg",
+      "alt": "Elite Business Bay Residence — photo 20",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/21.jpg",
+      "alt": "Elite Business Bay Residence — photo 21",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/22.jpg",
+      "alt": "Elite Business Bay Residence — photo 22",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/23.jpg",
+      "alt": "Elite Business Bay Residence — photo 23",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/24.jpg",
+      "alt": "Elite Business Bay Residence — photo 24",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/25.jpg",
+      "alt": "Elite Business Bay Residence — photo 25",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/elite-business-bay-residence/26.jpg",
+      "alt": "Elite Business Bay Residence — photo 26",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/mama-shelter/01.jpg",
+      "alt": "Mama Shelter — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/mama-shelter/02.jpg",
+      "alt": "Mama Shelter — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/mama-shelter/03.jpg",
+      "alt": "Mama Shelter — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/mama-shelter/04.jpg",
+      "alt": "Mama Shelter — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/mama-shelter/05.jpg",
+      "alt": "Mama Shelter — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/01.jpg",
+      "alt": "SeaGate bulding — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/02.jpg",
+      "alt": "SeaGate bulding — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/03.jpg",
+      "alt": "SeaGate bulding — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/04.jpg",
+      "alt": "SeaGate bulding — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/05.jpg",
+      "alt": "SeaGate bulding — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/06.jpg",
+      "alt": "SeaGate bulding — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/07.jpg",
+      "alt": "SeaGate bulding — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/08.jpg",
+      "alt": "SeaGate bulding — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/09.jpg",
+      "alt": "SeaGate bulding — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/10.jpg",
+      "alt": "SeaGate bulding — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/11.jpg",
+      "alt": "SeaGate bulding — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/12.jpg",
+      "alt": "SeaGate bulding — photo 12",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/13.jpg",
+      "alt": "SeaGate bulding — photo 13",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/14.jpg",
+      "alt": "SeaGate bulding — photo 14",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/15.jpg",
+      "alt": "SeaGate bulding — photo 15",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/16.jpg",
+      "alt": "SeaGate bulding — photo 16",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/seagate-building/17.jpg",
+      "alt": "SeaGate bulding — photo 17",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/01.jpg",
+      "alt": "The Sterling West, Business Bay — photo 1",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/02.jpg",
+      "alt": "The Sterling West, Business Bay — photo 2",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/03.jpg",
+      "alt": "The Sterling West, Business Bay — photo 3",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/04.jpg",
+      "alt": "The Sterling West, Business Bay — photo 4",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/05.jpg",
+      "alt": "The Sterling West, Business Bay — photo 5",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/06.jpg",
+      "alt": "The Sterling West, Business Bay — photo 6",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/07.jpg",
+      "alt": "The Sterling West, Business Bay — photo 7",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/08.jpg",
+      "alt": "The Sterling West, Business Bay — photo 8",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/09.jpg",
+      "alt": "The Sterling West, Business Bay — photo 9",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/10.jpg",
+      "alt": "The Sterling West, Business Bay — photo 10",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/properties/the-sterling-west-business-bay/11.jpg",
+      "alt": "The Sterling West, Business Bay — photo 11",
+      "archived": false,
+      "addedAt": "2026-12-24T07:28:19.200Z",
+      "source": "upload"
     }
   ],
   "properties": [
     {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_marina-residence-2br",
+      "id": "p_office-1803-szr",
+      "slug": "office-1803-szr",
+      "name": "Office 1803 — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 310465,
+      "areaSqft": 2003,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/01-office-1803-szr/01.jpg",
+        "/images/properties/01-office-1803-szr/02.jpg",
+        "/images/properties/01-office-1803-szr/03.jpg",
+        "/images/properties/01-office-1803-szr/06.jpg",
+        "/images/properties/01-office-1803-szr/07.jpg",
+        "/images/properties/01-office-1803-szr/08.jpg",
+        "/images/properties/01-office-1803-szr/09.jpg",
+        "/images/properties/01-office-1803-szr/10.jpg",
+        "/images/properties/01-office-1803-szr/11.jpg",
+        "/images/properties/01-office-1803-szr/12.jpg",
+        "/images/properties/01-office-1803-szr/13.jpg",
+        "/images/properties/01-office-1803-szr/14.jpg",
+        "/images/properties/01-office-1803-szr/16.jpg",
+        "/images/properties/01-office-1803-szr/17.jpg",
+        "/images/properties/01-office-1803-szr/04.jpg",
+        "/images/properties/01-office-1803-szr/05.jpg",
+        "/images/properties/01-office-1803-szr/15.jpg",
+        "/images/properties/01-office-1803-szr/18.jpg"
+      ],
+      "highlights": [
+        "AED 155 per sq ft",
+        "Partitioned office layout",
+        "Sea view",
+        "1 reserved parking space per 1,000 sq ft",
+        "1 gym access card per 1,000 sq ft",
+        "Up to 4 cheques"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security",
+        "Shared Gym",
+        "View of Water"
+      ],
+      "description": "Partitioned 2,003 sq ft commercial office for rent on Sheikh Zayed Road with sea views (AED 155/sq ft; AED 310,465/year). Chiller is AED 3/sq ft + 5% VAT, with 1 gym access card per 1,000 sq ft. Rent is payable annually in advance (up to 4 cheques), with a 10% security deposit and 5% VAT payable with the first payment. Water is included; electricity is payable via DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required prior to viewing. Not permitted for holiday homes, visa/travel services, business or call centres, commercial or real estate brokerages, or document clearing.",
+      "featured": true,
+      "hotDeal": false,
       "archived": false,
       "order": 1,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "marina-residence-2br",
-      "name": "Marina Residence",
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-2104-szr",
+      "slug": "office-2104-szr",
+      "name": "Office 2104 — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 310465,
+      "areaSqft": 2003,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/02-office-2104-szr/01.jpg",
+        "/images/properties/02-office-2104-szr/02.jpg",
+        "/images/properties/02-office-2104-szr/04.jpg",
+        "/images/properties/02-office-2104-szr/05.jpg",
+        "/images/properties/02-office-2104-szr/06.jpg",
+        "/images/properties/02-office-2104-szr/07.jpg",
+        "/images/properties/02-office-2104-szr/08.jpg",
+        "/images/properties/02-office-2104-szr/09.jpg",
+        "/images/properties/02-office-2104-szr/10.jpg",
+        "/images/properties/02-office-2104-szr/12.jpg",
+        "/images/properties/02-office-2104-szr/03.jpg",
+        "/images/properties/02-office-2104-szr/11.jpg",
+        "/images/properties/02-office-2104-szr/13.jpg"
+      ],
+      "highlights": [
+        "AED 155 per sq ft",
+        "Partitioned office layout",
+        "Sea view",
+        "1 reserved parking space per 1,000 sq ft",
+        "1 gym access card per 1,000 sq ft",
+        "Up to 4 cheques"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security",
+        "Shared Gym",
+        "View of Water"
+      ],
+      "description": "Partitioned 2,003 sq ft commercial office on a high floor along Sheikh Zayed Road with sea views (AED 155/sq ft; AED 310,465/year). Chiller is AED 3/sq ft + 5% VAT, with 1 gym access card per 1,000 sq ft. Rent is payable annually in advance (up to 4 cheques), with a 10% security deposit and 5% VAT payable with the first payment. Water is included; electricity is payable via DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required prior to viewing. Not permitted for holiday homes, visa/travel services, business or call centres, commercial or real estate brokerages, or document clearing.",
+      "featured": false,
+      "hotDeal": false,
+      "archived": false,
+      "order": 2,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-1001-szr",
+      "slug": "office-1001-szr",
+      "name": "Office 1001 — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 310465,
+      "areaSqft": 2003,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/03-office-1001-szr/01.jpg",
+        "/images/properties/03-office-1001-szr/02.jpg",
+        "/images/properties/03-office-1001-szr/03.jpg",
+        "/images/properties/03-office-1001-szr/04.jpg",
+        "/images/properties/03-office-1001-szr/05.jpg",
+        "/images/properties/03-office-1001-szr/06.jpg",
+        "/images/properties/03-office-1001-szr/07.jpg",
+        "/images/properties/03-office-1001-szr/09.jpg",
+        "/images/properties/03-office-1001-szr/10.jpg",
+        "/images/properties/03-office-1001-szr/11.jpg",
+        "/images/properties/03-office-1001-szr/13.jpg",
+        "/images/properties/03-office-1001-szr/14.jpg",
+        "/images/properties/03-office-1001-szr/15.jpg",
+        "/images/properties/03-office-1001-szr/08.jpg",
+        "/images/properties/03-office-1001-szr/12.jpg",
+        "/images/properties/03-office-1001-szr/16.jpg"
+      ],
+      "highlights": [
+        "AED 155 per sq ft",
+        "Partitioned office layout",
+        "Sea view",
+        "1 reserved parking space per 1,000 sq ft",
+        "1 gym access card per 1,000 sq ft",
+        "Up to 4 cheques"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security",
+        "Shared Gym",
+        "View of Water"
+      ],
+      "description": "Partitioned 2,003 sq ft commercial office on the 10th floor along Sheikh Zayed Road with sea views (AED 155/sq ft; AED 310,465/year). Chiller is AED 3/sq ft + 5% VAT, with 1 gym access card per 1,000 sq ft. Rent is payable annually in advance (up to 4 cheques), with a 10% security deposit and 5% VAT payable with the first payment. Water is included; electricity is payable via DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required prior to viewing. Not permitted for holiday homes, visa/travel services, business or call centres, commercial or real estate brokerages, or document clearing.",
+      "featured": false,
+      "hotDeal": false,
+      "archived": false,
+      "order": 3,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-903-904-szr",
+      "slug": "office-903-904-szr",
+      "name": "Office 903–904 — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 465640,
+      "areaSqft": 3326,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/04-office-903-904-szr/17.jpg",
+        "/images/properties/04-office-903-904-szr/19.jpg",
+        "/images/properties/04-office-903-904-szr/01.jpg",
+        "/images/properties/04-office-903-904-szr/02.jpg",
+        "/images/properties/04-office-903-904-szr/03.jpg",
+        "/images/properties/04-office-903-904-szr/04.jpg",
+        "/images/properties/04-office-903-904-szr/05.jpg",
+        "/images/properties/04-office-903-904-szr/06.jpg",
+        "/images/properties/04-office-903-904-szr/07.jpg",
+        "/images/properties/04-office-903-904-szr/08.jpg",
+        "/images/properties/04-office-903-904-szr/09.jpg",
+        "/images/properties/04-office-903-904-szr/10.jpg",
+        "/images/properties/04-office-903-904-szr/11.jpg",
+        "/images/properties/04-office-903-904-szr/12.jpg",
+        "/images/properties/04-office-903-904-szr/13.jpg",
+        "/images/properties/04-office-903-904-szr/14.jpg",
+        "/images/properties/04-office-903-904-szr/15.jpg",
+        "/images/properties/04-office-903-904-szr/16.jpg",
+        "/images/properties/04-office-903-904-szr/18.jpg",
+        "/images/properties/04-office-903-904-szr/20.jpg",
+        "/images/properties/04-office-903-904-szr/21.jpg"
+      ],
+      "highlights": [
+        "AED 140 per sq ft",
+        "Partitioned office layout",
+        "Sea view",
+        "1 reserved parking space per 1,000 sq ft",
+        "Up to 4 cheques"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security",
+        "View of Water"
+      ],
+      "description": "Combined partitioned 3,326 sq ft office suite (Units 903–904) on Sheikh Zayed Road with sea views (AED 140/sq ft; AED 465,640/year). Rent is payable annually in advance (up to 4 cheques), with a 10% security deposit and 5% VAT payable with the first payment. Water is included; electricity is payable via DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required prior to viewing. Not permitted for holiday homes, visa/travel services, business or call centres, commercial or real estate brokerages, or document clearing.",
+      "featured": false,
+      "hotDeal": false,
+      "archived": false,
+      "order": 4,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-1903-1904-szr",
+      "slug": "office-1903-1904-szr",
+      "name": "Office 1903–1904 — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 557760,
+      "areaSqft": 3984,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/05-office-1903-1904-szr/02.jpg",
+        "/images/properties/05-office-1903-1904-szr/03.jpg",
+        "/images/properties/05-office-1903-1904-szr/04.jpg",
+        "/images/properties/05-office-1903-1904-szr/14.jpg",
+        "/images/properties/05-office-1903-1904-szr/15.jpg",
+        "/images/properties/05-office-1903-1904-szr/16.jpg",
+        "/images/properties/05-office-1903-1904-szr/17.jpg",
+        "/images/properties/05-office-1903-1904-szr/19.jpg",
+        "/images/properties/05-office-1903-1904-szr/01.jpg",
+        "/images/properties/05-office-1903-1904-szr/05.jpg",
+        "/images/properties/05-office-1903-1904-szr/06.jpg",
+        "/images/properties/05-office-1903-1904-szr/07.jpg",
+        "/images/properties/05-office-1903-1904-szr/08.jpg",
+        "/images/properties/05-office-1903-1904-szr/09.jpg",
+        "/images/properties/05-office-1903-1904-szr/10.jpg",
+        "/images/properties/05-office-1903-1904-szr/11.jpg",
+        "/images/properties/05-office-1903-1904-szr/12.jpg",
+        "/images/properties/05-office-1903-1904-szr/13.jpg",
+        "/images/properties/05-office-1903-1904-szr/18.jpg",
+        "/images/properties/05-office-1903-1904-szr/20.jpg",
+        "/images/properties/05-office-1903-1904-szr/21.jpg",
+        "/images/properties/05-office-1903-1904-szr/22.jpg",
+        "/images/properties/05-office-1903-1904-szr/23.jpg",
+        "/images/properties/05-office-1903-1904-szr/24.jpg",
+        "/images/properties/05-office-1903-1904-szr/25.jpg",
+        "/images/properties/05-office-1903-1904-szr/26.jpg",
+        "/images/properties/05-office-1903-1904-szr/27.jpg",
+        "/images/properties/05-office-1903-1904-szr/28.jpg",
+        "/images/properties/05-office-1903-1904-szr/29.jpg",
+        "/images/properties/05-office-1903-1904-szr/30.jpg"
+      ],
+      "highlights": [
+        "AED 140 per sq ft",
+        "Partitioned office layout",
+        "Sea view",
+        "1 reserved parking space per 1,000 sq ft",
+        "Up to 4 cheques"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security",
+        "View of Water"
+      ],
+      "description": "Expansive partitioned 3,984 sq ft office suite (Units 1903–1904) on Sheikh Zayed Road with sea views (AED 140/sq ft; AED 557,760/year). Rent is payable annually in advance (up to 4 cheques), with a 10% security deposit and 5% VAT payable with the first payment. Water is included; electricity is payable via DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required prior to viewing. Not permitted for holiday homes, visa/travel services, business or call centres, commercial or real estate brokerages, or document clearing.",
+      "featured": false,
+      "hotDeal": false,
+      "archived": false,
+      "order": 5,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-1703-1704-szr",
+      "slug": "office-1703-1704-szr",
+      "name": "Office 1703–1704 — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 620930,
+      "areaSqft": 4006,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/06-office-1703-1704-szr/01.jpg",
+        "/images/properties/06-office-1703-1704-szr/04.jpg",
+        "/images/properties/06-office-1703-1704-szr/05.jpg",
+        "/images/properties/06-office-1703-1704-szr/06.jpg",
+        "/images/properties/06-office-1703-1704-szr/07.jpg",
+        "/images/properties/06-office-1703-1704-szr/08.jpg",
+        "/images/properties/06-office-1703-1704-szr/09.jpg",
+        "/images/properties/06-office-1703-1704-szr/10.jpg",
+        "/images/properties/06-office-1703-1704-szr/11.jpg",
+        "/images/properties/06-office-1703-1704-szr/12.jpg",
+        "/images/properties/06-office-1703-1704-szr/13.jpg",
+        "/images/properties/06-office-1703-1704-szr/14.jpg",
+        "/images/properties/06-office-1703-1704-szr/15.jpg",
+        "/images/properties/06-office-1703-1704-szr/16.jpg",
+        "/images/properties/06-office-1703-1704-szr/17.jpg",
+        "/images/properties/06-office-1703-1704-szr/18.jpg",
+        "/images/properties/06-office-1703-1704-szr/19.jpg",
+        "/images/properties/06-office-1703-1704-szr/20.jpg",
+        "/images/properties/06-office-1703-1704-szr/21.jpg",
+        "/images/properties/06-office-1703-1704-szr/22.jpg",
+        "/images/properties/06-office-1703-1704-szr/23.jpg",
+        "/images/properties/06-office-1703-1704-szr/24.jpg",
+        "/images/properties/06-office-1703-1704-szr/25.jpg",
+        "/images/properties/06-office-1703-1704-szr/26.jpg",
+        "/images/properties/06-office-1703-1704-szr/27.jpg",
+        "/images/properties/06-office-1703-1704-szr/28.jpg",
+        "/images/properties/06-office-1703-1704-szr/29.jpg",
+        "/images/properties/06-office-1703-1704-szr/32.jpg",
+        "/images/properties/06-office-1703-1704-szr/33.jpg",
+        "/images/properties/06-office-1703-1704-szr/34.jpg",
+        "/images/properties/06-office-1703-1704-szr/35.jpg",
+        "/images/properties/06-office-1703-1704-szr/36.jpg",
+        "/images/properties/06-office-1703-1704-szr/38.jpg",
+        "/images/properties/06-office-1703-1704-szr/02.jpg",
+        "/images/properties/06-office-1703-1704-szr/03.jpg",
+        "/images/properties/06-office-1703-1704-szr/30.jpg",
+        "/images/properties/06-office-1703-1704-szr/31.jpg",
+        "/images/properties/06-office-1703-1704-szr/37.jpg",
+        "/images/properties/06-office-1703-1704-szr/39.jpg"
+      ],
+      "highlights": [
+        "AED 155 per sq ft",
+        "Partitioned office layout",
+        "Sea view",
+        "1 reserved parking space per 1,000 sq ft",
+        "1 gym access card per 1,000 sq ft",
+        "Up to 4 cheques"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security",
+        "Shared Gym",
+        "View of Water"
+      ],
+      "description": "Partitioned 4,006 sq ft commercial office suite (Units 1703–1704) on Sheikh Zayed Road with sea views (AED 155/sq ft; AED 620,930/year). Chiller is AED 3/sq ft + 5% VAT, with 1 gym access card per 1,000 sq ft. Rent is payable annually in advance (up to 4 cheques), with a 10% security deposit and 5% VAT payable with the first payment. Water is included; electricity is payable via DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required prior to viewing. Not permitted for holiday homes, visa/travel services, business or call centres, commercial or real estate brokerages, or document clearing.",
+      "featured": false,
+      "hotDeal": false,
+      "archived": false,
+      "order": 6,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-18th-floor-szr",
+      "slug": "office-18th-floor-szr",
+      "name": "18th Floor Office — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 270620,
+      "areaSqft": 1933,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/07-office-18th-floor-szr/01.jpg",
+        "/images/properties/07-office-18th-floor-szr/02.jpg",
+        "/images/properties/07-office-18th-floor-szr/03.jpg",
+        "/images/properties/07-office-18th-floor-szr/04.jpg",
+        "/images/properties/07-office-18th-floor-szr/05.jpg",
+        "/images/properties/07-office-18th-floor-szr/06.jpg",
+        "/images/properties/07-office-18th-floor-szr/07.jpg",
+        "/images/properties/07-office-18th-floor-szr/08.jpg",
+        "/images/properties/07-office-18th-floor-szr/09.jpg"
+      ],
+      "highlights": [
+        "AED 140 per sq ft",
+        "18th floor with sea view",
+        "Partitioned office layout",
+        "1 reserved parking space per 1,000 sq ft",
+        "Up to 4 cheques"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security",
+        "View of Water"
+      ],
+      "description": "18th-floor partitioned 1,933 sq ft commercial office on Sheikh Zayed Road with sea views (AED 140/sq ft; AED 270,620/year). Rent is payable annually in advance (up to 4 cheques), with a 10% security deposit and 5% VAT payable with the first payment. Water is included; electricity is payable via DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required prior to viewing. Not permitted for holiday homes, visa/travel services, business or call centres, commercial or real estate brokerages, or document clearing.",
+      "featured": false,
+      "hotDeal": false,
+      "archived": false,
+      "order": 7,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-4th-floor-al-rigga",
+      "slug": "office-4th-floor-al-rigga",
+      "name": "4th Floor Commercial Office — Al Rigga",
+      "category": "Commercial",
+      "community": "Al Rigga",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 391440,
+      "areaSqft": 3262,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/08-office-4th-floor-al-rigga/01.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/02.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/03.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/04.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/05.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/06.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/07.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/08.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/09.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/10.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/11.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/12.jpg",
+        "/images/properties/08-office-4th-floor-al-rigga/13.jpg"
+      ],
+      "highlights": [
+        "AED 120 per sq ft",
+        "4th floor in 5-storey commercial building",
+        "1 reserved parking space per 1,000 sq ft",
+        "24-hour security & maintenance"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security"
+      ],
+      "description": "Spacious 3,262 sq ft commercial office on the 4th floor in Al Rigga, Dubai (AED 120/sq ft; AED 391,440/year). Located in a 5-storey commercial building in Al Rigga, Dubai. Rent is payable annually in advance with a 10% security deposit, AED 25/sq ft service charge, and 5% VAT on the lease contract payable with the first payment. Electricity and water are payable directly to DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required before viewing. Not permitted for business centres, call centres, real estate brokerages/developers, clinics, or law firms.",
+      "featured": true,
+      "hotDeal": false,
+      "archived": false,
+      "order": 8,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-5th-floor-al-rigga",
+      "slug": "office-5th-floor-al-rigga",
+      "name": "5th Floor Commercial Office — Al Rigga",
+      "category": "Commercial",
+      "community": "Al Rigga",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 636960,
+      "areaSqft": 5308,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/09-office-5th-floor-al-rigga/01.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/02.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/03.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/04.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/05.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/06.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/07.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/08.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/09.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/10.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/12.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/13.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/14.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/15.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/16.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/17.jpg",
+        "/images/properties/09-office-5th-floor-al-rigga/11.jpg"
+      ],
+      "highlights": [
+        "AED 120 per sq ft",
+        "5th floor in 5-storey commercial building",
+        "1 reserved parking space per 1,000 sq ft",
+        "24-hour security & maintenance"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security"
+      ],
+      "description": "Large 5,308 sq ft commercial office on the 5th floor in Al Rigga, Dubai (AED 120/sq ft; AED 636,960/year). Located in a 5-storey commercial building in Al Rigga, Dubai. Rent is payable annually in advance with a 10% security deposit, AED 25/sq ft service charge, and 5% VAT on the lease contract payable with the first payment. Electricity and water are payable directly to DEWA. Includes 1 free reserved parking space per 1,000 sq ft and 24-hour security and maintenance. A minimum company credit score of 700 is required before viewing. Not permitted for business centres, call centres, real estate brokerages/developers, clinics, or law firms.",
+      "featured": false,
+      "hotDeal": false,
+      "archived": false,
+      "order": 9,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-szr-city-view",
+      "slug": "office-szr-city-view",
+      "name": "Fitted Office (City View) — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 776000,
+      "areaSqft": 3880,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/10-office-szr-city-view/01.jpg",
+        "/images/properties/10-office-szr-city-view/02.jpg",
+        "/images/properties/10-office-szr-city-view/03.jpg",
+        "/images/properties/10-office-szr-city-view/04.jpg",
+        "/images/properties/10-office-szr-city-view/05.jpg",
+        "/images/properties/10-office-szr-city-view/06.jpg",
+        "/images/properties/10-office-szr-city-view/07.jpg",
+        "/images/properties/10-office-szr-city-view/08.jpg",
+        "/images/properties/10-office-szr-city-view/09.jpg",
+        "/images/properties/10-office-szr-city-view/10.jpg",
+        "/images/properties/10-office-szr-city-view/11.jpg",
+        "/images/properties/10-office-szr-city-view/12.jpg",
+        "/images/properties/10-office-szr-city-view/13.jpg",
+        "/images/properties/10-office-szr-city-view/14.jpg"
+      ],
+      "highlights": [
+        "AED 200 per sq ft",
+        "Fitted office with city view",
+        "Chiller-free",
+        "10% security deposit"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security",
+        "View of Landmark"
+      ],
+      "description": "Spacious 3,880 sq ft fitted commercial office on Sheikh Zayed Road with city views (AED 200/sq ft; AED 776,000/year). Chiller-free; 10% security deposit (AED 77,600); DEWA and other utilities not included. Real estate and general trading companies are not accepted. Availability and rental rate subject to reconfirmation prior to booking.",
+      "featured": true,
+      "hotDeal": true,
+      "archived": false,
+      "order": 10,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_office-szr-satwa-view",
+      "slug": "office-szr-satwa-view",
+      "name": "Large Fitted Office (Satwa View) — Sheikh Zayed Road",
+      "category": "Commercial",
+      "community": "Sheikh Zayed Road",
+      "type": "Office",
+      "status": "Ready",
+      "listing": "Rent",
+      "priceAed": 1368000,
+      "areaSqft": 6840,
+      "bedrooms": null,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/11-office-szr-satwa-view/01.jpg",
+        "/images/properties/11-office-szr-satwa-view/02.jpg",
+        "/images/properties/11-office-szr-satwa-view/03.jpg",
+        "/images/properties/11-office-szr-satwa-view/04.jpg",
+        "/images/properties/11-office-szr-satwa-view/05.jpg",
+        "/images/properties/11-office-szr-satwa-view/06.jpg",
+        "/images/properties/11-office-szr-satwa-view/07.jpg",
+        "/images/properties/11-office-szr-satwa-view/08.jpg",
+        "/images/properties/11-office-szr-satwa-view/09.jpg",
+        "/images/properties/11-office-szr-satwa-view/10.jpg",
+        "/images/properties/11-office-szr-satwa-view/11.jpg",
+        "/images/properties/11-office-szr-satwa-view/12.jpg",
+        "/images/properties/11-office-szr-satwa-view/13.jpg",
+        "/images/properties/11-office-szr-satwa-view/14.jpg",
+        "/images/properties/11-office-szr-satwa-view/15.jpg",
+        "/images/properties/11-office-szr-satwa-view/16.jpg",
+        "/images/properties/11-office-szr-satwa-view/17.jpg",
+        "/images/properties/11-office-szr-satwa-view/18.jpg",
+        "/images/properties/11-office-szr-satwa-view/19.jpg",
+        "/images/properties/11-office-szr-satwa-view/20.jpg",
+        "/images/properties/11-office-szr-satwa-view/21.jpg"
+      ],
+      "highlights": [
+        "AED 200 per sq ft",
+        "6,840 sq ft fitted floorplate",
+        "Satwa view",
+        "Chiller-free",
+        "10% security deposit"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Covered Parking",
+        "Security"
+      ],
+      "description": "Large 6,840 sq ft fitted commercial office on Sheikh Zayed Road with Satwa views (AED 200/sq ft; AED 1,368,000/year). Chiller-free; 10% security deposit (AED 136,800); DEWA and other utilities not included. Real estate and general trading companies are not accepted. Availability and rental rate subject to reconfirmation prior to booking.",
+      "featured": true,
+      "hotDeal": false,
+      "archived": false,
+      "order": 11,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_szr-2br-unfurnished-4103",
+      "slug": "szr-2br-unfurnished-4103",
+      "name": "2-Bedroom Apartment (Unit 4103) — Sheikh Zayed Road",
       "category": "Residential",
-      "community": "Dubai Marina",
+      "community": "Sheikh Zayed Road",
       "type": "Apartment",
       "status": "Ready",
-      "priceAed": 2950000,
-      "areaSqft": 1450,
+      "listing": "Rent",
+      "priceAed": 120000,
+      "areaSqft": 969,
       "bedrooms": 2,
-      "bathrooms": 3,
-      "unitsAvailable": 4,
+      "bathrooms": null,
+      "unitsAvailable": 1,
       "handover": "Ready",
-      "developer": "Emaar",
+      "developer": "",
+      "reraNumber": "29627",
       "images": [
-        "/images/deals-bedroom.jpg",
-        "/images/hero-side-living.jpg",
-        "/images/hero-dubai-balcony.jpg"
+        "/images/properties/12-2br-unfurnished-4103-szr/01.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/02.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/03.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/04.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/07.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/10.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/11.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/12.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/13.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/14.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/05.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/06.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/08.jpg",
+        "/images/properties/12-2br-unfurnished-4103-szr/09.jpg"
       ],
       "highlights": [
-        "Full marina view",
-        "Wraparound terrace",
-        "Two parking bays",
-        "Chiller-free"
+        "Sheikh Zayed Road view",
+        "Chiller-free",
+        "Unfurnished (Layout LA2)",
+        "AED 8,000 security deposit"
       ],
-      "description": "A corner two-bedroom on a high floor with the marina on two sides, a wraparound terrace and a fitted kitchen open to the living room.",
+      "amenities": [
+        "Central Air Conditioning",
+        "Built-in Wardrobes",
+        "Security",
+        "View of Landmark"
+      ],
+      "description": "Spacious unfurnished 2-bedroom apartment (Unit 4103, Layout LA2) offering 969 sq ft of living space with Sheikh Zayed Road views. Chiller-free with an AED 8,000 security deposit; DEWA and other utilities not included. Availability and rental rate subject to reconfirmation prior to booking.",
       "featured": true,
       "hotDeal": false,
-      "amenities": [
-        "Balcony",
-        "Built-in Wardrobes",
-        "Central Air Conditioning",
-        "Covered Parking",
-        "Shared Pool",
-        "Shared Gym",
-        "Security",
-        "View of Water"
-      ]
+      "archived": false,
+      "order": 1,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
     },
     {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_downtown-loft-1br",
-      "archived": false,
-      "order": 2,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "downtown-loft-1br",
-      "name": "Creek Loft",
+      "id": "p_szr-3br-unfurnished-4105",
+      "slug": "szr-3br-unfurnished-4105",
+      "name": "3-Bedroom Apartment (Unit 4105) — Sheikh Zayed Road",
       "category": "Residential",
-      "community": "Downtown Dubai",
+      "community": "Sheikh Zayed Road",
       "type": "Apartment",
       "status": "Ready",
-      "priceAed": 1950000,
-      "areaSqft": 780,
-      "bedrooms": 1,
-      "bathrooms": 2,
-      "unitsAvailable": 2,
-      "handover": "Ready",
-      "developer": "Emaar",
-      "images": [
-        "/images/gallery-croft-end.png",
-        "/images/gallery-birch-lane.png"
-      ],
-      "highlights": [
-        "Double-height glazing",
-        "Burj view from the bedroom",
-        "Furnished"
-      ],
-      "description": "A double-height one-bedroom loft with floor-to-ceiling glazing towards the Burj, furnished and ready to move into.",
-      "featured": true,
-      "hotDeal": false,
-      "amenities": [
-        "Central Air Conditioning",
-        "Kitchen Appliances",
-        "Shared Pool",
-        "Shared Gym",
-        "Concierge",
-        "Security",
-        "View of Landmark"
-      ]
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_hills-penthouse",
-      "archived": false,
-      "order": 3,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "hills-penthouse",
-      "name": "Hills Penthouse",
-      "category": "Residential",
-      "community": "Dubai Hills Estate",
-      "type": "Penthouse",
-      "status": "Off-plan",
-      "priceAed": 9800000,
-      "areaSqft": 3900,
-      "bedrooms": 4,
-      "bathrooms": 5,
-      "unitsAvailable": 1,
-      "handover": "Q4 2027",
-      "developer": "Emaar",
-      "images": [
-        "/images/deals-piano-lounge.jpg",
-        "/images/deals-dining.jpg"
-      ],
-      "highlights": [
-        "Rooftop garden",
-        "Golf course view",
-        "Private lift lobby",
-        "60/40 payment plan"
-      ],
-      "description": "A top-floor penthouse over the golf course with a rooftop garden and a private lift lobby, on a 60/40 plan to handover.",
-      "featured": true,
-      "hotDeal": true,
-      "amenities": [
-        "Balcony",
-        "Built-in Wardrobes",
-        "Central Air Conditioning",
-        "Covered Parking",
-        "Maid's Room",
-        "Shared Pool",
-        "Shared Gym",
-        "Concierge",
-        "Walk-in Closet",
-        "View of Landmark"
-      ]
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_jvc-studio",
-      "archived": false,
-      "order": 4,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "jvc-studio",
-      "name": "Studio One",
-      "category": "Residential",
-      "community": "Jumeirah Village Circle",
-      "type": "Studio",
-      "status": "Ready",
-      "priceAed": 620000,
-      "areaSqft": 420,
-      "bedrooms": 0,
-      "bathrooms": 1,
-      "unitsAvailable": 6,
-      "handover": "Ready",
-      "developer": "Binghatti",
-      "images": [
-        "/images/gallery-studio-six.png",
-        "/images/gallery-vale-house.png"
-      ],
-      "highlights": [
-        "Smart storage",
-        "Park view",
-        "8% gross yield"
-      ],
-      "description": "A compact studio with built-in storage over the park, let at an 8% gross yield.",
-      "featured": true,
-      "hotDeal": true,
-      "amenities": [
-        "Built-in Wardrobes",
-        "Central Air Conditioning",
-        "Covered Parking",
-        "Shared Pool",
-        "Shared Gym",
-        "Children's Play Area",
-        "Pets Allowed"
-      ]
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_business-bay-office",
-      "archived": false,
-      "order": 1,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "business-bay-office",
-      "name": "Bay Office Floor",
-      "category": "Commercial",
-      "community": "Business Bay",
-      "type": "Office",
-      "status": "Ready",
-      "priceAed": 3150000,
-      "areaSqft": 1800,
-      "bedrooms": null,
-      "bathrooms": 2,
-      "unitsAvailable": 3,
-      "handover": "Ready",
-      "developer": "DAMAC",
-      "images": [
-        "/images/project-corporate-office.png",
-        "/images/expertise-commercial.jpg"
-      ],
-      "highlights": [
-        "Fitted and partitioned",
-        "Canal view",
-        "Four parking bays",
-        "Grade A tower"
-      ],
-      "description": "A fitted office floor in a Grade A tower on the canal, partitioned into a boardroom, six offices and an open plan.",
-      "featured": true,
-      "hotDeal": false,
-      "amenities": []
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_difc-office",
-      "archived": false,
-      "order": 2,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "difc-office",
-      "name": "Gate Avenue Suite",
-      "category": "Commercial",
-      "community": "DIFC",
-      "type": "Office",
-      "status": "Ready",
-      "priceAed": 6400000,
-      "areaSqft": 2450,
-      "bedrooms": null,
-      "bathrooms": 2,
-      "unitsAvailable": 1,
-      "handover": "Ready",
-      "developer": "DIFC",
-      "images": [
-        "/images/expertise-commercial.jpg",
-        "/images/gallery-meridian.png"
-      ],
-      "highlights": [
-        "DIFC licence eligible",
-        "Shell and core",
-        "Direct Gate Avenue access"
-      ],
-      "description": "A shell-and-core suite within the DIFC free zone with direct access to Gate Avenue.",
-      "featured": true,
-      "hotDeal": false,
-      "amenities": []
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_jbr-retail",
-      "archived": false,
-      "order": 3,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "jbr-retail",
-      "name": "The Walk Retail Unit",
-      "category": "Commercial",
-      "community": "Jumeirah Beach Residence",
-      "type": "Retail",
-      "status": "Ready",
-      "priceAed": 4200000,
-      "areaSqft": 1200,
-      "bedrooms": null,
-      "bathrooms": 1,
-      "unitsAvailable": 1,
-      "handover": "Ready",
-      "developer": "Dubai Properties",
-      "images": [
-        "/images/gallery-vale-house.png",
-        "/images/project-minimalist-apartment.png"
-      ],
-      "highlights": [
-        "Beachfront footfall",
-        "Outdoor seating licence",
-        "Corner unit"
-      ],
-      "description": "A corner retail unit on The Walk with an outdoor seating licence and beachfront footfall.",
-      "featured": false,
-      "hotDeal": false,
-      "amenities": []
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_al-quoz-warehouse",
-      "archived": false,
-      "order": 1,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "al-quoz-warehouse",
-      "name": "Al Quoz Warehouse",
-      "category": "Warehouse",
-      "community": "Al Quoz Industrial 3",
-      "type": "Warehouse",
-      "status": "Ready",
-      "priceAed": 9500000,
-      "areaSqft": 12000,
-      "bedrooms": null,
-      "bathrooms": 2,
-      "unitsAvailable": 1,
-      "handover": "Ready",
-      "developer": "Private",
-      "images": [
-        "/images/project-corporate-office.png",
-        "/images/gallery-the-granary.png"
-      ],
-      "highlights": [
-        "9m eaves",
-        "Two loading docks",
-        "Mezzanine office",
-        "3-phase power"
-      ],
-      "description": "A 12,000 sq ft warehouse with 9m eaves, two loading docks and a mezzanine office, minutes from Sheikh Zayed Road.",
-      "featured": true,
-      "hotDeal": false,
-      "amenities": []
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_jafza-logistics",
-      "archived": false,
-      "order": 2,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "jafza-logistics",
-      "name": "JAFZA Logistics Unit",
-      "category": "Warehouse",
-      "community": "Jebel Ali Free Zone",
-      "type": "Warehouse",
-      "status": "Off-plan",
-      "priceAed": 14000000,
-      "areaSqft": 25000,
-      "bedrooms": null,
-      "bathrooms": 4,
-      "unitsAvailable": 2,
-      "handover": "Q2 2027",
-      "developer": "DP World",
-      "images": [
-        "/images/gallery-the-granary.png",
-        "/images/expertise-commercial.jpg"
-      ],
-      "highlights": [
-        "Free zone licence",
-        "Temperature-controlled bay",
-        "Port adjacent"
-      ],
-      "description": "A temperature-controlled logistics unit adjacent to the port, with a free-zone licence included.",
-      "featured": true,
-      "hotDeal": false,
-      "amenities": []
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_palm-villa",
-      "archived": false,
-      "order": 1,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "palm-villa",
-      "name": "Palm Villa",
-      "category": "Villas",
-      "community": "Palm Jumeirah",
-      "type": "Villa",
-      "status": "Ready",
-      "priceAed": 28500000,
-      "areaSqft": 7200,
-      "bedrooms": 5,
-      "bathrooms": 6,
-      "unitsAvailable": 1,
-      "handover": "Ready",
-      "developer": "Nakheel",
-      "images": [
-        "/images/deals-pool-terrace.jpg",
-        "/images/deals-feature.jpg",
-        "/images/deals-piano-lounge.jpg"
-      ],
-      "highlights": [
-        "Private beach",
-        "Infinity pool",
-        "Staff quarters",
-        "Upgraded interiors"
-      ],
-      "description": "A garden-home villa on the fronds with a private beach, an infinity pool and fully upgraded interiors.",
-      "featured": true,
-      "hotDeal": true,
-      "amenities": [
-        "Private Pool",
-        "Private Garden",
-        "Maid's Room",
-        "Covered Parking",
-        "Built-in Wardrobes",
-        "Walk-in Closet",
-        "Security",
-        "View of Water"
-      ]
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_ranches-villa",
-      "archived": false,
-      "order": 2,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "ranches-villa",
-      "name": "Ranches Family Villa",
-      "category": "Villas",
-      "community": "Arabian Ranches III",
-      "type": "Villa",
-      "status": "Ready",
-      "priceAed": 6800000,
-      "areaSqft": 3800,
-      "bedrooms": 4,
-      "bathrooms": 5,
-      "unitsAvailable": 2,
-      "handover": "Ready",
-      "developer": "Emaar",
-      "images": [
-        "/images/deals-feature.jpg",
-        "/images/deals-dining.jpg"
-      ],
-      "highlights": [
-        "Single row",
-        "Landscaped garden",
-        "Maid's room",
-        "Near the school"
-      ],
-      "description": "A single-row four-bedroom on a landscaped plot, a short walk from the community school.",
-      "featured": true,
-      "hotDeal": false,
-      "amenities": [
-        "Private Garden",
-        "Maid's Room",
-        "Covered Parking",
-        "Shared Pool",
-        "Children's Play Area",
-        "Pets Allowed",
-        "Security"
-      ]
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_damac-hills-villa",
-      "archived": false,
-      "order": 3,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "damac-hills-villa",
-      "name": "Hills Golf Villa",
-      "category": "Villas",
-      "community": "DAMAC Hills",
-      "type": "Villa",
-      "status": "Off-plan",
-      "priceAed": 9200000,
-      "areaSqft": 5100,
-      "bedrooms": 5,
-      "bathrooms": 6,
-      "unitsAvailable": 3,
-      "handover": "Q1 2028",
-      "developer": "DAMAC",
-      "images": [
-        "/images/project-serenity-villa.jpg",
-        "/images/deals-pool-terrace.jpg"
-      ],
-      "highlights": [
-        "Golf course frontage",
-        "Private pool",
-        "80/20 payment plan"
-      ],
-      "description": "A five-bedroom on the golf course with a private pool, on an 80/20 plan with handover in 2028.",
-      "featured": true,
-      "hotDeal": false,
-      "amenities": [
-        "Private Pool",
-        "Private Garden",
-        "Maid's Room",
-        "Covered Parking",
-        "Walk-in Closet",
-        "Security"
-      ]
-    },
-    {
-      "listing": "Sale",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_creek-townhouse",
-      "archived": false,
-      "order": 4,
-      "updatedAt": "2026-09-20T00:00:00.000Z",
-      "slug": "creek-townhouse",
-      "name": "Canal Townhouse",
-      "category": "Villas",
-      "community": "Dubai Creek Harbour",
-      "type": "Townhouse",
-      "status": "Off-plan",
-      "priceAed": 4600000,
-      "areaSqft": 2650,
-      "bedrooms": 3,
-      "bathrooms": 4,
-      "unitsAvailable": 5,
-      "handover": "Q3 2027",
-      "developer": "Emaar",
-      "images": [
-        "/images/hero-side-living.jpg",
-        "/images/gallery-croft-end.png"
-      ],
-      "highlights": [
-        "Waterfront",
-        "Own mooring",
-        "Roof terrace"
-      ],
-      "description": "A three-storey townhouse on the water with its own mooring and a roof terrace towards the creek.",
-      "featured": false,
-      "hotDeal": false,
-      "amenities": [
-        "Balcony",
-        "Covered Parking",
-        "Shared Pool",
-        "Shared Gym",
-        "View of Water",
-        "View of Landmark"
-      ]
-    },
-    {
       "listing": "Rent",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_marina-gate-rental-1br",
-      "slug": "marina-gate-rental-1br",
-      "name": "Marina Gate One-Bed",
+      "priceAed": 210000,
+      "areaSqft": 2336,
+      "bedrooms": 3,
+      "bathrooms": null,
+      "unitsAvailable": 1,
+      "handover": "Ready",
+      "developer": "",
+      "reraNumber": "29627",
+      "images": [
+        "/images/properties/13-3br-unfurnished-4105-szr/01.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/02.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/03.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/04.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/05.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/06.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/07.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/08.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/09.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/10.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/11.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/12.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/13.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/14.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/15.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/16.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/17.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/18.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/20.jpg",
+        "/images/properties/13-3br-unfurnished-4105-szr/19.jpg"
+      ],
+      "highlights": [
+        "2,336 sq ft generous layout (Type 3A)",
+        "Sheikh Zayed Road view",
+        "Chiller-free",
+        "Unfurnished",
+        "AED 10,000 security deposit"
+      ],
+      "amenities": [
+        "Central Air Conditioning",
+        "Built-in Wardrobes",
+        "Security",
+        "View of Landmark"
+      ],
+      "description": "Large unfurnished 3-bedroom apartment (Unit 4105, Type 3A) offering 2,336 sq ft of living space with Sheikh Zayed Road views. Chiller-free with an AED 10,000 security deposit; DEWA and other utilities not included. Availability and rental rate subject to reconfirmation prior to booking.",
+      "featured": true,
+      "hotDeal": true,
+      "archived": false,
+      "order": 2,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
+    },
+    {
+      "id": "p_szr-2br-furnished-2905",
+      "slug": "szr-2br-furnished-2905",
+      "name": "Furnished 2-Bedroom Apartment (Unit 2905) — Sheikh Zayed Road",
       "category": "Residential",
-      "community": "Dubai Marina",
+      "community": "Sheikh Zayed Road",
       "type": "Apartment",
       "status": "Ready",
-      "priceAed": 135000,
-      "areaSqft": 860,
-      "bedrooms": 1,
-      "bathrooms": 2,
-      "unitsAvailable": 1,
-      "handover": "Ready",
-      "developer": "Select Group",
-      "images": [
-        "/images/hero-dubai-balcony.jpg",
-        "/images/hero-side-bedroom.jpg"
-      ],
-      "highlights": [
-        "Marina view",
-        "Furnished",
-        "Available now"
-      ],
-      "description": "A furnished one-bedroom with a balcony over the marina, available on an annual lease.",
-      "featured": false,
-      "archived": false,
-      "order": 5,
-      "updatedAt": "2026-12-19T00:00:00.000Z",
-      "hotDeal": false,
-      "amenities": [
-        "Balcony",
-        "Central Air Conditioning",
-        "Kitchen Appliances",
-        "Covered Parking",
-        "Shared Pool",
-        "Shared Gym",
-        "Concierge",
-        "View of Water"
-      ]
-    },
-    {
       "listing": "Rent",
-      "reraNumber": "",
-      "permitNumber": "",
-      "permitQr": null,
-      "id": "p_hills-rental-townhouse",
-      "slug": "hills-rental-townhouse",
-      "name": "Hills Family Townhouse",
-      "category": "Villas",
-      "community": "Dubai Hills Estate",
-      "type": "Townhouse",
-      "status": "Ready",
-      "priceAed": 260000,
-      "areaSqft": 2400,
-      "bedrooms": 3,
-      "bathrooms": 4,
+      "priceAed": 145000,
+      "areaSqft": 1141,
+      "bedrooms": 2,
+      "bathrooms": null,
       "unitsAvailable": 1,
       "handover": "Ready",
-      "developer": "Emaar",
+      "developer": "",
+      "reraNumber": "29627",
       "images": [
-        "/images/deals-feature.jpg",
-        "/images/deals-dining.jpg"
+        "/images/properties/14-2br-furnished-2905-szr/01.jpg",
+        "/images/properties/14-2br-furnished-2905-szr/02.jpg",
+        "/images/properties/14-2br-furnished-2905-szr/03.jpg",
+        "/images/properties/14-2br-furnished-2905-szr/04.jpg",
+        "/images/properties/14-2br-furnished-2905-szr/05.jpg",
+        "/images/properties/14-2br-furnished-2905-szr/06.jpg",
+        "/images/properties/14-2br-furnished-2905-szr/07.jpg",
+        "/images/properties/14-2br-furnished-2905-szr/08.jpg",
+        "/images/properties/14-2br-furnished-2905-szr/09.jpg"
       ],
       "highlights": [
-        "Park-facing",
-        "Maid's room",
-        "Close to schools"
+        "Fully furnished (Type 2E)",
+        "1,141 sq ft living space",
+        "Sheikh Zayed Road view",
+        "10% security deposit (AED 14,500)"
       ],
-      "description": "A three-bedroom townhouse facing the park, on an annual lease with up to four cheques.",
-      "featured": false,
-      "archived": false,
-      "order": 5,
-      "updatedAt": "2026-12-19T00:00:00.000Z",
-      "hotDeal": false,
       "amenities": [
-        "Private Garden",
-        "Maid's Room",
-        "Covered Parking",
-        "Shared Pool",
-        "Children's Play Area",
-        "Pets Allowed"
-      ]
+        "Central Air Conditioning",
+        "Built-in Wardrobes",
+        "Kitchen Appliances",
+        "Security",
+        "View of Landmark"
+      ],
+      "description": "Spacious fully furnished 2-bedroom apartment (Unit 2905, Type 2E) offering 1,141 sq ft of ready-to-move-in living space with Sheikh Zayed Road views. Annual rent AED 145,000 with a 10% security deposit (AED 14,500). Availability and rental rate subject to reconfirmation prior to booking.",
+      "featured": true,
+      "hotDeal": true,
+      "archived": false,
+      "order": 3,
+      "updatedAt": "2026-12-24T07:28:19.200Z"
     }
   ],
   "brand": {
