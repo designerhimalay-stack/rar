@@ -1,0 +1,7 @@
+.next
+node_modules
+visual-check
+docs
+scripts
+integrations
+*.log
