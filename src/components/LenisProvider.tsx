@@ -131,12 +131,17 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     instance = lenis;
 
     let rafTop = 0;
+    let hashTimer = 0;
     if (startAtTop) {
       lenis.scrollTo(0, { immediate: true, force: true });
       rafTop = window.requestAnimationFrame(() => {
         window.scrollTo(0, 0);
         lenis.scrollTo(0, { immediate: true, force: true });
       });
+    } else if (window.location.hash.length > 1) {
+      hashTimer = window.setTimeout(() => {
+        scrollToAnchor(window.location.hash);
+      }, 120);
     }
     const onBeforeUnload = () => {
       window.scrollTo(0, 0);
@@ -214,6 +219,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       window.cancelAnimationFrame(rafTop);
+      window.clearTimeout(hashTimer);
       window.removeEventListener("beforeunload", onBeforeUnload);
       document.removeEventListener("click", onClick);
       window.removeEventListener("wheel", onWheel);

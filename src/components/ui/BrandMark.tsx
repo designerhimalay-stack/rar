@@ -35,6 +35,7 @@ export function BrandMark({
   animated = false,
   alwaysFromBlank = false,
   speedScale = 1,
+  onReady,
   className,
 }: {
   logo?: string | null;
@@ -42,6 +43,7 @@ export function BrandMark({
   animated?: boolean;
   alwaysFromBlank?: boolean;
   speedScale?: number;
+  onReady?: () => void;
   className?: string;
 }) {
   const large = size === "lg" || size === "hero" || size === "splash";
@@ -50,6 +52,7 @@ export function BrandMark({
       <AnimatedLogo
         alwaysFromBlank={alwaysFromBlank}
         speedScale={speedScale}
+        onReady={onReady}
         className={cn("transition-[width,height] duration-300", BOX[size], className)}
       />
     );
@@ -179,16 +182,20 @@ function AnimatedLogo({
   className,
   alwaysFromBlank = false,
   speedScale = 1,
+  onReady,
 }: {
   className?: string;
   alwaysFromBlank?: boolean;
   speedScale?: number;
+  onReady?: () => void;
 }) {
   for (const src of Object.values(LAYERS)) preload(src, { as: "image", fetchPriority: "high" });
 
   const reduced = useReducedMotion();
   const [intro] = useState(() => alwaysFromBlank || !introPlayed);
-  const [loaded, setLoaded] = useState(() => alwaysFromBlank || !intro);
+  const [loaded, setLoaded] = useState(!intro);
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
   const [sheens, setSheens] = useState(0);
   /** How many times the drawing has been replayed (on section changes); it keys the SVG, so each
    * replay remounts it from blank. */
@@ -254,11 +261,17 @@ function AnimatedLogo({
 
   useEffect(() => {
     introPlayed = true;
-    if (loaded) return;
+    if (loaded) {
+      onReadyRef.current?.();
+      return;
+    }
     let cancelled = false;
     const wait = new Promise<void>((resolve) => window.setTimeout(resolve, LOAD_WAIT_MS));
     Promise.race([Promise.all(Object.values(LAYERS).map(loadImage)), wait]).then(() => {
-      if (!cancelled) setLoaded(true);
+      if (!cancelled) {
+        setLoaded(true);
+        onReadyRef.current?.();
+      }
     });
     return () => {
       cancelled = true;

@@ -570,7 +570,7 @@ export const FOOTER = {
   ] satisfies FooterLinkGroup[],
   iconButtons: [
     { icon: "mail", label: "hello@rarproperties.ae", href: "mailto:hello@rarproperties.ae" },
-    { icon: "phone", label: "+971 55 987 6543", href: "tel:+971559876543" },
+    { icon: "phone", label: "+971 54 554 4560", href: "tel:+971545544560" },
     { icon: "pin", label: "Dubai, UAE", href: "#" },
   ],
   copyright: "© 2026 Your Architecture Studio. All rights reserved.",

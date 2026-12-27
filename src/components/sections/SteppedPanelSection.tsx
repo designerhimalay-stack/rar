@@ -191,7 +191,7 @@ export function SteppedPanelSection({
           margins close as the section's own entrance completes; when pinned, either its content or the
           whole panel fades and scales away as the next section rises over it. */}
       <motion.div
-        className={cn("relative flex flex-col [clip-path:var(--notch-phone)] tablet:[clip-path:var(--notch-desktop)]", tone === "black" ? "bg-black" : "bg-white")}
+        className={cn("relative flex flex-col [clip-path:var(--notch-phone)] tablet:[clip-path:var(--notch-desktop)]", tone === "black" ? "bg-black shadow-[inset_0_1px_0_rgba(201,169,98,0.2)]" : "bg-white")}
         style={{ marginLeft: inset, marginRight: inset, marginBottom: inset, minHeight, ...(fade === "panel" ? fadeStyle : {}) }}
       >
         {children ? (

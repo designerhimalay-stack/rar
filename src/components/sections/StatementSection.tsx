@@ -90,7 +90,7 @@ export function StatementSection() {
     // Straight after the developers ribbon it rises into the ribbon's empty bottom padding (40px, 56px
     // from 810px), leaving 8px under the names' row, so the stripes start right below the ribbon
     // rather than after a dark gap. Only when the ribbon is there, so it never overlaps anything else.
-    <section ref={sectionRef} id="about" aria-label={statement.eyebrow || "Our story"} className="relative w-full overflow-clip bg-black text-white [[data-partners-ribbon]+&]:-mt-8 tablet:[[data-partners-ribbon]+&]:-mt-12">
+    <section ref={sectionRef} id="about" data-anchor-offset="68" aria-label={statement.eyebrow || "Our story"} className="relative w-full scroll-mt-[68px] overflow-clip bg-black text-white [[data-partners-ribbon]+&]:-mt-8 tablet:[[data-partners-ribbon]+&]:-mt-12">
       {/* From 1200px (reworked on 2026-12-22, client's email of 2026-12-21, §4: "move the green-marked
           elements to the corner so there is no empty space"): the section spans the page (up to
           1600px). The art keeps its size, at most 643px tall and never taller than the screen less

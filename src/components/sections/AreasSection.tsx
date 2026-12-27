@@ -88,8 +88,9 @@ export function AreasSection() {
   return (
     <section
       id="areas"
+      data-anchor-offset="68"
       aria-label={areas.heading || "Areas and Communities"}
-      className="relative w-full bg-[#070707] py-16 text-white tablet:py-24"
+      className="relative w-full scroll-mt-[68px] bg-[#070707] py-16 text-white tablet:py-24"
     >
       {/* Section Header */}
       <div className={cn(CONTENT, "mb-10 flex flex-col justify-between gap-6 tablet:mb-12 tablet:flex-row tablet:items-end")}>
@@ -131,25 +132,25 @@ export function AreasSection() {
               <div
                 key={area.name}
                 onClick={() => {
-                  if (!isActive) setActiveIndex(idx);
+                  if (isActive) setGuideArea(area);
+                  else setActiveIndex(idx);
                 }}
-                role={isActive ? "region" : "button"}
-                tabIndex={isActive ? -1 : 0}
-                aria-label={isActive ? `${area.name} active panel` : `${num} ${area.name}: expand area preview`}
+                role="button"
+                tabIndex={0}
+                aria-label={isActive ? `${area.name}: open area guide` : `${num} ${area.name}: expand area preview`}
                 onKeyDown={(e) => {
-                  if (!isActive && (e.key === "Enter" || e.key === " ")) {
+                  if (e.target !== e.currentTarget) return;
+                  if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setActiveIndex(idx);
+                    if (isActive) setGuideArea(area);
+                    else setActiveIndex(idx);
                   }
                 }}
                 style={{
                   flex: isActive ? "5.4 1 0%" : "1 1 0%",
                   transition: reduced ? "none" : "flex 720ms cubic-bezier(0.22, 1, 0.36, 1)",
                 }}
-                className={cn(
-                  "group relative flex h-full min-w-0 select-none overflow-hidden border-l border-white/12 first:border-l-0",
-                  !isActive && "cursor-pointer",
-                )}
+                className="group relative flex h-full min-w-0 cursor-pointer select-none overflow-hidden border-l border-white/12 first:border-l-0"
               >
                 {/* Background photograph */}
                 <Image

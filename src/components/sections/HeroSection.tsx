@@ -154,7 +154,7 @@ function HeroTextLinks() {
             {hero.link.label}
             <span
               aria-hidden
-              className="absolute inset-x-0 bottom-0 block h-px origin-left scale-x-100 bg-[var(--color-gold)]/60 transition-transform duration-300 group-hover:scale-x-100 group-hover:bg-white"
+              className="absolute inset-x-0 bottom-0 block h-px origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100"
             />
           </span>
           <ArrowDownIcon aria-hidden className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-y-0.5" />
