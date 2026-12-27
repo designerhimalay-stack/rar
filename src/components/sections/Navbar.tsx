@@ -89,7 +89,7 @@ export function Navbar({ solid = false }: { solid?: boolean }) {
           {/* No rise here: the logo draws itself in (BrandMark `animated`), and a moving box would blur the pen. */}
           <FadeUp onMount delay={INTRO_DELAY} y={0}>
             <Link href="/" aria-label={SITE_NAME} onClick={close} className="hit-slop block outline-none">
-              <BrandMark logo={brand?.logo} animated />
+              <BrandMark logo={brand?.logo} size={!scrolled && !open && !solid ? "hero" : "md"} animated />
             </Link>
           </FadeUp>
 

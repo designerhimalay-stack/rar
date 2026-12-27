@@ -489,9 +489,9 @@ export const CONTACT = {
   paragraph:
     "Every collaboration begins with a conversation. We’d love to hear about your project, idea, or partnership.",
   phoneLabel: "Phone Number",
-  /** Confirmed by the client for calls and WhatsApp (email of 2026-12-21, §3). */
-  phone: "+971 54 554 4530",
-  whatsapp: "+971 54 554 4530",
+  /** Confirmed by the client: All communications +971 54 554 4560 (2026-12-27 feedback). */
+  phone: "+971 54 554 4560",
+  whatsapp: "+971 54 554 4560",
   /** The agency's RERA registration number, from the footer of rarproperties.ae. */
   rera: "29627",
   emailLabel: "Email",
@@ -503,13 +503,13 @@ export const CONTACT = {
     { name: "FacebookLogo", label: "Facebook", href: "https://www.facebook.com/rarproperties" },
     { name: "InstagramLogo", label: "Instagram", href: "https://www.instagram.com/rar.properties" },
     { name: "TiktokLogo", label: "TikTok", href: "https://www.tiktok.com/@rar.properties" },
-    { name: "WhatsappLogo", label: "WhatsApp", href: "https://wa.me/971545544530" },
+    { name: "WhatsappLogo", label: "WhatsApp", href: "https://wa.me/971545544560" },
     { name: "LinkedinLogo", label: "LinkedIn", href: "https://www.linkedin.com/company/rarproperties/" },
   ],
   addressLabel: "Address",
   address: "Office #1008, Al Moosa Tower 1, Sheikh Zayed Road, Dubai",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Al+Moosa+Tower+1%2C+Sheikh+Zayed+Road%2C+Dubai",
-  hours: "Monday \u2013 Saturday | 9:00 AM \u2013 6:00 PM",
+  hours: "",
   form: {
     heading: "Enter Your Details",
     fields: {

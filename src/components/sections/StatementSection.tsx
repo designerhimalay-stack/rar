@@ -171,6 +171,8 @@ export function StatementSection() {
               {statement.cta.label && (
                 <a
                   href={statement.cta.href}
+                  target={/^https?:\/\//i.test(statement.cta.href) ? "_blank" : undefined}
+                  rel={/^https?:\/\//i.test(statement.cta.href) ? "noreferrer" : undefined}
                   className={`${LABEL} group inline-flex h-11 items-center gap-3 bg-[var(--color-gold)] px-6 text-black outline-none transition-colors duration-300 hover:bg-[var(--color-gold-light)] focus-visible:bg-[var(--color-gold-light)]`}
                 >
                   {statement.cta.label}

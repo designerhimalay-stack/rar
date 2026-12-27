@@ -22,15 +22,42 @@ import { isRemoteImage } from "@/lib/cms/schema";
 
 export const DEFAULT_LOGO = "/brand/rar-properties-logo.png";
 
-const BOX = { md: "h-12 w-[124px] tablet:h-[58px] tablet:w-[150px]", lg: "h-20 w-[200px]" } as const;
+const BOX = {
+  md: "h-12 w-[124px] tablet:h-[58px] tablet:w-[150px]",
+  hero: "h-[56px] w-[144px] min-[430px]:h-[66px] min-[430px]:w-[170px] tablet:h-[84px] tablet:w-[216px] desktop:h-[96px] desktop:w-[248px]",
+  lg: "h-20 w-[200px]",
+  splash: "h-[116px] w-[284px] tablet:h-[156px] tablet:w-[384px]",
+} as const;
 
-export function BrandMark({ logo, size = "md", animated = false, className }: { logo?: string | null; size?: "md" | "lg"; animated?: boolean; className?: string }) {
-  const large = size === "lg";
-  if (logo && animated && logo === DEFAULT_LOGO) return <AnimatedLogo className={cn(BOX[size], className)} />;
+export function BrandMark({
+  logo,
+  size = "md",
+  animated = false,
+  alwaysFromBlank = false,
+  speedScale = 1,
+  className,
+}: {
+  logo?: string | null;
+  size?: keyof typeof BOX;
+  animated?: boolean;
+  alwaysFromBlank?: boolean;
+  speedScale?: number;
+  className?: string;
+}) {
+  const large = size === "lg" || size === "hero" || size === "splash";
+  if (logo && animated && logo === DEFAULT_LOGO) {
+    return (
+      <AnimatedLogo
+        alwaysFromBlank={alwaysFromBlank}
+        speedScale={speedScale}
+        className={cn("transition-[width,height] duration-300", BOX[size], className)}
+      />
+    );
+  }
   if (logo) {
     return (
-      <span className={cn("relative block", BOX[size], className)}>
-        <Image src={logo} alt="R A R Properties" fill sizes="200px" unoptimized={isRemoteImage(logo)} className="object-contain object-left" priority />
+      <span className={cn("relative block transition-[width,height] duration-300", BOX[size], className)}>
+        <Image src={logo} alt="R A R Properties" fill sizes="380px" unoptimized={isRemoteImage(logo)} className="object-contain object-left" priority />
       </span>
     );
   }
@@ -148,12 +175,20 @@ function loadImage(src: string) {
   });
 }
 
-function AnimatedLogo({ className }: { className?: string }) {
+function AnimatedLogo({
+  className,
+  alwaysFromBlank = false,
+  speedScale = 1,
+}: {
+  className?: string;
+  alwaysFromBlank?: boolean;
+  speedScale?: number;
+}) {
   for (const src of Object.values(LAYERS)) preload(src, { as: "image", fetchPriority: "high" });
 
   const reduced = useReducedMotion();
-  const [intro] = useState(() => !introPlayed);
-  const [loaded, setLoaded] = useState(!intro);
+  const [intro] = useState(() => alwaysFromBlank || !introPlayed);
+  const [loaded, setLoaded] = useState(() => alwaysFromBlank || !intro);
   const [sheens, setSheens] = useState(0);
   /** How many times the drawing has been replayed (on section changes); it keys the SVG, so each
    * replay remounts it from blank. */
@@ -260,7 +295,7 @@ function AnimatedLogo({ className }: { className?: string }) {
   const on = loaded || reduced === true;
   // The first visit draws from blank, and so does every replay; a later page shows the logo drawn.
   const fromBlank = intro || replays > 0;
-  const speed = replays > 0 ? REPLAY_SPEED : 1;
+  const speed = (replays > 0 ? REPLAY_SPEED : 1) * speedScale;
   const step = (s: { at: number; duration: number; ease: readonly number[] }): Transition =>
     reduced ? { duration: 0 } : { delay: s.at * speed, duration: s.duration * speed, ease: s.ease as Transition["ease"] };
 

@@ -213,7 +213,7 @@ export function seedContent(): SiteContent {
       eyebrow: "",
       title: "Real Estate Is More Than Property. It\u2019s About *People*, *Trust* and *Opportunity*.",
       paragraph: STORY_PARAGRAPH,
-      cta: { label: "Speak with Riyaz", href: "#contact" },
+      cta: { label: "Speak with Riyaz", href: "https://wa.me/971545544530" },
       secondary: { label: "", href: "/properties" },
       image: "/project/riyaz.png",
       stats: [

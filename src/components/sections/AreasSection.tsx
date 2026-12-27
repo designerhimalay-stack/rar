@@ -1,245 +1,447 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { useSiteContent } from "@/lib/cms/context";
-import { isRemoteImage, type Area } from "@/lib/cms/schema";
-import { LABEL } from "@/lib/design";
-import { RollButton } from "@/components/sections/ScatterCtaSection";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ChevronLeft } from "lucide-react";
 import { AreaGuideModal } from "@/components/sections/AreaGuideModal";
-import { registerSnapZone } from "@/components/LenisProvider";
-import { layoutTop } from "@/lib/motion";
+import { TextReveal } from "@/components/motion/TextReveal";
+import { useSiteContent } from "@/lib/cms/context";
+import { areaHref, isRemoteImage, type Area } from "@/lib/cms/schema";
+import { cn } from "@/lib/utils";
+import { CONTENT, LABEL } from "@/lib/design";
 
 /* ------------------------------------------------------------------------------------------------
- * AreasSection: "Areas and Communities".
+ * AreasSection
  *
- * Added on 2026-12-19 from the client's feedback (docs/client-feedback/2026-12-19-plan.md, §7). The
- * client's layout reference is the page's own scatter section (ScatterCtaSection), so this keeps
- * its mechanics: a stage pins for TRAVEL px while the area photos, stacked in the centre, spread out
- * to three on each side and the heading appears between them. Each photo carries its area's name
- * and opens its guide (AreaGuideModal, added on 2026-12-22 from the client's email of 2026-12-21,
- * §7), which links on to the listings filtered to that area (/properties?area=...).
+ * Redesigned to match the client's horizontal expanding numbered panels reference
+ * ("THIS IS FOR THE AREAS AND COMMUNITIES" / Screenshot 2026-12-26 at 5.55.53 PM.png)
+ * in the site's dark luxury black & gold theme:
  *
- * The spread is over by SPREAD_END of the travel, so the finished layout (photos, names, heading)
- * holds on screen for the rest of it rather than only at its last pixel. The whole layout is scaled
- * down to fit windows smaller than the 1440x900 it is drawn for.
- *
- * Below 1200px three photos either side would crowd the heading, so the areas are a plain grid of
- * photo cards under the heading instead (two columns on phones, three on tablets).
+ * - Six numbered panels (01 .. 06) side by side on desktop (stacked vertical accordion below 1024px).
+ * - The active panel expands wide (~56% width), revealing the community's full-bleed photograph,
+ *   large hollow outlined index ("01"), gold rule, display title, concise lifestyle overview,
+ *   indicator dots, and "Read More" button opening the 7-part AreaGuideModal pop-up.
+ * - Inactive panels sit as vertical strips on the right with warm tinted overlays, hollow outlined
+ *   numbers ("02", "03"...), a chevron indicator, and vertical rotated community titles.
  * ---------------------------------------------------------------------------------------------- */
 
-const TRAVEL = 900;
-/** Where in the travel the photos reach their places; the rest is held. */
-const SPREAD_END = 0.7;
-/** The heading and the names fade in from TEXT_FROM to SPREAD_END. */
-const TEXT_FROM = 0.45;
-/* Every range runs from 0 to 1. framer-motion hands these to the browser's scroll timeline, and
-   there a range that stops short of 1 does not hold its last value: it plays back to the first. */
-const HOLD = [0, SPREAD_END, 1];
-const TEXT_HOLD = [0, TEXT_FROM, SPREAD_END, 1];
-const BOX = 420;
-const COMPACT_QUERY = "(max-width: 1199px)";
-
-/** Final scale and offset from the centre for each position: three down the left, three down the right. */
-const SPOTS = [
-  { s: 0.44, x: -520, y: -250 },
-  { s: 0.5, x: -560, y: 40 },
-  { s: 0.42, x: -470, y: 310 },
-  { s: 0.44, x: 520, y: -250 },
-  { s: 0.5, x: 560, y: 40 },
-  { s: 0.42, x: 470, y: 310 },
+/** Subtle warm-bronze to charcoal tint variations across collapsed strips, echoing the reference. */
+const STRIP_TINTS = [
+  "linear-gradient(180deg, rgba(24,20,16,0.58) 0%, rgba(16,13,10,0.78) 100%)",
+  "linear-gradient(180deg, rgba(44,34,22,0.62) 0%, rgba(22,17,11,0.82) 100%)",
+  "linear-gradient(180deg, rgba(58,42,20,0.64) 0%, rgba(26,18,9,0.84) 100%)",
+  "linear-gradient(180deg, rgba(36,24,16,0.66) 0%, rgba(18,12,8,0.86) 100%)",
+  "linear-gradient(180deg, rgba(28,24,20,0.62) 0%, rgba(14,12,10,0.84) 100%)",
+  "linear-gradient(180deg, rgba(48,36,22,0.64) 0%, rgba(20,15,9,0.85) 100%)",
 ];
-/** Half the layout's width and height at full size: the outermost photo edge, and the lowest name. */
-const HALF_W = Math.max(...SPOTS.map((t) => Math.abs(t.x) + (BOX * t.s) / 2));
-const REACH_UP = Math.max(...SPOTS.map((t) => -t.y + (BOX * t.s) / 2));
-const REACH_DOWN = Math.max(...SPOTS.map((t) => t.y + (BOX * t.s) / 2 + 30));
-/** Space kept clear above the layout for the fixed navbar, and below it. */
-const CLEAR_TOP = 96;
-const CLEAR_BOTTOM = 24;
 
-/** How much to shrink the layout so it fits a window of this size (1 = drawn size). */
-function fitFor(width: number, height: number) {
-  const across = (width / 2 - 24) / HALF_W;
-  // the layout is centred in the window, so each half has to clear its own edge
-  const down = Math.min((height / 2 - CLEAR_TOP) / REACH_UP, (height / 2 - CLEAR_BOTTOM) / REACH_DOWN);
-  return Math.max(0.55, Math.min(1, across, down));
+function splitAreaTitle(name: string): { lead: string; bold: string } {
+  const clean = name.replace(/\s*\([^)]*\)\s*/g, "").trim();
+  const parts = clean.split(/\s+/);
+  if (parts.length <= 1) return { lead: "", bold: name };
+  const suffix = name.match(/(\([^)]*\))/)?.[1];
+  return {
+    lead: parts.slice(0, -1).join(" "),
+    bold: `${parts[parts.length - 1]}${suffix ? ` ${suffix}` : ""}`,
+  };
 }
 
-const INK = "var(--color-ink)";
-const INK_SOFT = "var(--color-ink-2)";
-const LINE = "rgba(79, 71, 66, 0.18)";
-
-function subscribeCompact(onChange: () => void) {
-  const mq = window.matchMedia(COMPACT_QUERY);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-}
-function subscribeResize(onChange: () => void) {
-  window.addEventListener("resize", onChange);
-  return () => window.removeEventListener("resize", onChange);
-}
-const windowFit = () => fitFor(window.innerWidth, window.innerHeight);
-
-/** "covering" + "Dubai Marina, Downtown Dubai and JVC." */
-function covering(lead: string, areas: Area[]) {
-  const names = areas.map((a) => a.name).filter(Boolean);
-  if (!names.length) return lead;
-  const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-  return lead ? `${lead} ${list}.` : `${list}.`;
+function areaSummary(area: Area): string {
+  if (area.guide?.lifestyle) {
+    return area.guide.bestFor
+      ? `${area.guide.lifestyle} ${area.guide.bestFor}`
+      : area.guide.lifestyle;
+  }
+  return `Explore residential and commercial opportunities across ${area.name}, with curated market insights from R A R Properties.`;
 }
 
-function ScatterArea({ index, area, progress, fit, reveal, events, onOpen }: { index: number; area: Area; progress: MotionValue<number>; fit: number; reveal: MotionValue<number>; events: MotionValue<"auto" | "none">; onOpen: (area: Area) => void }) {
-  const spot = SPOTS[index % SPOTS.length];
-  const x = useTransform(progress, HOLD, [0, spot.x * fit, spot.x * fit]);
-  const y = useTransform(progress, HOLD, [0, spot.y * fit, spot.y * fit]);
-  const scale = useTransform(progress, HOLD, [1, spot.s * fit, spot.s * fit]);
-  const size = BOX * spot.s * fit;
-  const left = index % SPOTS.length < 3;
-  return (
-    <motion.div className="pointer-events-none absolute inset-0" style={{ x, y }}>
-      {/* scaled as a whole, so the button's hit area is the photo as drawn */}
-      <motion.div className="absolute inset-0" style={{ scale, pointerEvents: events }}>
-        <button
-          type="button"
-          onClick={() => onOpen(area)}
-          aria-label={`${area.name}: area guide`}
-          aria-haspopup="dialog"
-          className="group absolute inset-0 block cursor-pointer overflow-hidden outline-none focus-visible:outline focus-visible:outline-[6px] focus-visible:outline-offset-[10px] focus-visible:outline-[color:var(--color-gold-ink)]"
-        >
-          <Image src={area.image} alt="" fill sizes={`${BOX}px`} unoptimized={isRemoteImage(area.image)} className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" draggable={false} />
-        </button>
-      </motion.div>
-      {/* the name, beside the photo on the side facing the heading */}
-      <motion.span
-        className="pointer-events-none absolute flex items-center gap-1.5 whitespace-nowrap"
-        style={{
-          opacity: reveal,
-          top: `calc(50% + ${size / 2 + 10}px)`,
-          ...(left ? { left: `calc(50% - ${size / 2}px)` } : { right: `calc(50% - ${size / 2}px)` }),
-        }}
-      >
-        <span className={`${LABEL} text-[12px] tracking-[0.14em]`} style={{ color: INK }}>{area.name}</span>
-        <ArrowUpRight className="h-3.5 w-3.5" style={{ color: "var(--color-gold-ink)" }} aria-hidden="true" />
-      </motion.span>
-    </motion.div>
-  );
-}
-
-/** Credits the photo licences ask for (CC BY and the like), linked to each photo's source. */
-function Credits({ areas, className }: { areas: Area[]; className?: string }) {
+function Credits({ areas }: { areas: Area[] }) {
   const credits = areas.filter((a) => a.credit?.text);
   if (!credits.length) return null;
   return (
-    <p className={`font-inter text-[11px] leading-[16px] ${className ?? ""}`} style={{ color: "rgba(79, 71, 66, 0.6)" }}>
+    <p className="mt-4 text-right font-inter text-[11px] leading-[16px] text-white/40">
       {credits.map((a, i) => (
         <span key={a.name}>
           {i > 0 && " · "}
-          <a href={a.credit!.href} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline focus-visible:underline">{a.credit!.text}</a>
+          <a href={a.credit!.href} target="_blank" rel="noreferrer" className="underline-offset-2 hover:text-white/70 hover:underline">
+            {a.credit!.text}
+          </a>
         </span>
       ))}
     </p>
   );
 }
 
-function Heading({ className }: { className?: string }) {
-  const { areas } = useSiteContent();
-  return (
-    <div className={className}>
-      {areas.eyebrow && <p className={LABEL} style={{ color: "var(--color-gold-ink)" }}>{areas.eyebrow}</p>}
-      <h2 className="font-display text-[34px] font-normal uppercase leading-[1.02] tracking-[-0.03em] tablet:text-[60px] tablet:leading-[60px]" style={{ color: INK }}>
-        {areas.heading}
-      </h2>
-      <p className="font-inter text-[16px] font-normal leading-[22px] tracking-[-0.3px] tablet:text-[18px] tablet:leading-[27px]" style={{ color: INK_SOFT }}>
-        {covering(areas.subtitle, areas.items)}
-      </p>
-    </div>
-  );
-}
-
 export function AreasSection() {
   const { areas } = useSiteContent();
-  const compact = useSyncExternalStore(subscribeCompact, () => window.matchMedia(COMPACT_QUERY).matches, () => false);
-  const fit = useSyncExternalStore(subscribeResize, windowFit, () => 1);
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const textOpacity = useTransform(scrollYProgress, TEXT_HOLD, [0, 0, 1, 1]);
-  const textScale = useTransform(scrollYProgress, TEXT_HOLD, [0.92, 0.92, 1, 1]);
-  const textEvents = useTransform(scrollYProgress, (p) => (p > (TEXT_FROM + SPREAD_END) / 2 ? "auto" : "none"));
-  // The spread is a transition the page should never rest halfway through (client, 2026-12-21).
-  useEffect(
-    () =>
-      registerSnapZone(() => {
-        const el = ref.current;
-        if (!el) return null; // the compact grid has no stage
-        const top = layoutTop(el);
-        return { start: top, end: top + TRAVEL * SPREAD_END };
-      }),
-    [],
-  );
-  const [open, setOpen] = useState<Area | null>(null);
-  const close = useCallback(() => setOpen(null), []);
-  const guide = <AnimatePresence>{open ? <AreaGuideModal key={open.name} area={open} onClose={close} /> : null}</AnimatePresence>;
+  const reduced = useReducedMotion() ?? false;
+  const items = areas.items ?? [];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [guideArea, setGuideArea] = useState<Area | null>(null);
 
-  if (!areas.enabled || !areas.items.length) return null;
-  const items = areas.items.slice(0, SPOTS.length);
+  if (!areas.enabled || items.length === 0) return null;
 
-  if (compact) {
-    return (
-      <section id="areas" aria-label={areas.heading} className="w-full bg-cream px-5 py-20 tablet:px-10 tablet:py-28">
-        <Heading className="mx-auto mb-10 flex max-w-[560px] flex-col items-center gap-4 text-center" />
-        <ul className="grid grid-cols-2 gap-3 tablet:grid-cols-3 tablet:gap-5">
-          {areas.items.map((area, i) => (
-            <li key={`${area.name}-${i}`}>
-              <button type="button" onClick={() => setOpen(area)} aria-haspopup="dialog" className="group block w-full cursor-pointer text-left outline-none">
-                <span className="relative block aspect-square overflow-hidden">
-                  <Image src={area.image} alt="" fill sizes="(min-width: 810px) 33vw, 50vw" unoptimized={isRemoteImage(area.image)} className="object-cover transition-transform duration-700 group-hover:scale-[1.06]" />
-                </span>
-                <span className="mt-2 flex items-center gap-1">
-                  <span className={`${LABEL} tracking-[0.12em] text-ink group-focus-visible:underline`}>{area.name}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" style={{ color: "var(--color-gold-ink)" }} aria-hidden="true" />
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        {areas.cta.label && (
-          <div className="mt-10 flex justify-center">
-            <RollButton href={areas.cta.href}>{areas.cta.label}</RollButton>
-          </div>
-        )}
-        <Credits areas={areas.items} className="mt-8 text-center" />
-        {guide}
-      </section>
-    );
-  }
+  const safeActive = Math.min(activeIndex, items.length - 1);
 
   return (
-    <section ref={ref} id="areas" aria-label={areas.heading} className="relative w-full" style={{ height: `calc(100svh + ${TRAVEL}px)` }}>
-      <div className="sticky top-0 flex h-svh w-full flex-col items-center justify-center overflow-hidden bg-cream">
-        <span aria-hidden="true" className="absolute inset-y-0 left-4 w-px" style={{ backgroundColor: LINE }} />
-        <span aria-hidden="true" className="absolute inset-y-0 right-4 w-px" style={{ backgroundColor: LINE }} />
-
-        {/* heading, sub-line and the button */}
-        <motion.div className="relative flex w-full max-w-[560px] flex-col items-center gap-9 px-4 text-center" style={{ opacity: textOpacity, scale: textScale, pointerEvents: textEvents }}>
-          <Heading className="flex flex-col items-center gap-4" />
-          {areas.cta.label && <RollButton href={areas.cta.href}>{areas.cta.label}</RollButton>}
-        </motion.div>
-
-        <motion.div className="absolute inset-x-0 bottom-5 z-[2] px-10 text-center" style={{ opacity: textOpacity, pointerEvents: textEvents }}>
-          <Credits areas={items} />
-        </motion.div>
-
-        {/* the stack: the area photos on one square, spreading with the scroll; the last paints on top.
-            The square itself takes no clicks, so it never covers the button once the photos have gone. */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 z-[1]" style={{ width: BOX, height: BOX, marginLeft: -BOX / 2, marginTop: -BOX / 2 }}>
-          {items.map((area, i) => (
-            <ScatterArea key={`${area.name}-${i}`} index={i} area={area} progress={scrollYProgress} fit={fit} reveal={textOpacity} events={textEvents} onOpen={setOpen} />
-          ))}
+    <section
+      id="areas"
+      aria-label={areas.heading || "Areas and Communities"}
+      className="relative w-full bg-[#070707] py-16 text-white tablet:py-24"
+    >
+      {/* Section Header */}
+      <div className={cn(CONTENT, "mb-10 flex flex-col justify-between gap-6 tablet:mb-12 tablet:flex-row tablet:items-end")}>
+        <div className="flex max-w-[680px] flex-col items-start gap-3">
+          {areas.eyebrow && (
+            <p className={cn(LABEL, "tracking-[0.16em]")} style={{ color: "var(--color-gold-light)" }}>
+              {areas.eyebrow}
+            </p>
+          )}
+          <TextReveal
+            as="h2"
+            text={areas.heading}
+            className="font-display text-[34px] font-normal uppercase leading-[1.04] tracking-[-0.02em] text-white tablet:text-[52px]"
+          />
         </div>
+        {areas.cta?.label && (
+          <Link
+            href={areas.cta.href || "/properties"}
+            className={cn(
+              LABEL,
+              "hit-slop group inline-flex items-center gap-2 self-start border-b border-[var(--color-gold)]/50 pb-1.5 tracking-[0.14em] text-[var(--color-gold-light)] transition-colors duration-300 hover:border-white hover:text-white tablet:self-auto",
+            )}
+          >
+            {areas.cta.label}
+            <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
+        )}
       </div>
-      {guide}
+
+      {/* Desktop (>= 1024px): Horizontal Expanding Numbered Accordion */}
+      <div className={cn(CONTENT, "hidden min-[1024px]:block")}>
+        <div className="flex h-[76svh] max-h-[760px] min-h-[580px] w-full overflow-hidden rounded-[14px] border border-white/15 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
+          {items.map((area, idx) => {
+            const isActive = idx === safeActive;
+            const num = String(idx + 1).padStart(2, "0");
+            const { lead, bold } = splitAreaTitle(area.name);
+
+            return (
+              <div
+                key={area.name}
+                onClick={() => {
+                  if (!isActive) setActiveIndex(idx);
+                }}
+                role={isActive ? "region" : "button"}
+                tabIndex={isActive ? -1 : 0}
+                aria-label={isActive ? `${area.name} active panel` : `${num} ${area.name}: expand area preview`}
+                onKeyDown={(e) => {
+                  if (!isActive && (e.key === "Enter" || e.key === " ")) {
+                    e.preventDefault();
+                    setActiveIndex(idx);
+                  }
+                }}
+                style={{
+                  flex: isActive ? "5.4 1 0%" : "1 1 0%",
+                  transition: reduced ? "none" : "flex 720ms cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
+                className={cn(
+                  "group relative flex h-full min-w-0 select-none overflow-hidden border-l border-white/12 first:border-l-0",
+                  !isActive && "cursor-pointer",
+                )}
+              >
+                {/* Background photograph */}
+                <Image
+                  src={area.image}
+                  alt={area.name}
+                  fill
+                  sizes={isActive ? "60vw" : "15vw"}
+                  quality={88}
+                  unoptimized={isRemoteImage(area.image)}
+                  className={cn(
+                    "object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    isActive ? "scale-100" : "scale-105 group-hover:scale-100",
+                  )}
+                />
+
+                {/* Overlay tint */}
+                {isActive ? (
+                  <>
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(90deg, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.62) 48%, rgba(0,0,0,0.18) 100%)",
+                      }}
+                    />
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.78) 100%)",
+                      }}
+                    />
+                    {/* Subtle gold corner accent inspired by the reference's bottom-left sweep */}
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full opacity-35 blur-2xl"
+                      style={{ background: "radial-gradient(circle, var(--color-gold) 0%, transparent 70%)" }}
+                    />
+                  </>
+                ) : (
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-75"
+                    style={{ background: STRIP_TINTS[idx % STRIP_TINTS.length] }}
+                  />
+                )}
+
+                {/* Panel Content */}
+                {isActive ? (
+                  <motion.div
+                    key={`active-${area.name}`}
+                    initial={reduced ? false : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative z-10 flex h-full w-full flex-col justify-between p-8 desktop:p-11"
+                  >
+                    {/* Top-left outlined number + rule */}
+                    <div className="flex flex-col items-start gap-3">
+                      <span
+                        className="font-display text-[64px] font-bold leading-none tracking-[-0.03em] desktop:text-[76px]"
+                        style={{
+                          color: "transparent",
+                          WebkitTextStroke: "1.5px rgba(230, 207, 143, 0.85)",
+                        }}
+                      >
+                        {num}
+                      </span>
+                      <span aria-hidden className="block h-[2px] w-10 bg-[var(--color-gold)]" />
+                    </div>
+
+                    {/* Center-left community title + summary */}
+                    <div className="my-auto flex max-w-[460px] flex-col items-start gap-4 py-4">
+                      <h3 className="font-display text-[38px] leading-[1.06] tracking-[-0.02em] text-white desktop:text-[50px]">
+                        {lead && <span className="block font-light text-white/90">{lead}</span>}
+                        <span className="block font-semibold text-white">{bold}</span>
+                      </h3>
+                      <p className="line-clamp-4 font-inter text-[15px] leading-[1.65] text-white/80 desktop:text-[16px]">
+                        {areaSummary(area)}
+                      </p>
+                    </div>
+
+                    {/* Bottom bar: Read More (opens 7-field AreaGuideModal), View listings, and dots */}
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                      <div className="flex flex-wrap items-center gap-4">
+                        <button
+                          type="button"
+                          aria-label={`${area.name}: area guide`}
+                          aria-haspopup="dialog"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setGuideArea(area);
+                          }}
+                          className={cn(
+                            LABEL,
+                            "cursor-pointer rounded-full px-7 py-3.5 text-[12px] font-semibold tracking-[0.14em] text-black shadow-[0_8px_28px_rgba(0,0,0,0.45)] transition-[filter,transform] duration-300 hover:scale-[1.02] hover:brightness-110",
+                          )}
+                          style={{ background: "linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 100%)" }}
+                        >
+                          Read More
+                        </button>
+                        <Link
+                          href={areaHref(area)}
+                          onClick={(e) => e.stopPropagation()}
+                          className={cn(
+                            LABEL,
+                            "hit-slop inline-flex items-center gap-1.5 py-2 text-[12px] tracking-[0.12em] text-white/85 transition-colors hover:text-[var(--color-gold-light)]",
+                          )}
+                        >
+                          View Properties
+                          <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+
+                      {/* Pagination dots */}
+                      <div className="flex items-center gap-2.5" role="tablist" aria-label="Select community">
+                        {items.map((dotArea, dIdx) => (
+                          <button
+                            key={dotArea.name}
+                            type="button"
+                            role="tab"
+                            aria-selected={dIdx === safeActive}
+                            aria-label={`Show ${dotArea.name}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveIndex(dIdx);
+                            }}
+                            className={cn(
+                              "flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border transition-colors",
+                              dIdx === safeActive ? "border-[var(--color-gold-light)]" : "border-white/35 hover:border-white/70",
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                "block h-2 w-2 rounded-full transition-colors",
+                                dIdx === safeActive ? "bg-[var(--color-gold-light)]" : "bg-transparent",
+                              )}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                ) : (
+                  /* Collapsed vertical strip */
+                  <div className="relative z-10 flex h-full w-full flex-col items-center justify-between px-3 py-7">
+                    <span
+                      className="font-display text-[44px] font-bold leading-none tracking-[-0.03em] transition-transform duration-300 group-hover:scale-105 desktop:text-[52px]"
+                      style={{
+                        color: "transparent",
+                        WebkitTextStroke: "1.25px rgba(255, 255, 255, 0.55)",
+                      }}
+                    >
+                      {num}
+                    </span>
+
+                    <div className="flex w-full items-end justify-between gap-2 pb-1">
+                      <ChevronLeft
+                        aria-hidden
+                        className="mb-1 h-4 w-4 shrink-0 text-white/65 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:text-[var(--color-gold-light)]"
+                      />
+                      <span
+                        className="max-h-[320px] truncate font-display text-[20px] font-medium tracking-[0.02em] text-white/90 transition-colors duration-300 group-hover:text-[var(--color-gold-light)] desktop:text-[23px]"
+                        style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+                      >
+                        {area.name}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <Credits areas={items} />
+      </div>
+
+      {/* Mobile & Tablet (< 1024px): Vertical Expanding Numbered Accordion */}
+      <div className={cn(CONTENT, "min-[1024px]:hidden")}>
+        <div className="flex flex-col overflow-hidden rounded-[14px] border border-white/15 bg-black">
+          {items.map((area, idx) => {
+            const isActive = idx === safeActive;
+            const num = String(idx + 1).padStart(2, "0");
+            const { lead, bold } = splitAreaTitle(area.name);
+
+            return (
+              <div
+                key={area.name}
+                onClick={() => {
+                  if (!isActive) setActiveIndex(idx);
+                }}
+                className={cn(
+                  "relative overflow-hidden border-t border-white/12 first:border-t-0 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  isActive ? "h-[430px]" : "h-[84px] cursor-pointer",
+                )}
+              >
+                <Image
+                  src={area.image}
+                  alt={area.name}
+                  fill
+                  sizes="100vw"
+                  unoptimized={isRemoteImage(area.image)}
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background: isActive
+                      ? "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.88) 100%)"
+                      : STRIP_TINTS[idx % STRIP_TINTS.length],
+                  }}
+                />
+
+                {isActive ? (
+                  <div className="relative z-10 flex h-full flex-col justify-between p-6">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="font-display text-[44px] font-bold leading-none"
+                        style={{ color: "transparent", WebkitTextStroke: "1.3px rgba(230,207,143,0.85)" }}
+                      >
+                        {num}
+                      </span>
+                      <span aria-hidden className="block h-[2px] w-8 bg-[var(--color-gold)]" />
+                    </div>
+
+                    <div className="flex flex-col gap-3">
+                      <h3 className="font-display text-[30px] leading-[1.08] text-white">
+                        {lead ? `${lead} ` : ""}
+                        <span className="font-semibold">{bold}</span>
+                      </h3>
+                      <p className="line-clamp-3 font-inter text-[14px] leading-[1.55] text-white/80">
+                        {areaSummary(area)}
+                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-4">
+                        <button
+                          type="button"
+                          aria-label={`${area.name}: area guide`}
+                          aria-haspopup="dialog"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setGuideArea(area);
+                          }}
+                          className={cn(
+                            LABEL,
+                            "cursor-pointer rounded-full px-6 py-3 text-[11px] font-semibold tracking-[0.14em] text-black",
+                          )}
+                          style={{ background: "linear-gradient(180deg, var(--color-gold-light) 0%, var(--color-gold) 100%)" }}
+                        >
+                          Read More
+                        </button>
+                        <Link
+                          href={areaHref(area)}
+                          onClick={(e) => e.stopPropagation()}
+                          className={cn(LABEL, "inline-flex items-center gap-1.5 py-2 text-[11px] tracking-[0.12em] text-white/85")}
+                        >
+                          View Properties
+                          <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    aria-label={`${num} ${area.name}: expand area preview`}
+                    onClick={() => setActiveIndex(idx)}
+                    className="relative z-10 flex h-full w-full cursor-pointer items-center justify-between px-6 text-left"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span
+                        className="font-display text-[30px] font-bold leading-none"
+                        style={{ color: "transparent", WebkitTextStroke: "1.1px rgba(255,255,255,0.6)" }}
+                      >
+                        {num}
+                      </span>
+                      <span className="font-display text-[19px] font-medium text-white">{area.name}</span>
+                    </div>
+                    <ChevronLeft aria-hidden className="h-4 w-4 -rotate-90 text-white/70" />
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <Credits areas={items} />
+      </div>
+
+      <AnimatePresence>
+        {guideArea && <AreaGuideModal key={guideArea.name} area={guideArea} onClose={() => setGuideArea(null)} />}
+      </AnimatePresence>
     </section>
   );
 }

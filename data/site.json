@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T07:28:19.200Z",
+  "updatedAt": "2026-12-27T15:13:21.949Z",
   "hero": {
     "headline": [
       "R A R PROPERTIES",
@@ -19,7 +19,7 @@
       "label": "Book a visit",
       "href": "#hot-deals"
     },
-    "mainImage": "/images/hero-penthouse-terrace.jpg",
+    "mainImage": "/images/hero-dubai-skyline.jpg",
     "leftImage": "/images/hero-side-bedroom.jpg",
     "rightImage": "/images/hero-side-living.jpg",
     "trust": [
@@ -47,7 +47,7 @@
     "eyebrow": "Dubai Luxury Real Estate",
     "subtitle": "Curating Dubai’s Finest Living & Investments",
     "search": {
-      "enabled": true,
+      "enabled": false,
       "button": "Search"
     }
   },
@@ -150,67 +150,67 @@
         "group": "Residential",
         "label": "Studios",
         "type": "Studio",
-        "image": "/images/properties/boulevard-crescent-podium-downtown/01.jpg"
+        "image": "/images/categories/studio.jpg"
       },
       {
         "group": "Residential",
         "label": "Apartments / Flats",
         "type": "Apartment",
-        "image": "/images/properties/the-sterling-west-business-bay/01.jpg"
+        "image": "/images/categories/apartment.jpg"
       },
       {
         "group": "Residential",
         "label": "Penthouses",
         "type": "Penthouse",
-        "image": "/images/hero-dubai-balcony.jpg"
+        "image": "/images/categories/penthouse.jpg"
       },
       {
         "group": "Residential",
         "label": "Townhouses",
         "type": "Townhouse",
-        "image": "/images/project-serenity-villa.jpg"
+        "image": "/images/categories/townhouse.jpg"
       },
       {
         "group": "Residential",
         "label": "Villas",
         "type": "Villa",
-        "image": "/images/deals-feature.jpg"
+        "image": "/images/categories/villa.jpg"
       },
       {
         "group": "Residential",
         "label": "Holiday Homes / Short-Term Rentals",
         "type": "Holiday Home",
-        "image": "/images/properties/club-drive-emaar/01.jpg"
+        "image": "/images/categories/holiday-homes.jpg"
       },
       {
         "group": "Commercial & Industrial",
         "label": "Offices (Shell & Core, Fitted, Serviced)",
         "type": "Office",
-        "image": "/images/properties/10-office-szr-city-view/01.jpg"
+        "image": "/images/categories/office.jpg"
       },
       {
         "group": "Commercial & Industrial",
         "label": "Retail Spaces / Shops",
         "type": "Retail",
-        "image": "/images/project-minimalist-apartment.png"
+        "image": "/images/categories/retail-shops.jpg"
       },
       {
         "group": "Commercial & Industrial",
         "label": "Showrooms",
         "type": "Showroom",
-        "image": "/images/gallery-the-granary.png"
+        "image": "/images/categories/showrooms.jpg"
       },
       {
         "group": "Commercial & Industrial",
         "label": "Warehouses",
         "type": "Warehouse",
-        "image": "/images/expertise-commercial.jpg"
+        "image": "/images/categories/warehouses.jpg"
       },
       {
         "group": "Commercial & Industrial",
         "label": "Labour Camps / Staff Accommodation",
         "type": "Staff Accommodation",
-        "image": "/images/deals-bedroom.jpg"
+        "image": "/images/categories/labour-camps-staff-accommodation.jpg"
       }
     ]
   },
@@ -525,7 +525,7 @@
     "paragraph": "Our team at R A R Properties brings together expertise, market insight and a fresh perspective to make every property move count. Together, we’re committed to creating opportunities, building relationships and delivering results that matter.",
     "cta": {
       "label": "Speak with Riyaz",
-      "href": "#contact"
+      "href": "https://wa.me/971545544530"
     },
     "secondary": {
       "label": "",
@@ -604,12 +604,12 @@
     }
   },
   "contact": {
-    "phone": "+971 54 554 4530",
-    "whatsapp": "+971 54 554 4530",
+    "phone": "+971 54 554 4560",
+    "whatsapp": "+971 54 554 4560",
     "rera": "29627",
     "email": "admin@rarproperties.ae",
     "address": "Office #1008, Al Moosa Tower 1, Sheikh Zayed Road, Dubai",
-    "hours": "Monday – Saturday | 9:00 AM – 6:00 PM",
+    "hours": "",
     "socials": [
       {
         "name": "FacebookLogo",
@@ -629,7 +629,7 @@
       {
         "name": "WhatsappLogo",
         "label": "WhatsApp",
-        "href": "https://wa.me/971545544530"
+        "href": "https://wa.me/971545544560"
       },
       {
         "name": "LinkedinLogo",
@@ -3770,6 +3770,90 @@
       "archived": false,
       "addedAt": "2026-12-24T07:28:19.200Z",
       "source": "upload"
+    },
+    {
+      "src": "/images/hero-dubai-skyline.jpg",
+      "alt": "Golden-hour Dubai skyline and Burj Khalifa",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/studio.jpg",
+      "alt": "Studio category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/apartment.jpg",
+      "alt": "Apartment category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/penthouse.jpg",
+      "alt": "Penthouse category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/townhouse.jpg",
+      "alt": "Townhouse category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/villa.jpg",
+      "alt": "Villa category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/holiday-homes.jpg",
+      "alt": "Holiday Home category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/office.jpg",
+      "alt": "Office category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/retail-shops.jpg",
+      "alt": "Retail category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/showrooms.jpg",
+      "alt": "Showroom category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/warehouses.jpg",
+      "alt": "Warehouse category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
+    },
+    {
+      "src": "/images/categories/labour-camps-staff-accommodation.jpg",
+      "alt": "Staff Accommodation category cover",
+      "archived": false,
+      "addedAt": "2026-12-27T15:13:21.949Z",
+      "source": "upload"
     }
   ],
   "properties": [
@@ -4433,10 +4517,10 @@
       "developer": "",
       "reraNumber": "29627",
       "images": [
+        "/images/properties/12-2br-unfurnished-4103-szr/04.jpg",
         "/images/properties/12-2br-unfurnished-4103-szr/01.jpg",
         "/images/properties/12-2br-unfurnished-4103-szr/02.jpg",
         "/images/properties/12-2br-unfurnished-4103-szr/03.jpg",
-        "/images/properties/12-2br-unfurnished-4103-szr/04.jpg",
         "/images/properties/12-2br-unfurnished-4103-szr/07.jpg",
         "/images/properties/12-2br-unfurnished-4103-szr/10.jpg",
         "/images/properties/12-2br-unfurnished-4103-szr/11.jpg",
@@ -4485,12 +4569,12 @@
       "developer": "",
       "reraNumber": "29627",
       "images": [
+        "/images/properties/13-3br-unfurnished-4105-szr/06.jpg",
         "/images/properties/13-3br-unfurnished-4105-szr/01.jpg",
         "/images/properties/13-3br-unfurnished-4105-szr/02.jpg",
         "/images/properties/13-3br-unfurnished-4105-szr/03.jpg",
         "/images/properties/13-3br-unfurnished-4105-szr/04.jpg",
         "/images/properties/13-3br-unfurnished-4105-szr/05.jpg",
-        "/images/properties/13-3br-unfurnished-4105-szr/06.jpg",
         "/images/properties/13-3br-unfurnished-4105-szr/07.jpg",
         "/images/properties/13-3br-unfurnished-4105-szr/08.jpg",
         "/images/properties/13-3br-unfurnished-4105-szr/09.jpg",
@@ -4637,7 +4721,7 @@
       },
       {
         "name": "Jumeirah Village Circle (JVC)",
-        "image": "/images/gallery-studio-six.png",
+        "image": "/images/properties/binghatti-heights/01.jpg",
         "match": "Jumeirah Village Circle",
         "guide": {
           "lifestyle": "JVC offers a quieter, practical and value-focused lifestyle with local parks and neighbourhood shops.",

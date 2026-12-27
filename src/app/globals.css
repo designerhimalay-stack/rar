@@ -9,11 +9,12 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Fonts (self-hosted Inter Display + Inter, loaded via next/font/local in layout.tsx) */
+  /* Fonts (self-hosted Inter Display + Inter, plus logo geometric display font loaded in layout.tsx) */
   --font-sans: var(--font-display);
   --font-display: var(--font-display);
   --font-inter: var(--font-inter);
   --font-heading: var(--font-display);
+  --font-logo: var(--font-logo);
   --font-mono: ui-monospace, monospace;
 
   /* Site palette */

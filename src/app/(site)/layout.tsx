@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { LenisProvider } from "@/components/LenisProvider";
 import { EnquiryProvider } from "@/components/enquiry/EnquiryContext";
+import { OpeningSplash } from "@/components/ui/OpeningSplash";
 import { SiteContentProvider } from "@/lib/cms/context";
 import { readContent } from "@/lib/cms/store";
 
@@ -14,7 +15,10 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   return (
     <SiteContentProvider content={content}>
       <LenisProvider>
-        <EnquiryProvider>{children}</EnquiryProvider>
+        <EnquiryProvider>
+          <OpeningSplash />
+          {children}
+        </EnquiryProvider>
       </LenisProvider>
     </SiteContentProvider>
   );

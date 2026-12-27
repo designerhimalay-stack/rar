@@ -182,7 +182,7 @@ export function SiteFooter() {
           ) : (
             <p className="font-inter text-[16px] font-medium leading-[22px] tracking-[-0.32px] text-white">{CONTACT.address}</p>
           )}
-          <p className="font-inter text-[13px] font-medium leading-[18px] text-white/55">{CONTACT.hours}</p>
+          {CONTACT.hours && <p className="font-inter text-[13px] font-medium leading-[18px] text-white/55">{CONTACT.hours}</p>}
           {CONTACT.rera && <p className="font-inter text-[13px] font-medium leading-[18px] text-white/55">RERA No. <span className="text-[var(--color-gold-light)]">{CONTACT.rera}</span></p>}
         </div>
         <div className="flex flex-col gap-2">

@@ -16,23 +16,25 @@ export const HERO_COPY = {
   headline: ["R A R PROPERTIES", ""] as [string, string],
   subtitle: "Curating Dubai\u2019s Finest Living & Investments",
   paragraph: "Buying, investing or settling down? R A R Properties helps you find the right place and make it yours, with homes and commercial spaces in and around Dubai.",
-  mainImage: "/images/hero-penthouse-terrace.jpg",
-  search: { enabled: true, button: "Search" },
+  mainImage: "/images/hero-dubai-skyline.jpg",
+  search: { enabled: false, button: "Search" },
 };
 
 /** §1: the footer marquee shows only these words (no developers between them). */
 export const FOOTER_MARQUEE = "Buy \u2022 Sell \u2022 Rent \u2022 Invest \u2022 Discover";
 
-/** §3: confirmed contact details. */
+/** §3 & 2026-12-27 feedback: All communications +971 54 554 4560; Speak with Riyaz +971 54 554 4530. */
+export const RIYAZ_WHATSAPP = "https://wa.me/971545544530";
 export const CONTACT_DETAILS = {
-  phone: "+971 54 554 4530",
-  whatsapp: "+971 54 554 4530",
+  phone: "+971 54 554 4560",
+  whatsapp: "+971 54 554 4560",
   rera: "29627",
+  hours: "",
   socials: [
     { name: "FacebookLogo", label: "Facebook", href: "https://www.facebook.com/rarproperties" },
     { name: "InstagramLogo", label: "Instagram", href: "https://www.instagram.com/rar.properties" },
     { name: "TiktokLogo", label: "TikTok", href: "https://www.tiktok.com/@rar.properties" },
-    { name: "WhatsappLogo", label: "WhatsApp", href: "https://wa.me/971545544530" },
+    { name: "WhatsappLogo", label: "WhatsApp", href: "https://wa.me/971545544560" },
     { name: "LinkedinLogo", label: "LinkedIn", href: "https://www.linkedin.com/company/rarproperties/" },
   ],
 };
@@ -176,24 +178,24 @@ export const AREAS: Area[] = [
     match: "Business Bay",
     credit: { text: "Business Bay photo: Iwona Rege, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Dubai_Water_Canal_Business_Bay.jpg" },
   },
-  { name: "Jumeirah Village Circle (JVC)", image: "/images/gallery-studio-six.png", match: "Jumeirah Village Circle" },
+  { name: "Jumeirah Village Circle (JVC)", image: "/images/properties/binghatti-heights/01.jpg", match: "Jumeirah Village Circle" },
   { name: "Palm Jumeirah", image: "/images/areas/palm-jumeirah.jpg", match: "Palm Jumeirah" },
   { name: "Dubai Hills Estate", image: "/images/deals-feature.jpg", match: "Dubai Hills Estate" },
 ].map((a) => ({ ...a, guide: { ...AREA_GUIDES[a.match] } }));
 
 /* ----------------------------------- §8 spaces for every purpose ----------------------------- */
 
-/** The kinds of property the agency deals with. Photos are stand-ins from the library until the client sends their own. */
+/** The 11 property category tiles with the client's dedicated photos (2026-12-27). */
 export const SPACE_TILES: SpaceTile[] = [
-  { group: "Residential", label: "Studios", type: "Studio", image: "/images/gallery-studio-six.png" },
-  { group: "Residential", label: "Apartments / Flats", type: "Apartment", image: "/images/hero-side-living.jpg" },
-  { group: "Residential", label: "Penthouses", type: "Penthouse", image: "/images/hero-dubai-balcony.jpg" },
-  { group: "Residential", label: "Townhouses", type: "Townhouse", image: "/images/project-serenity-villa.jpg" },
-  { group: "Residential", label: "Villas", type: "Villa", image: "/images/deals-feature.jpg" },
-  { group: "Residential", label: "Holiday Homes / Short-Term Rentals", type: "Holiday Home", image: "/images/deals-pool-terrace.jpg" },
-  { group: "Commercial & Industrial", label: "Offices (Shell & Core, Fitted, Serviced)", type: "Office", image: "/images/project-corporate-office.png" },
-  { group: "Commercial & Industrial", label: "Retail Spaces / Shops", type: "Retail", image: "/images/project-minimalist-apartment.png" },
-  { group: "Commercial & Industrial", label: "Showrooms", type: "Showroom", image: "/images/gallery-the-granary.png" },
-  { group: "Commercial & Industrial", label: "Warehouses", type: "Warehouse", image: "/images/expertise-commercial.jpg" },
-  { group: "Commercial & Industrial", label: "Labour Camps / Staff Accommodation", type: "Staff Accommodation", image: "/images/deals-bedroom.jpg" },
+  { group: "Residential", label: "Studios", type: "Studio", image: "/images/categories/studio.jpg" },
+  { group: "Residential", label: "Apartments / Flats", type: "Apartment", image: "/images/categories/apartment.jpg" },
+  { group: "Residential", label: "Penthouses", type: "Penthouse", image: "/images/categories/penthouse.jpg" },
+  { group: "Residential", label: "Townhouses", type: "Townhouse", image: "/images/categories/townhouse.jpg" },
+  { group: "Residential", label: "Villas", type: "Villa", image: "/images/categories/villa.jpg" },
+  { group: "Residential", label: "Holiday Homes / Short-Term Rentals", type: "Holiday Home", image: "/images/categories/holiday-homes.jpg" },
+  { group: "Commercial & Industrial", label: "Offices (Shell & Core, Fitted, Serviced)", type: "Office", image: "/images/categories/office.jpg" },
+  { group: "Commercial & Industrial", label: "Retail Spaces / Shops", type: "Retail", image: "/images/categories/retail-shops.jpg" },
+  { group: "Commercial & Industrial", label: "Showrooms", type: "Showroom", image: "/images/categories/showrooms.jpg" },
+  { group: "Commercial & Industrial", label: "Warehouses", type: "Warehouse", image: "/images/categories/warehouses.jpg" },
+  { group: "Commercial & Industrial", label: "Labour Camps / Staff Accommodation", type: "Staff Accommodation", image: "/images/categories/labour-camps-staff-accommodation.jpg" },
 ];

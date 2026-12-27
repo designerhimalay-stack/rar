@@ -38,10 +38,8 @@ export default function Home() {
         <HeroSection />
       </div>
       <div className="relative w-full">
-        {/* Browse by category: the property tiles, each opening the listings filtered to its type.
-            Below 1200px the hero does not pin behind it, so its notch and margins show black, the
-            hero's own colour, rather than the page's cream. */}
-        <SteppedPanelSection id="categories" pinned dwell={1} dwellPhone={0.6} fade="content" className="z-10 bg-black desktop:-mt-[100dvh] desktop:bg-transparent" aria-label="Browse by category">
+        {/* Browse by category: black background, large photo tiles opening filtered listings. */}
+        <SteppedPanelSection id="categories" tone="black" pinned dwell={0.25} dwellPhone={0.15} fade="content" className="z-10 bg-black desktop:-mt-[100dvh] desktop:bg-transparent" aria-label="Browse by category">
           <CategoryPanelContent />
         </SteppedPanelSection>
         {/* Featured properties and hot deals: the panel mirrored and black, rising over the categories. */}

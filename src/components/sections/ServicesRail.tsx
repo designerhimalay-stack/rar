@@ -136,7 +136,7 @@ function ServiceCard({ service, index, clone, dealt, fromX, phone, onFocus }: Ca
       tabIndex={clone ? -1 : undefined}
       aria-label={clone ? undefined : `${service.title}: ${services.cta}`}
       className="group relative flex shrink-0 cursor-pointer flex-col overflow-hidden border border-white/10 bg-black/60 p-7 text-left text-white outline-none backdrop-blur-md transition-colors duration-300 hover:border-[color:var(--color-gold)] focus-visible:border-[color:var(--color-gold)] tablet:p-8"
-      style={{ width: phone ? "100%" : CARD_W, height: phone ? 460 : CARD_H, transformStyle: "preserve-3d", transformOrigin: "center", willChange: "transform" }}
+      style={{ width: phone ? "100%" : CARD_W, height: phone ? 460 : CARD_H, transformStyle: "preserve-3d", backfaceVisibility: "hidden", transformOrigin: "center", willChange: "transform" }}
       initial={from}
       animate={phone ? undefined : dealt ? to : from}
       whileInView={phone ? to : undefined}

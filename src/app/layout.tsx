@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
+import { Poiret_One } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+
+const logoFont = Poiret_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-logo",
+  display: "swap",
+});
 
 const interDisplay = localFont({
   variable: "--font-display",
@@ -57,7 +65,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${interDisplay.variable} ${inter.variable} antialiased`}>
+    <html lang="en" className={`${interDisplay.variable} ${inter.variable} ${logoFont.variable} antialiased`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
