@@ -172,12 +172,7 @@ export const AREAS: Area[] = [
   // Hills Estate have no free photo yet and use property photos as stand-ins.
   { name: "Dubai Marina", image: "/images/areas/dubai-marina.jpg", match: "Dubai Marina" },
   { name: "Downtown Dubai", image: "/images/areas/downtown-dubai.jpg", match: "Downtown Dubai" },
-  {
-    name: "Business Bay",
-    image: "/images/areas/business-bay.jpg",
-    match: "Business Bay",
-    credit: { text: "Business Bay photo: Iwona Rege, CC BY-SA 4.0", href: "https://commons.wikimedia.org/wiki/File:Dubai_Water_Canal_Business_Bay.jpg" },
-  },
+  { name: "Business Bay", image: "/images/areas/business-bay.jpg", match: "Business Bay" },
   { name: "Jumeirah Village Circle (JVC)", image: "/images/properties/binghatti-heights/01.jpg", match: "Jumeirah Village Circle" },
   { name: "Palm Jumeirah", image: "/images/areas/palm-jumeirah.jpg", match: "Palm Jumeirah" },
   { name: "Dubai Hills Estate", image: "/images/deals-feature.jpg", match: "Dubai Hills Estate" },

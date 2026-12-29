@@ -4705,10 +4705,6 @@
         "name": "Business Bay",
         "image": "/images/areas/business-bay.jpg",
         "match": "Business Bay",
-        "credit": {
-          "text": "Business Bay photo: Iwona Rege, CC BY-SA 4.0",
-          "href": "https://commons.wikimedia.org/wiki/File:Dubai_Water_Canal_Business_Bay.jpg"
-        },
         "guide": {
           "lifestyle": "Business Bay combines work and city living, with canal walks, hotel dining, cafés and fitness facilities.",
           "community": "The community consists mainly of young professionals, couples and business owners.",
