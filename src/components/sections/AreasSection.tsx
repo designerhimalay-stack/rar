@@ -88,9 +88,9 @@ export function AreasSection() {
   return (
     <section
       id="areas"
-      data-anchor-offset="68"
+      data-anchor-offset="82"
       aria-label={areas.heading || "Areas and Communities"}
-      className="relative w-full scroll-mt-[68px] bg-[#070707] py-14 text-white tablet:py-16"
+      className="relative w-full scroll-mt-[82px] bg-[#070707] pb-14 pt-16 text-white tablet:pb-16 tablet:pt-20"
     >
       {/* Section Header */}
       <div className={cn(CONTENT, "mb-8 flex flex-col justify-between gap-6 tablet:mb-8 tablet:flex-row tablet:items-end")}>
