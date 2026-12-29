@@ -90,10 +90,10 @@ export function AreasSection() {
       id="areas"
       data-anchor-offset="68"
       aria-label={areas.heading || "Areas and Communities"}
-      className="relative w-full scroll-mt-[68px] bg-[#070707] py-16 text-white tablet:py-24"
+      className="relative w-full scroll-mt-[68px] bg-[#070707] py-14 text-white tablet:py-16"
     >
       {/* Section Header */}
-      <div className={cn(CONTENT, "mb-10 flex flex-col justify-between gap-6 tablet:mb-12 tablet:flex-row tablet:items-end")}>
+      <div className={cn(CONTENT, "mb-8 flex flex-col justify-between gap-6 tablet:mb-8 tablet:flex-row tablet:items-end")}>
         <div className="flex max-w-[680px] flex-col items-start gap-3">
           {areas.eyebrow && (
             <p className={cn(LABEL, "tracking-[0.16em]")} style={{ color: "var(--color-gold-light)" }}>
@@ -122,7 +122,7 @@ export function AreasSection() {
 
       {/* Desktop (>= 1024px): Horizontal Expanding Numbered Accordion */}
       <div className={cn(CONTENT, "hidden min-[1024px]:block")}>
-        <div className="flex h-[76svh] max-h-[760px] min-h-[580px] w-full overflow-hidden rounded-[14px] border border-white/15 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
+        <div className="flex h-[66svh] max-h-[640px] min-h-[520px] w-full overflow-hidden rounded-[14px] border border-white/15 bg-black shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
           {items.map((area, idx) => {
             const isActive = idx === safeActive;
             const num = String(idx + 1).padStart(2, "0");

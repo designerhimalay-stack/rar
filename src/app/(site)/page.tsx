@@ -34,7 +34,7 @@ export default function Home() {
   return (
     <main id="top" className="flex w-full flex-col items-center overflow-clip">
       <div className="relative w-full">
-        <Navbar />
+        <Navbar heroLogo />
         <HeroSection />
       </div>
       <div className="relative w-full">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BrandMark, DEFAULT_LOGO } from "@/components/ui/BrandMark";
 import { useSiteContent } from "@/lib/cms/context";
@@ -20,8 +21,9 @@ const REDUCED_HOLD_MS = 400;
 
 export function OpeningSplash() {
   const { brand } = useSiteContent();
+  const pathname = usePathname();
   const reduced = useReducedMotion();
-  const [visible, setVisible] = useState(() => !splashShownInSession);
+  const [visible, setVisible] = useState(() => !splashShownInSession && pathname === "/");
   const [drawStarted, setDrawStarted] = useState(false);
 
   const handleReady = useCallback(() => {

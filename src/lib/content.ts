@@ -627,7 +627,7 @@ export const SITE_FOOTER = {
   social: CONTACT.socials.map((s) => ({ label: s.label, href: s.href })),
   backToTop: "Back to top",
   /** The legal entity, so it keeps its registered spelling (the spaced name is for the brand). */
-  copyright: "\u00a9 2026 RAR Real Estate LLC. All rights reserved.",
+  copyright: "\u00a9 2026 R A R Real Estate LLC. All rights reserved.",
 };
 
 
