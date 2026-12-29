@@ -43,7 +43,7 @@ export function TextReveal({ text, as: Tag = "span", className, style, preset = 
   const inView = useInView(ref, { once: true, amount: 0.3 });
   const [lineIndex, setLineIndex] = useState<number[] | null>(null);
 
-  const lines = useMemo(() => text.split("\n").map((l) => l.split(/\s+/).filter(Boolean)), [text]);
+  const lines = useMemo(() => text.split("\n").map((l) => l.split(/[ \t]+/).filter(Boolean)), [text]);
 
   useLayoutEffect(() => {
     if (cfg.by !== "line" || !ref.current) return;

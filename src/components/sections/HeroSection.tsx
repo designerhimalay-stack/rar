@@ -220,10 +220,15 @@ function TrustBar({ items, desktop }: { items: TrustItem[]; desktop: boolean }) 
  * Hero copy: eyebrow, logo-font "R A R PROPERTIES" heading, subtitle, intro, minimalist links.
  * ---------------------------------------------------------------------------------------------- */
 
+/** Keeps spaced brand initials ("R A R") glued with balanced non-breaking spaces so they animate and kern as one cohesive unit. */
+function formatLogoHeadline(line: string): string {
+  return line.replace(/\b([A-Za-z])\s+(?=[A-Za-z]\b)/g, "$1\u00A0");
+}
+
 function HeroCopy({ desktop }: { desktop: boolean }) {
   const { hero } = useSiteContent();
   return (
-    <div className={cn("flex w-full flex-col items-start", desktop ? "max-w-[780px]" : "")}>
+    <div className={cn("flex w-full flex-col items-start", desktop ? "max-w-[920px]" : "")}>
       {hero.eyebrow && (
         <FadeUp onMount delay={INTRO_DELAY} className="mb-4 flex flex-col gap-3 tablet:mb-5">
           <p className={cn(CAPS, "text-[12px] tracking-[0.16em] text-[var(--color-gold-light)] tablet:text-[14px]")}>{hero.eyebrow}</p>
@@ -231,8 +236,8 @@ function HeroCopy({ desktop }: { desktop: boolean }) {
         </FadeUp>
       )}
       <h1
-        className="font-logo font-normal uppercase leading-[1.02] tracking-[0.06em] text-white"
-        style={{ fontFamily: "var(--font-logo), var(--font-display), sans-serif" }}
+        className="font-logo font-normal uppercase leading-[1.06] tracking-normal text-white"
+        style={{ fontFamily: "var(--font-logo), var(--font-logo-fallback), var(--font-display), sans-serif" }}
       >
         {hero.headline.filter(Boolean).map((line, i) => (
           <TextReveal
@@ -241,8 +246,8 @@ function HeroCopy({ desktop }: { desktop: boolean }) {
             preset="hero-heading"
             startOnMount
             delay={INTRO_DELAY + i * 0.15}
-            text={line}
-            className={desktop ? "block text-[length:clamp(54px,5.8vw,94px)]" : "block text-[length:clamp(36px,9.8vw,64px)]"}
+            text={formatLogoHeadline(line)}
+            className={desktop ? "block text-[length:clamp(48px,4.9vw,80px)]" : "block text-[length:clamp(25px,8.4vw,52px)]"}
           />
         ))}
       </h1>

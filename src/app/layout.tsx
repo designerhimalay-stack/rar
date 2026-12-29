@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
-import { Poiret_One } from "next/font/google";
+import { Italiana } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const logoFont = Poiret_One({
+const logoFont = localFont({
+  src: "../fonts/RARLogo-Regular.otf",
+  weight: "400",
+  style: "normal",
+  variable: "--font-logo",
+  display: "block",
+  adjustFontFallback: false,
+});
+
+const logoFallbackFont = Italiana({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-logo",
+  variable: "--font-logo-fallback",
   display: "swap",
 });
 
@@ -65,7 +74,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${interDisplay.variable} ${inter.variable} ${logoFont.variable} antialiased`}>
+    <html lang="en" className={`${interDisplay.variable} ${inter.variable} ${logoFont.variable} ${logoFallbackFont.variable} antialiased`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
